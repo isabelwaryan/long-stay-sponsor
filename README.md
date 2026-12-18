@@ -24,7 +24,7 @@ pets were adopted, not donations, so it can only hint at the answer, but it's wo
 
 - [x] Project folder, Python environment, `.gitignore`
 - [x] GitHub repository
-- [ ] Data downloaded (kept out of this repo: the competition rules don't allow redistributing it)
+- [x] Data downloaded (kept out of this repo: the competition rules don't allow redistributing it)
 - [ ] Exploration and baseline
 - [ ] Model with cross-validation and error analysis
 - [ ] Web app and sandbox sponsor flow
