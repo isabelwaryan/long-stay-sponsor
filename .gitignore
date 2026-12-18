@@ -1,0 +1,31 @@
+# --- Competition data: the rules forbid redistributing it, so it never goes in the public repo ---
+data/
+*.csv
+*.zip
+*.parquet
+*.jpg
+*.jpeg
+*.png
+!docs/**/*.png
+
+# --- Secrets ---
+kaggle.json
+.env
+*.env
+secrets.*
+
+# --- Python environment and caches (like bin/ and obj/ in .NET) ---
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# --- Trained model files: regenerate from the notebook (small exported models for the app can be added on purpose later) ---
+models/
+
+# --- Editors and OS ---
+.vscode/
+.vs/
+*.user
+Thumbs.db
+.DS_Store

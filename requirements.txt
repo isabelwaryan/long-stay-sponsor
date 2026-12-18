@@ -1,0 +1,21 @@
+# Python packages for this project. Install into the project's own environment with:
+#   .venv\Scripts\python.exe -m pip install -r requirements.txt
+# (Like a .csproj's PackageReferences: the list lives in the repo, the packages themselves don't.)
+# Versions are pinned (==) so the notebook gives the same results on Kaggle and on any other machine.
+
+# Data handling: pandas is a table library (think DataTable / LINQ / SQL GROUP BY in Python); numpy does the math under it
+pandas==3.1.2
+numpy==2.5.5
+
+# Machine learning: scikit-learn for validation, baselines and metrics; LightGBM for the main model (gradient-boosted trees)
+scikit-learn==1.10.0
+lightgbm==4.7.0
+
+# Charts for the notebook
+matplotlib==3.11.2
+
+# Jupyter, to run notebooks locally (Kaggle runs them in the browser for the final submission)
+jupyterlab==4.7.0
+
+# Kaggle's command-line tool, to download the competition data (needs your Kaggle API token; never commit it)
+kaggle==2.2.5

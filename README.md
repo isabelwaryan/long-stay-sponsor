@@ -1,0 +1,51 @@
+# Long-Stay Sponsor
+
+An entry for Kaggle's [PetFinder.my – AI Fur Good](https://www.kaggle.com/competitions/petfinder-ai-fur-good) hackathon
+(deadline February 28, 2027): a low-cost fundraising system for pet rescues, with machine learning doing real work
+under the hood.
+
+## The idea
+
+Some rescued dogs and cats wait much longer than others for a home, and every extra month costs their rescuers food
+and vet care. This project:
+
+1. **Predicts which pets are likely to wait longest**, using PetFinder.my's historical adoption data (a classical
+   model, cheap enough to run in the browser).
+2. **Gives those pets a "sponsor my stay" page** with a monthly care cost, so donors can fund the animals who need it
+   most. Payments are simulated (sandbox) for the competition.
+3. **Matches donors to pets they're likely to care about** with a simple recommender.
+4. **Offers rescuers a photo tip** (a light touch of photo-quality scoring) so each pet's page makes the best first
+   impression.
+
+A question I'm curious about along the way: do happy or sad pet descriptions do better? The data measures how fast
+pets were adopted, not donations, so it can only hint at the answer, but it's worth a look.
+
+## Status
+
+- [x] Project folder, Python environment, `.gitignore`
+- [ ] GitHub repository
+- [ ] Data downloaded (kept out of this repo: the competition rules don't allow redistributing it)
+- [ ] Exploration and baseline
+- [ ] Model with cross-validation and error analysis
+- [ ] Web app and sandbox sponsor flow
+- [ ] Cost estimate per 1,000 users
+- [ ] Kaggle notebook, writeup and demo video
+
+## Running it
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+The competition data is not included. Join the competition on Kaggle, accept its rules, then download the data into
+`data/` (instructions to follow).
+
+## Rules this project follows
+
+- No scraping or automated requests to the live PetFinder.my website; only the historical datasets on Kaggle.
+- No competition data, API keys or passwords in this repository.
+
+## License
+
+MIT for the code (see `LICENSE`), as the competition asks of winning entries.
