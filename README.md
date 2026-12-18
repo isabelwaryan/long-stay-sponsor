@@ -23,7 +23,7 @@ pets were adopted, not donations, so it can only hint at the answer, but it's wo
 ## Status
 
 - [x] Project folder, Python environment, `.gitignore`
-- [ ] GitHub repository
+- [x] GitHub repository
 - [ ] Data downloaded (kept out of this repo: the competition rules don't allow redistributing it)
 - [ ] Exploration and baseline
 - [ ] Model with cross-validation and error analysis
