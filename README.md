@@ -17,8 +17,9 @@ and vet care. This project:
 4. **Offers rescuers a photo tip** (a light touch of photo-quality scoring) so each pet's page makes the best first
    impression.
 
-A question I'm curious about along the way: do happy or sad pet descriptions do better? The data measures how fast
-pets were adopted, not donations, so it can only hint at the answer, but it's worth a look.
+A question I was curious about along the way: do happy or sad pet descriptions do better? In this data, neither: calm,
+even-toned descriptions went with the fewest long waits. The data measures how fast pets were adopted, not donations, so
+which kind of story makes people *give* is still open.
 
 ## Status
 
@@ -26,7 +27,8 @@ pets were adopted, not donations, so it can only hint at the answer, but it's wo
 - [x] GitHub repository
 - [x] Data downloaded (kept out of this repo: the competition rules don't allow redistributing it)
 - [x] Exploration: [which pets wait longest?](notebooks/01-who-waits-longest.ipynb)
-- [ ] Happy or sad descriptions, and a baseline model
+- [x] [Do happy or sad descriptions work better?](notebooks/02-happy-or-sad.ipynb)
+- [ ] Baseline model
 - [ ] Model with cross-validation and error analysis
 - [ ] Web app and sandbox sponsor flow
 - [ ] Cost estimate per 1,000 users
