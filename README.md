@@ -25,7 +25,8 @@ pets were adopted, not donations, so it can only hint at the answer, but it's wo
 - [x] Project folder, Python environment, `.gitignore`
 - [x] GitHub repository
 - [x] Data downloaded (kept out of this repo: the competition rules don't allow redistributing it)
-- [ ] Exploration and baseline
+- [x] Exploration: [which pets wait longest?](notebooks/01-who-waits-longest.ipynb)
+- [ ] Happy or sad descriptions, and a baseline model
 - [ ] Model with cross-validation and error analysis
 - [ ] Web app and sandbox sponsor flow
 - [ ] Cost estimate per 1,000 users
