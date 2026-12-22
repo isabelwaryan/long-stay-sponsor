@@ -28,8 +28,8 @@ which kind of story makes people *give* is still open.
 - [x] Data downloaded (kept out of this repo: the competition rules don't allow redistributing it)
 - [x] Exploration: [which pets wait longest?](notebooks/01-who-waits-longest.ipynb)
 - [x] [Do happy or sad descriptions work better?](notebooks/02-happy-or-sad.ipynb)
-- [ ] Baseline model
-- [ ] Model with cross-validation and error analysis
+- [x] [A baseline, then the first model](notebooks/03-first-model.ipynb)
+- [ ] Tuning, error analysis and choosing the model for the app
 - [ ] Web app and sandbox sponsor flow
 - [ ] Cost estimate per 1,000 users
 - [ ] Kaggle notebook, writeup and demo video
