@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make a sponsor page (mockup)</title>
+<style>
+  :root { --cream: #fff8ec; --card: #ffffff; --ink: #3b2a20; --soft: #6f5a4c; --line: #ecdcc4; --edge: #a38a76;
+          --coral: #c8412b; --coral-dark: #a93420; --peach: #ffe3d3; --sun: #ffc94a; --leaf: #4c7a3a; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font: 1.0625rem/1.5 Nunito, ui-rounded, "Segoe UI", system-ui, sans-serif; overflow-x: hidden; }
+  .demo { background: var(--ink); color: var(--cream); font-size: .9rem; padding: .5rem 1rem; display: flex; flex-wrap: wrap; gap: .25rem 1rem; justify-content: center; align-items: center; }
+  main { max-width: 1120px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+  .back { color: var(--coral); font-weight: 700; }
+  h1 { font-size: 2.2rem; line-height: 1.1; margin: .5rem 0 .25rem; font-weight: 800; letter-spacing: -.02em; }
+  h2 { font-size: 1.3rem; margin: 0 0 .25rem; font-weight: 800; }
+  .lead, .hint { color: var(--soft); margin: 0 0 .8rem; }
+  .hint { font-size: .98rem; }
+  .work { display: grid; gap: 2.5rem 3.5rem; margin-top: 1.75rem; }
+  @media (min-width: 900px) { .work { grid-template-columns: 1fr 390px; align-items: start; } .preview { position: sticky; top: 1.25rem; } }
+  .step { border-top: 1px solid var(--line); padding: 1.4rem 0; }
+  button { font: inherit; cursor: pointer; }
+  .go { border: 0; border-radius: 999px; background: var(--coral); color: #fff; font-weight: 800; font-size: 1.1rem; padding: .7rem 1.8rem; text-decoration: none; display: inline-block; }
+  .go:hover { background: var(--coral-dark); }
+  .soft-button { border: 2px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: .35rem 1rem; font-weight: 600; text-align: left; }
+  .soft-button:hover { background: var(--peach); }
+  .photo-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+  .thumb { width: 104px; height: 104px; border-radius: 24px; overflow: hidden; flex: none; }
+  .thumb svg, .thumb img, .big svg, .big img { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .file { position: relative; display: inline-block; }
+  .file input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .file input:focus-visible + span, button:focus-visible, a:focus-visible, textarea:focus-visible, .field:focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }
+  .starters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .8rem; }
+  textarea, .field { width: 100%; border: 2px solid var(--edge); border-radius: 14px; background: var(--card); color: var(--ink); font: inherit; padding: .65rem .85rem; }
+  textarea { min-height: 9.5rem; resize: vertical; }
+  label { font-weight: 700; display: block; margin-bottom: .3rem; }
+  .cheer { min-height: 1.5em; margin: .4rem 0 0; color: var(--leaf); font-weight: 700; }
+  .money { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; }
+  .dollar { position: relative; } .dollar::before { content: "$"; position: absolute; left: .85rem; top: .72rem; color: var(--soft); font-weight: 700; } .dollar .field { padding-left: 1.75rem; }
+  .total { font-size: 1.25rem; font-weight: 800; margin: 1rem 0 .1rem; }
+  .preview > p { color: var(--soft); font-weight: 700; margin: 0 0 .5rem; }
+  .sheet { background: var(--card); border-radius: 28px; padding: 1rem 1rem 1.25rem; border: 1px solid var(--line); }
+  .big { aspect-ratio: 1.25; border-radius: 20px; overflow: hidden; }
+  .sheet h3 { font-size: 1.8rem; font-weight: 800; margin: .8rem 0 0; line-height: 1.1; }
+  .sheet .facts { color: var(--soft); font-weight: 600; margin: .2rem 0 .6rem; }
+  .sheet .story { margin: 0 0 .8rem; white-space: pre-line; overflow-wrap: anywhere; }
+  .sheet .story.waiting { color: var(--soft); font-style: italic; }
+  .jar { display: flex; align-items: center; gap: .7rem; font-weight: 800; margin-bottom: .8rem; } .jar svg { width: 34px; height: 43px; flex: none; }
+  .gifts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .45rem; }
+  .gifts div { border: 2px solid var(--line); border-radius: 13px; text-align: center; padding: .35rem .2rem; font-size: .85rem; line-height: 1.2; } .gifts b { display: block; font-size: 1.1rem; }
+  .sheet .fake { background: var(--coral); color: #fff; font-weight: 800; border-radius: 999px; text-align: center; padding: .55rem; margin-top: .7rem; }
+  .spark { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 10; }
+  #done { max-width: 34rem; margin: 2.5rem auto; text-align: center; } #done .thumb { width: 150px; height: 150px; margin: 0 auto 1rem; border-radius: 34px; } #done p { margin: 0 0 1.4rem; }
+</style>
+</head>
+<body>
+<div class="demo"><span>Mockup: a made-up pet. Photos you try stay on this computer, and nothing is saved.</span></div>
+<main>
+  <a class="back" href="rescue-pets.html">‹ Your pets</a>
+  <div id="edit">
+    <h1 id="title"></h1>
+    <p class="lead">A photo, a few words and a monthly goal. You can change any of it later.</p>
+    <div class="work">
+      <form id="form">
+        <div class="step" style="border-top:0;padding-top:0">
+          <h2>A photo</h2>
+          <p class="hint" id="photoHint"></p>
+          <div class="photo-row"><div class="thumb" id="thumb"></div>
+            <span class="file"><input type="file" accept="image/*" id="photo" aria-label="Choose a photo"><span class="soft-button">Choose a photo</span></span></div>
+        </div>
+        <div class="step">
+          <h2><label for="story" id="storyLabel" style="margin:0;font-weight:inherit"></label></h2>
+          <p class="hint">Two or three sentences are plenty. Need a start? Pick one and finish the thought.</p>
+          <div class="starters" id="starters" role="group" aria-label="Ways to start"></div>
+          <textarea id="story" aria-describedby="cheer"></textarea>
+          <p class="cheer" id="cheer" role="status"></p>
+        </div>
+        <div class="step">
+          <h2>A month of care</h2>
+          <p class="hint">Your best guess is fine. This becomes the goal on the jar.</p>
+          <div class="money">
+            <div><label for="food">Food and treats</label><div class="dollar"><input class="field" id="food" type="number" inputmode="numeric" min="0" max="2000" step="1" value="60"></div></div>
+            <div><label for="vet">Vet and medicine</label><div class="dollar"><input class="field" id="vet" type="number" inputmode="numeric" min="0" max="2000" step="1" value="30"></div></div>
+            <div><label for="other">Anything else</label><div class="dollar"><input class="field" id="other" type="number" inputmode="numeric" min="0" max="2000" step="1" value="10"></div></div>
+          </div>
+          <p class="total" id="total" role="status"></p>
+        </div>
+        <button class="go" id="publish"></button>
+      </form>
+      <aside class="preview" aria-label="Preview of the sponsor page">
+        <p>What sponsors will see</p>
+        <div class="sheet"><div class="big" id="big"></div><h3 id="pName"></h3><p class="facts" id="pFacts"></p><p class="story" id="pStory"></p>
+          <div class="jar"><svg viewBox="0 0 30 38" aria-hidden="true"><rect x="3" y="8" width="24" height="28" rx="6" fill="#eaf6f8" stroke="#8fbccb" stroke-width="2.2"/><rect x="3" y="2" width="24" height="6" rx="3" fill="#c8412b"/><path d="M15 29C5 22 10 15 15 19C20 15 25 22 15 29Z" fill="#e4573d"/></svg><span id="pGoal"></span></div>
+          <div class="gifts" id="pGifts"></div><div class="fake" id="pButton"></div></div>
+      </aside>
+    </div>
+  </div>
+  <div id="done" hidden>
+    <div class="thumb" id="doneThumb"></div>
+    <h1 id="doneTitle" tabindex="-1"></h1>
+    <p class="lead">In the app, you’d get a link to share and a QR code to print for the kennel door.</p>
+    <p><a class="go" id="doneLink">Back to your pets</a></p>
+    <button type="button" class="soft-button" id="more">Keep editing</button>
+  </div>
+</main>
+<script src="pets.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var want = new URLSearchParams(location.search).get('pet');
+  var pet = Mock.pets.filter(function (p) { return p.name === want; })[0] || Mock.pets.filter(function (p) { return p.name === 'Rosie'; })[0];
+  var n = pet.name, photo = null;
+  var JOY = { dog: 'What makes ' + n + '’s tail wag?', cat: 'What makes ' + n + ' purr?', rabbit: 'What makes ' + n + ' hop for joy?', bird: 'What makes ' + n + ' sing?' }[pet.kind];
+  var STARTS = [[JOY, n + ' lights up when '], ['What is ' + n + ' like to be around?', 'Spend five minutes with ' + n + ' and '], ['What does a perfect day look like?', 'A perfect day for ' + n + ' starts with '], ['What’s a funny little habit?', 'Ask anyone here about ' + n + ' and they’ll tell you ']];
+
+  document.title = 'Make a page for ' + n + ' (mockup)';
+  $('title').textContent = 'A page for ' + n;
+  $('photoHint').textContent = 'One where you can see ' + n + '’s face, in daylight if you can.';
+  $('storyLabel').textContent = 'Tell people about ' + n;
+  $('publish').textContent = 'Put ' + n + '’s page up';
+  $('pName').textContent = 'Meet ' + n;
+  $('pFacts').textContent = pet.facts;
+  $('pButton').textContent = 'Sponsor ' + n;
+  STARTS.forEach(function (s) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'soft-button'; b.textContent = s[0];
+    b.addEventListener('click', function () {
+      var box = $('story'), old = box.value.replace(/\s+$/, '');
+      box.value = (old ? old + (/[.!?…]$/.test(old) ? ' ' : '. ') : '') + s[1];
+      box.focus(); box.setSelectionRange(box.value.length, box.value.length); draw();
+    });
+    $('starters').appendChild(b);
+  });
+
+  function picture(el) {
+    el.textContent = '';
+    if (photo) { var i = document.createElement('img'); i.src = photo; i.alt = n; el.appendChild(i); } else el.innerHTML = Mock.face(pet);
+  }
+  var dollars = function (id) { return Math.min(2000, Math.max(0, Math.round(+$(id).value || 0))); };
+  function goal() { return dollars('food') + dollars('vet') + dollars('other'); }
+  var last = '';
+  function draw() {
+    var story = $('story').value.trim(), words = story ? story.split(/\s+/).length : 0, g = goal(), week = Math.max(1, Math.round(dollars('food') / 4));
+    $('pStory').textContent = (story || n + '’s story will go here.') + '\n\nHelp cover ' + n + '’s care on the way to a new home.';
+    $('pStory').classList.toggle('waiting', !story);
+    var cheer = words < 8 ? '' : words < 25 ? 'Lovely start.' : words <= 90 ? 'That’s just right.' : 'So much to love! The first few sentences matter most.';
+    if (cheer !== last) $('cheer').textContent = last = cheer;
+    $('total').textContent = g ? n + '’s monthly goal: $' + g : 'Add an amount to set ' + n + '’s goal.';
+    $('pGoal').textContent = '$0 of $' + g + ' this month';
+    var gifts = dollars('food') >= 24 ? [['$5', 'a bag of treats'], ['$' + week, 'a week of food'], ['$' + week * 2, 'two weeks of food']] : [['$5', 'a little help'], ['$10', 'a bit more'], ['$20', 'a big boost']];
+    $('pGifts').textContent = '';
+    gifts.forEach(function (x) { var d = document.createElement('div'), b = document.createElement('b'); b.textContent = x[0]; d.appendChild(b); d.appendChild(document.createTextNode(x[1])); $('pGifts').appendChild(d); });
+  }
+  $('photo').addEventListener('change', function () {
+    var f = this.files[0]; if (!f || f.type.indexOf('image/') !== 0) return;
+    if (photo) URL.revokeObjectURL(photo);
+    photo = URL.createObjectURL(f); picture($('thumb')); picture($('big'));
+  });
+  $('form').addEventListener('input', draw);
+  $('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!$('story').value.trim()) { $('cheer').textContent = last = 'Add a sentence about ' + n + ' and you’re all set.'; $('story').focus(); return; }
+    if (!goal()) { $('food').focus(); return; }
+    $('doneTitle').textContent = n + ' has a page!';
+    $('doneLink').href = 'rescue-pets.html?made=' + encodeURIComponent(n) + '&goal=' + goal();
+    picture($('doneThumb')); $('edit').hidden = true; $('done').hidden = false; scrollTo(0, 0); $('doneTitle').focus({ preventScroll: true }); Mock.shower(110);
+  });
+  $('more').addEventListener('click', function () { $('done').hidden = true; $('edit').hidden = false; $('story').focus(); });
+  picture($('thumb')); picture($('big')); draw();
+})();
+</script>
+</body>
+</html>
