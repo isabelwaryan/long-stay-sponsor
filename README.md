@@ -21,6 +21,11 @@ A question I was curious about along the way: do happy or sad pet descriptions d
 even-toned descriptions went with the fewest long waits. The data measures how fast pets were adopted, not donations, so
 which kind of story makes people *give* is still open.
 
+## How the sponsor pages should feel
+
+Warm and hopeful. Each page is about one pet, with a good photo, a bit of personality, and a small, clear way to help.
+Progress is easy to see, and sponsors hear the good news when their pet goes home.
+
 ## Status
 
 - [x] Project folder, Python environment, `.gitignore`
@@ -29,7 +34,7 @@ which kind of story makes people *give* is still open.
 - [x] Exploration: [which pets wait longest?](notebooks/01-who-waits-longest.ipynb)
 - [x] [Do happy or sad descriptions work better?](notebooks/02-happy-or-sad.ipynb)
 - [x] [A baseline, then the first model](notebooks/03-first-model.ipynb)
-- [ ] Tuning, error analysis and choosing the model for the app
+- [x] [Tuning, error analysis and choosing the model for the app](notebooks/04-choosing-the-model.ipynb)
 - [ ] Web app and sandbox sponsor flow
 - [ ] Cost estimate per 1,000 users
 - [ ] Kaggle notebook, writeup and demo video
