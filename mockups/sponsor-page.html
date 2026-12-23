@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sponsor Biscuit (mockup)</title>
+<style>
+  :root { --cream: #fff8ec; --card: #ffffff; --ink: #3b2a20; --soft: #6f5a4c; --line: #ecdcc4;
+          --coral: #c8412b; --coral-dark: #a93420; --peach: #ffe3d3; --sun: #ffc94a; --leaf: #4c7a3a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font: 1.0625rem/1.55 Nunito, ui-rounded, "Segoe UI", system-ui, sans-serif; overflow-x: hidden; }
+  .demo { background: var(--ink); color: var(--cream); font-size: .9rem; padding: .5rem 1rem; display: flex; flex-wrap: wrap; gap: .25rem 1rem; justify-content: center; align-items: center; }
+  .demo button { background: none; border: 0; color: var(--sun); font: inherit; text-decoration: underline; cursor: pointer; padding: .25rem; }
+  .demo select { font: inherit; border-radius: 8px; padding: .15rem .3rem; }
+  main { max-width: 1080px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+  .rescue { color: var(--soft); margin: 0 0 1rem; font-weight: 600; }
+  .page { display: grid; gap: 1.75rem 3rem; }
+  @media (min-width: 860px) { .page { grid-template-columns: 1.05fr 1fr; align-items: start; } }
+  .photo { border-radius: 28px; overflow: hidden; display: block; width: 100%; height: auto; }
+  h1 { font-size: clamp(2.4rem, 6vw, 3.4rem); line-height: 1.05; margin: 0 0 .35rem; font-weight: 800; letter-spacing: -.02em; }
+  .facts { margin: 0 0 1rem; color: var(--soft); font-weight: 600; }
+  .story { margin: 0 0 1.25rem; }
+  .jar-row { display: grid; grid-template-columns: 150px 1fr; gap: 1.1rem; align-items: center; margin-bottom: 1.25rem; }
+  .jar-row svg { width: 100%; height: auto; overflow: visible; }
+  .treat { opacity: 0; transform: translateY(-190px); }
+  .treat.in { opacity: 1; transform: none; transition: transform .55s cubic-bezier(.45, 0, .7, 1.12), opacity .12s; }
+  .lid { transform-origin: 186px 62px; transition: transform .35s ease-out; }
+  .open .lid { transform: translate(14px, -10px) rotate(32deg); }
+  .amount { font-size: 1.7rem; font-weight: 800; line-height: 1.15; }
+  .jar-text p { margin: .2rem 0 0; color: var(--soft); }
+  fieldset { border: 0; padding: 0; margin: 0 0 1rem; }
+  legend { font-weight: 700; padding: 0; margin-bottom: .5rem; }
+  .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+  .often { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .pick { position: relative; }
+  .pick input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
+  .pick span { display: block; text-align: center; border: 2px solid var(--line); background: var(--card); border-radius: 16px; padding: .6rem .4rem; height: 100%; line-height: 1.25; font-size: .95rem; }
+  .pick b { display: block; font-size: 1.3rem; }
+  .pick input:checked + span { border-color: var(--coral); background: var(--peach); }
+  .pick input:focus-visible + span, button:focus-visible, a:focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }
+  .main-button { width: 100%; border: 0; border-radius: 999px; background: var(--coral); color: #fff; font: inherit; font-size: 1.2rem; font-weight: 800; padding: .85rem 1.5rem; cursor: pointer; }
+  .main-button:hover { background: var(--coral-dark); }
+  .share { width: 100%; background: none; border: 0; color: var(--coral); font: inherit; font-weight: 700; padding: .8rem; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .thanks { min-height: 1.6em; margin: .5rem 0 0; font-weight: 700; color: var(--leaf); text-align: center; }
+  dialog { border: 0; border-radius: 24px; padding: 1.6rem; width: min(92vw, 400px); color: var(--ink); background: var(--card); }
+  dialog::backdrop { background: rgb(59 42 32 / .5); }
+  dialog h2 { margin: 0 0 .5rem; font-size: 1.4rem; }
+  dialog p { margin: 0 0 1.1rem; }
+  .home { display: none; }
+  .went-home .home { display: block; }
+  .went-home .giving { display: none; }
+  .home p { font-size: 1.15rem; margin: 0 0 1.25rem; }
+  .spark { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 10; }
+  .tail { transform-origin: 392px 420px; animation: wag 1.5s ease-in-out infinite alternate; }
+  .happy .tail { animation-duration: .16s; }
+  .lids { opacity: 0; animation: blink 5s infinite; }
+  @keyframes wag { from { transform: rotate(-7deg); } to { transform: rotate(13deg); } }
+  @keyframes blink { 0%, 95%, 100% { opacity: 0; } 96%, 98.5% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .tail, .lids { animation: none; } .treat.in, .lid { transition: none; } }
+  @media (max-width: 420px) { .jar-row { grid-template-columns: 115px 1fr; } .amount { font-size: 1.4rem; } }
+</style>
+</head>
+<body>
+<div class="demo"><span>Mockup: a made-up pet and rescue, and no real payments.</span>
+  <label>In the jar: <select id="kind"><option value="dog">dog: bones</option><option value="cat">cat: fish</option><option value="rabbit">rabbit: carrots</option><option value="any">any pet: hearts</option></select></label>
+  <button type="button" id="goHome">Preview “went home”</button><button type="button" id="reset">Start over</button></div>
+<main id="page">
+  <p class="rescue">Sunny Lane Pet Rescue</p>
+  <div class="page">
+    <svg class="photo" id="dog" viewBox="0 0 600 600" role="img" aria-label="Drawing of Biscuit, a tan dog with floppy ears and a coral bandana, sitting on the grass beside a tennis ball">
+      <rect width="600" height="600" fill="#cdeaf5"/>
+      <circle cx="488" cy="104" r="50" fill="#ffd566"/>
+      <g fill="#fff"><ellipse cx="120" cy="112" rx="62" ry="20"/><ellipse cx="146" cy="96" rx="36" ry="22"/><ellipse cx="380" cy="62" rx="44" ry="14"/></g>
+      <path d="M0 400 Q150 330 320 385 T600 360 V600 H0Z" fill="#b5d68c"/>
+      <path d="M0 462 Q220 412 600 462 V600 H0Z" fill="#8fbf67"/>
+      <g id="flowers"></g>
+      <ellipse cx="300" cy="546" rx="158" ry="18" fill="#6f9f4d" opacity=".55"/>
+      <g class="tail"><path d="M384 444 Q468 432 470 346 Q470 326 452 332 Q440 396 376 402Z" fill="#c98f52"/><path d="M470 346 Q470 326 452 332 Q449 350 443 362 Q458 366 468 362 Q470 354 470 346Z" fill="#fff3df"/></g>
+      <path d="M212 548 Q176 462 226 372 Q300 316 374 372 Q424 462 388 548Z" fill="#dca566"/>
+      <ellipse cx="212" cy="508" rx="50" ry="44" fill="#d29a5b"/><ellipse cx="388" cy="508" rx="50" ry="44" fill="#d29a5b"/>
+      <path d="M258 392 Q300 372 342 392 Q356 470 334 530 H266 Q244 470 258 392Z" fill="#fff3df"/>
+      <g fill="#dca566"><path d="M246 430 Q240 500 246 540 H290 Q292 480 286 430Z"/><path d="M354 430 Q360 500 354 540 H310 Q308 480 314 430Z"/></g>
+      <g fill="#fff3df"><ellipse cx="266" cy="541" rx="30" ry="15"/><ellipse cx="334" cy="541" rx="30" ry="15"/><ellipse cx="192" cy="545" rx="32" ry="13"/><ellipse cx="408" cy="545" rx="32" ry="13"/></g>
+      <g stroke="#d9b98f" stroke-width="3" stroke-linecap="round"><path d="M258 538v10M273 538v10M327 538v10M342 538v10"/></g>
+      <path d="M222 362 Q300 416 378 362 L370 390 Q336 412 316 414 L300 462 L284 414 Q264 412 230 390Z" fill="#e4573d"/>
+      <g fill="#ffd9a0"><circle cx="256" cy="392" r="4.5"/><circle cx="300" cy="418" r="4.5"/><circle cx="344" cy="392" r="4.5"/><circle cx="278" cy="402" r="4.5"/><circle cx="322" cy="402" r="4.5"/><circle cx="300" cy="438" r="4.5"/></g>
+      <path d="M190 262 Q184 146 300 142 Q416 146 410 262 Q408 380 300 384 Q192 380 190 262Z" fill="#dca566"/>
+      <path d="M300 144 Q322 200 326 262 Q360 286 356 326 Q340 380 300 382 Q260 380 244 326 Q240 286 274 262 Q278 200 300 144Z" fill="#fff3df"/>
+      <path d="M228 162 Q160 150 144 236 Q134 322 172 334 Q206 334 212 262 Q216 206 244 178Z" fill="#a9703a"/>
+      <path d="M372 162 Q440 150 456 236 Q466 322 428 334 Q394 334 388 262 Q384 206 356 178Z" fill="#a9703a"/>
+      <g fill="#3b2a20"><circle cx="246" cy="254" r="16"/><circle cx="354" cy="254" r="16"/></g>
+      <g fill="#fff"><circle cx="252" cy="248" r="5.5"/><circle cx="360" cy="248" r="5.5"/></g>
+      <g class="lids"><circle cx="246" cy="254" r="17.5" fill="#dca566"/><circle cx="354" cy="254" r="17.5" fill="#dca566"/><path d="M231 256q15 10 30 0M339 256q15 10 30 0" fill="none" stroke="#3b2a20" stroke-width="4" stroke-linecap="round"/></g>
+      <g fill="none" stroke="#a9703a" stroke-width="5" stroke-linecap="round"><path d="M230 224q14-10 28-4M370 224q-14-10-28-4"/></g>
+      <path d="M280 326 Q300 338 320 326 Q324 366 300 368 Q276 366 280 326Z" fill="#ef7f7a"/><path d="M300 334v20" stroke="#d9605d" stroke-width="3" stroke-linecap="round"/>
+      <path d="M300 306v16M258 316q20 20 42 6q22 14 42-6" fill="none" stroke="#3b2a20" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M276 284 Q300 272 324 284 Q322 308 300 310 Q278 308 276 284Z" fill="#3b2a20"/><ellipse cx="291" cy="286" rx="7" ry="3.5" fill="#8b7568"/>
+      <circle cx="482" cy="528" r="29" fill="#d8e64e"/><path d="M461 508q18 20 2 42M503 508q-18 20-2 42" fill="none" stroke="#fff" stroke-width="4"/>
+    </svg>
+
+    <div>
+      <div class="giving">
+        <h1>Meet Biscuit</h1>
+        <p class="facts">2 years old · mixed breed · tennis ball expert</p>
+        <p class="story">Biscuit greets everyone with a full-body wag and has never met a sunny spot he didn’t like. He’s been with us since August. Help cover his care while he waits for his family.</p>
+        <div class="jar-row">
+          <svg id="jar" viewBox="0 0 240 290" role="progressbar" aria-label="This month’s care for Biscuit" aria-valuemin="0" aria-valuemax="120">
+            <ellipse cx="120" cy="278" rx="92" ry="9" fill="#ecdcc4"/>
+            <path d="M58 78 H182 Q214 92 214 128 V240 Q214 274 180 274 H60 Q26 274 26 240 V128 Q26 92 58 78Z" fill="#eaf6f8"/>
+            <g id="treats"></g>
+            <path d="M58 78 H182 Q214 92 214 128 V240 Q214 274 180 274 H60 Q26 274 26 240 V128 Q26 92 58 78Z" fill="none" stroke="#8fbccb" stroke-width="6"/>
+            <path d="M44 132 V226" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".75"/>
+            <rect x="52" y="66" width="136" height="16" rx="8" fill="#cfe6ec" stroke="#8fbccb" stroke-width="5"/>
+            <g class="lid"><circle cx="120" cy="28" r="13" fill="#c8412b"/><path d="M54 64 Q56 38 92 38 H148 Q184 38 186 64Z" fill="#e4573d"/><rect x="46" y="55" width="148" height="14" rx="7" fill="#c8412b"/></g>
+            <g transform="translate(120 206)"><circle r="33" fill="#fff8ec" stroke="#e4573d" stroke-width="4"/><path d="M0 17 C-34 -5 -14 -24 0 -9 C14 -24 34 -5 0 17Z" fill="#e4573d"/></g>
+          </svg>
+          <div class="jar-text"><div class="amount" id="amount"></div><p id="amountNote"></p></div>
+        </div>
+        <form id="give">
+          <fieldset><legend>Fill Biscuit’s jar</legend>
+            <div class="choices">
+              <label class="pick"><input type="radio" name="amount" value="5"><span><b>$5</b>a bag of treats</span></label>
+              <label class="pick"><input type="radio" name="amount" value="15" checked><span><b>$15</b>a week of food</span></label>
+              <label class="pick"><input type="radio" name="amount" value="30"><span><b>$30</b>two weeks of food</span></label>
+            </div></fieldset>
+          <fieldset><legend>How often?</legend>
+            <div class="often">
+              <label class="pick"><input type="radio" name="often" value="once" checked><span>Just once</span></label>
+              <label class="pick"><input type="radio" name="often" value="monthly"><span>Every month</span></label>
+            </div></fieldset>
+          <button class="main-button" id="sponsor">Sponsor Biscuit</button>
+        </form>
+      </div>
+      <div class="home">
+        <h1 id="homeTitle" tabindex="-1">Biscuit went home!</h1>
+        <p class="facts">With a family, a yard and a brand-new tennis ball</p>
+        <p>Thank you to everyone who kept his jar full while he waited. You were part of this.</p>
+        <button type="button" class="main-button" id="meetNext">Meet another pet</button>
+      </div>
+      <button type="button" class="share" id="share">Copy Biscuit’s link to share</button>
+      <p class="thanks" id="thanks" role="status"></p>
+    </div>
+  </div>
+</main>
+
+<dialog id="checkout" aria-labelledby="checkoutTitle">
+  <h2 id="checkoutTitle"></h2>
+  <p>This stands in for the payment company’s secure page. Nothing is charged and no card is needed.</p>
+  <button type="button" class="main-button" id="pay"></button>
+  <button type="button" class="share" id="cancel">Go back</button>
+</dialog>
+
+<script>
+(function () {
+  var GOAL = 120, START = 78, given = START;
+  var $ = function (id) { return document.getElementById(id); };
+  var still = matchMedia('(prefers-reduced-motion: reduce)');
+  var seed = 7, rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+
+  // The treats, bottom row first; each gift drops more of them in
+  // One shape per kind of pet; hearts suit everyone else. Each is about 40 wide, centered on 0,0.
+  var FILL = {
+    dog: { colors: ['#d99a52', '#c98440', '#e3ab66', '#b87433'], line: '#8f5626', art: 'M-13 -4 A7 7 0 1 0 -21 0 A7 7 0 1 0 -13 4 H13 A7 7 0 1 0 21 0 A7 7 0 1 0 13 -4Z' },
+    cat: { colors: ['#f0a27c', '#e88a66', '#f5b896', '#7fb3bd'], line: '#a5583c', art: 'M-21 0 Q-8 -14 9 -2 L21 -9 Q17 0 21 9 L9 2 Q-8 14 -21 0Z', extra: '<circle cx="-12" cy="-2" r="1.9" fill="#3b2a20"/>' },
+    rabbit: { colors: ['#f08a35', '#e67a26', '#f69c4e', '#ec8330'], line: '#b3561a', under: '<path d="M11 -2 Q19 -13 25 -9 Q21 -4 26 0 Q21 4 25 9 Q19 13 11 2Z" fill="#6da544" stroke="#4c7a3a" stroke-width="1.5"/>', art: 'M-22 1 Q-4 -10 11 -8 Q18 0 11 8 Q-4 9 -22 1Z', extra: '<path d="M-6 -5v4M3 7V3" stroke="#b3561a" stroke-width="1.6" stroke-linecap="round"/>' },
+    any: { colors: ['#e4573d', '#f0806a', '#ffb3a0', '#f7b733'], line: '#a93420', art: 'M0 14 C-28 -4 -12 -20 0 -8 C12 -20 28 -4 0 14Z' }
+  };
+  var treats;
+  // Each treat is dropped at its own angle and rests on whatever is below it. For the settling it counts as a few
+  // circles: [distance along its length, radius].
+  var LONG = [[-18, 8.5], [-6, 6], [6, 6], [18, 8.5]], ROUND = [[-5, 11], [5, 11]];
+  function restingY(circles, x, placed) {
+    var y = 400;
+    circles.forEach(function (c) {
+      var cx = x + c.x, side = Math.min(cx - 29, 211 - cx) - c.r;            // room left before the glass
+      if (side < 0) { y = -1; return; }
+      var corner = Math.max(0, 31 - c.r - side);                             // the jar's rounded bottom corners
+      y = Math.min(y, 240 + Math.sqrt(Math.max(0, Math.pow(31 - c.r, 2) - corner * corner)) - c.y);
+      placed.forEach(function (o) {
+        var reach = (c.r + o.r) * .78, dx = cx - o.x;
+        if (Math.abs(dx) < reach) y = Math.min(y, o.y - Math.sqrt(reach * reach - dx * dx) - c.y);
+      });
+    });
+    return y;
+  }
+  function fits(circles, x, y) {                                             // under the jar's shoulders and rim
+    return circles.every(function (c) {
+      var cy = y + c.y, cx = x + c.x, wall = 29 + Math.max(0, 126 - cy) * .62 + c.r;
+      return cy - c.r > 84 && cx > wall && cx < 240 - wall;
+    });
+  }
+  function fillJar(kind) {
+    var f = FILL[kind], html = '', placed = [], misses = 0; seed = 11;
+    while (misses < 25) {
+      var turn = kind === 'any' ? rnd() * 100 - 50 : (rnd() + rnd() - 1) * 85, flip = rnd() < .5 ? -1 : 1, a = turn * Math.PI / 180, best = null;
+      var circles = (kind === 'any' ? ROUND : LONG).map(function (c) { return { x: c[0] * Math.cos(a), y: c[0] * Math.sin(a), r: c[1] }; });
+      for (var n = 0; n < 14; n++) {                                         // of a few random spots, take the lowest
+        var x = 40 + rnd() * 160, y = restingY(circles, x, placed);
+        if (y > 0 && fits(circles, x, y) && (!best || y > best.y)) best = { x: x, y: y };
+      }
+      if (!best) { misses++; continue; }
+      circles.forEach(function (c) { placed.push({ x: best.x + c.x, y: best.y + c.y, r: c.r }); });
+      html += '<g transform="translate(' + best.x.toFixed(1) + ' ' + best.y.toFixed(1) + ') rotate(' + turn.toFixed(0) + ') scale(' + flip + ' 1)"><g class="treat">' + (f.under || '') +
+        '<path d="' + f.art + '" fill="' + f.colors[Math.floor(rnd() * 4)] + '" stroke="' + f.line + '" stroke-width="2" stroke-linejoin="round"/>' + (f.extra || '') + '</g></g>';
+    }
+    $('treats').innerHTML = html;
+    treats = document.querySelectorAll('.treat');
+  }
+  fillJar('dog');
+  var flowers = '';
+  [[52, 502], [104, 560], [548, 486], [566, 566], [88, 448], [436, 582], [150, 584]].forEach(function (p, i) {
+    var c = ['#fff', '#ffd566', '#f59a86'][i % 3];
+    for (var a = 0; a < 5; a++) flowers += '<circle cx="' + (p[0] + 7 * Math.cos(a * 1.257)).toFixed(1) + '" cy="' + (p[1] + 7 * Math.sin(a * 1.257)).toFixed(1) + '" r="5" fill="' + c + '"/>';
+    flowers += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4" fill="#e8a33a"/>';
+  });
+  $('flowers').innerHTML = flowers;
+
+  function show() {
+    var part = Math.min(given / GOAL, 1);
+    var wanted = Math.round(part * treats.length), drop = 0;
+    treats.forEach(function (b, i) {
+      var isIn = i < wanted;
+      b.style.transitionDelay = isIn && !b.classList.contains('in') ? 250 + 70 * drop++ + 'ms' : '0ms';
+      b.classList.toggle('in', isIn);
+    });
+    $('jar').setAttribute('aria-valuenow', Math.min(given, GOAL));
+    $('jar').setAttribute('aria-valuetext', '$' + given + ' of $' + GOAL);
+    $('amount').textContent = part === 1 ? 'The jar is full!' : '$' + given + ' of $' + GOAL;
+    $('amountNote').textContent = part === 1 ? 'This month is covered. Anything more goes toward next month.' : 'for this month’s food and care';
+  }
+
+  var SHAPES = ['M12 0Q13 11 24 12Q13 13 12 24Q11 13 0 12Q11 11 12 0Z', 'M12 0Q13 11 24 12Q13 13 12 24Q11 13 0 12Q11 11 12 0Z',
+    'M12 22C-6 10 4 -2 12 6C20 -2 30 10 12 22Z'];
+  var TINTS = ['#ffc94a', '#e4573d', '#ff9e7a', '#7fb65a', '#f7b500'];
+  function spark(x, y, dx, dy, time, wait) {
+    var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), size = 12 + Math.random() * 22;
+    s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('width', size); s.setAttribute('height', size); s.setAttribute('class', 'spark'); s.setAttribute('aria-hidden', 'true');
+    s.innerHTML = '<path d="' + SHAPES[Math.floor(Math.random() * 3)] + '" fill="' + TINTS[Math.floor(Math.random() * 5)] + '"/>';
+    document.body.appendChild(s);
+    var at = function (a, b, k, r) { return 'translate(' + (x + a) + 'px,' + (y + b) + 'px) scale(' + k + ') rotate(' + r + 'deg)'; };
+    s.animate([{ transform: at(0, 0, 0, 0), opacity: 1 }, { transform: at(dx * .75, dy * .75, 1, 90), opacity: 1, offset: .45 }, { transform: at(dx, dy + 50, .2, 200), opacity: 0 }],
+      { duration: time, delay: wait, easing: 'cubic-bezier(.15,.7,.4,1)', fill: 'both' });
+    setTimeout(function () { s.remove(); }, time + wait + 50);
+  }
+  function burst(el, count, reach) {
+    if (still.matches) return;
+    var b = el.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height * .35;
+    for (var i = 0; i < count; i++) { var a = Math.random() * 6.283, r = reach * (.35 + Math.random() * .65); spark(x, y, Math.cos(a) * r, Math.sin(a) * r - 40, 1100 + Math.random() * 700, Math.random() * 180); }
+  }
+  function shower(count, seconds) {
+    if (still.matches) return;
+    for (var i = 0; i < count; i++) spark(Math.random() * innerWidth, -30, Math.random() * 120 - 60, innerHeight * (.45 + Math.random() * .6), 2000 + Math.random() * 1400, Math.random() * seconds * 1000);
+  }
+  var calm;
+  function wag(ms) { $('dog').classList.add('happy'); clearTimeout(calm); calm = setTimeout(function () { $('dog').classList.remove('happy'); }, ms); }
+
+  var chosen = function (name) { return document.querySelector('input[name=' + name + ']:checked').value; };
+  $('give').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var monthly = chosen('often') === 'monthly';
+    $('checkoutTitle').textContent = '$' + chosen('amount') + (monthly ? ' every month' : '') + ' for Biscuit';
+    $('pay').textContent = 'Pretend to pay $' + chosen('amount');
+    $('checkout').showModal();
+  });
+  $('cancel').addEventListener('click', function () { $('checkout').close(); });
+  $('pay').addEventListener('click', function () {
+    var before = given; given += +chosen('amount');
+    $('jar').classList.add('open'); setTimeout(function () { $('jar').classList.remove('open'); }, 1700);
+    $('checkout').close(); show(); wag(3500);
+    var filled = before < GOAL && given >= GOAL;
+    $('thanks').textContent = filled ? 'You filled the jar! Thank you from Biscuit.' : 'Thank you! Biscuit is wagging about it.';
+    $('jar').scrollIntoView({ block: 'nearest' });
+    burst($('jar'), filled ? 60 : 34, filled ? 260 : 180);
+    if (filled) shower(110, 2);
+  });
+  $('share').addEventListener('click', function () {
+    var ok = function () { $('thanks').textContent = 'Link copied. Thank you for sharing!'; }, no = function () { $('thanks').textContent = 'Copy the address at the top of your browser to share.'; };
+    navigator.clipboard ? navigator.clipboard.writeText(location.href).then(ok, no) : no();
+  });
+  $('goHome').addEventListener('click', function () {
+    $('page').classList.add('went-home'); $('thanks').textContent = ''; scrollTo(0, 0); $('homeTitle').focus({ preventScroll: true }); wag(7000);
+    burst($('dog'), 60, 320); shower(180, 3.5);
+  });
+  $('meetNext').addEventListener('click', function () { $('thanks').textContent = 'In the app, this opens the rescue’s other pets.'; });
+  $('kind').addEventListener('change', function () { fillJar(this.value); show(); });
+  $('reset').addEventListener('click', function () { given = START; $('page').classList.remove('went-home'); $('thanks').textContent = ''; show(); });
+  show();
+})();
+</script>
+</body>
+</html>

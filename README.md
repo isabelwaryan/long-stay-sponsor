@@ -35,6 +35,7 @@ Progress is easy to see, and sponsors hear the good news when their pet goes hom
 - [x] [Do happy or sad descriptions work better?](notebooks/02-happy-or-sad.ipynb)
 - [x] [A baseline, then the first model](notebooks/03-first-model.ipynb)
 - [x] [Tuning, error analysis and choosing the model for the app](notebooks/04-choosing-the-model.ipynb)
+- [x] [Sponsor page mockup](mockups/sponsor-page.html) (a made-up pet; open the file in a browser)
 - [ ] Web app and sandbox sponsor flow
 - [ ] Cost estimate per 1,000 users
 - [ ] Kaggle notebook, writeup and demo video
