@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Make a sponsor page (mockup)</title>
+<title>Make a sponsor page · Treat Jar (mockup)</title>
 <style>
   :root { --cream: #fff8ec; --card: #ffffff; --ink: #3b2a20; --soft: #6f5a4c; --line: #ecdcc4; --edge: #a38a76;
           --coral: #c8412b; --coral-dark: #a93420; --peach: #ffe3d3; --sun: #ffc94a; --leaf: #4c7a3a; }
@@ -52,10 +52,13 @@
   .sheet .fake { background: var(--coral); color: #fff; font-weight: 800; border-radius: 999px; text-align: center; padding: .55rem; margin-top: .7rem; }
   .spark { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 10; }
   #done { max-width: 34rem; margin: 2.5rem auto; text-align: center; } #done .thumb { width: 150px; height: 150px; margin: 0 auto 1rem; border-radius: 34px; } #done p { margin: 0 0 1.4rem; }
+  .brand { max-width: 1120px; margin: 0 auto; padding: 1rem 1.25rem 0; display: flex; align-items: center; gap: .7rem; line-height: 1.2; }
+  .brand svg { width: 34px; height: 43px; flex: none; } .brand b { display: block; font-size: 1.35rem; font-weight: 800; letter-spacing: -.01em; } .brand span { color: var(--soft); font-size: .98rem; }
 </style>
 </head>
 <body>
 <div class="demo"><span>Mockup: a made-up pet. Photos you try stay on this computer, and nothing is saved.</span></div>
+<header class="brand"><svg viewBox="0 0 30 38" aria-hidden="true"><rect x="3" y="8" width="24" height="28" rx="6" fill="#eaf6f8" stroke="#8fbccb" stroke-width="2.2"/><rect x="3" y="2" width="24" height="6" rx="3" fill="#c8412b"/><path d="M15 29C5 22 10 15 15 19C20 15 25 22 15 29Z" fill="#e4573d"/></svg><div><b>Treat Jar</b><span>Sponsor a pet on the way to a new home</span></div></header>
 <main>
   <a class="back" href="rescue-pets.html">‹ Your pets</a>
   <div id="edit">
@@ -114,7 +117,7 @@
   var JOY = { dog: 'What makes ' + n + '’s tail wag?', cat: 'What makes ' + n + ' purr?', rabbit: 'What makes ' + n + ' hop for joy?', bird: 'What makes ' + n + ' sing?' }[pet.kind];
   var STARTS = [[JOY, n + ' lights up when '], ['What is ' + n + ' like to be around?', 'Spend five minutes with ' + n + ' and '], ['What does a perfect day look like?', 'A perfect day for ' + n + ' starts with '], ['What’s a funny little habit?', 'Ask anyone here about ' + n + ' and they’ll tell you ']];
 
-  document.title = 'Make a page for ' + n + ' (mockup)';
+  document.title = 'Make a page for ' + n + ' · Treat Jar (mockup)';
   $('title').textContent = 'A page for ' + n;
   $('photoHint').textContent = 'One where you can see ' + n + '’s face, in daylight if you can.';
   $('storyLabel').textContent = 'Tell people about ' + n;

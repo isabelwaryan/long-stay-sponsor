@@ -1,4 +1,6 @@
-# Long-Stay Sponsor
+# Treat Jar
+
+**Sponsor a pet on the way to a new home**
 
 An entry for Kaggle's [PetFinder.my – AI Fur Good](https://www.kaggle.com/competitions/petfinder-ai-fur-good) hackathon
 (deadline February 28, 2027): a low-cost fundraising system for pet rescues, with machine learning doing real work
