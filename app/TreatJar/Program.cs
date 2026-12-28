@@ -14,6 +14,8 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddSingleton(model);
 builder.Services.AddSingleton<Suggester>();
 builder.Services.AddSingleton<DemoRescues>();
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddSingleton<SamplePages>();
 builder.Services.AddScoped(services => services.GetRequiredService<DemoRescues>()
     .For(services.GetRequiredService<IHttpContextAccessor>().HttpContext!));
 

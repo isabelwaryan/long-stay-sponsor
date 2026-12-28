@@ -1,0 +1,3 @@
+@{ var names = SamplePages.Names; }
+<span class="samples">@for (var i = 0; i < names.Length; i++)
+{<a asp-page="/Meet" asp-route-id="@names[i].ToLowerInvariant()">@names[i]</a>@(i == names.Length - 1 ? "." : i == names.Length - 2 ? " or " : ", ")}</span>

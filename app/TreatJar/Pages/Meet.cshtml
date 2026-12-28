@@ -1,12 +1,13 @@
-@page "{id:guid}"
+@page "{id}"
 @model MeetModel
-@{ ViewData["Public"] = true; ViewData["Mine"] = Model.IsMine; }
+@{ ViewData["Public"] = true; ViewData["Mine"] = Model.IsMine; ViewData["Sample"] = Model.IsSample; }
 @if (Model.Pet is not { } pet)
 {
   ViewData["Title"] = "This page isn’t here any more";
   <h1>This page isn’t here any more</h1>
   <p class="lead">The rescue may have taken it down, or it was a practice page. Those are forgotten after a day.</p>
   <p><a class="go" asp-page="/Index">See how Treat Jar works</a></p>
+  <p>Or see a finished page: <partial name="_SampleLinks" /></p>
   return;
 }
 @{
