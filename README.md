@@ -40,7 +40,8 @@ Progress is easy to see, and sponsors hear the good news when their pet goes hom
 - [x] [Sponsor page mockup](mockups/sponsor-page.html) (a made-up pet; open the file in a browser)
 - [x] [Rescue page mockup](mockups/rescue-pets.html): the pet list, its suggestions and their reasons
 - [x] [Page editor mockup](mockups/page-editor.html): photo, story and monthly goal, with a live preview
-- [ ] Web app and sandbox sponsor flow
+- [x] [Web app](app/TreatJar), first part: the pet list with the model's suggestions, adding a pet, and a care cost calculator
+- [ ] Web app: page editor, public sponsor page and pretend checkout
 - [ ] Cost estimate per 1,000 users
 - [ ] Kaggle notebook, writeup and demo video
 
@@ -53,6 +54,21 @@ python -m venv .venv
 
 The competition data is not included. Join the competition on Kaggle, accept its rules, then download the data into
 `data/` (instructions to follow).
+
+### The web app
+
+ASP.NET Core on .NET 10. It needs no Python and no competition data: the model is a 3 KB table of points.
+
+```powershell
+dotnet run --project app/TreatJar                   # then open http://localhost:5350
+dotnet run --project app/TreatJar -- check-model    # compares the C# scores with the Python model's
+```
+
+`model/export_points.py` retrains the model from the competition data and writes that table, along with made-up pets for
+the check.
+
+The cost calculator uses only the rescue's own prices ("a $45 bag lasts three weeks"). National averages for dogs and cats are shown
+for comparison, with their sources, and are never added in.
 
 ## Rules this project follows
 

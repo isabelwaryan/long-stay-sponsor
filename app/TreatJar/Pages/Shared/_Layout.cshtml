@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>@ViewData["Title"] · Treat Jar</title>
+  <link rel="icon" href="~/jar.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+  <div class="demo">
+    <span>Demo: made-up pets and a made-up rescue. Changes are only for you, and are forgotten after a day.</span>
+    <form method="post" asp-page="/Index" asp-page-handler="StartOver"><button>Start over</button></form>
+  </div>
+  <header class="brand">
+    <img src="~/jar.svg" width="34" height="43" alt="">
+    <div><b>Treat Jar</b><span>Sponsor a pet on the way to a new home</span></div>
+    @if (ViewData["About"] is true) { <p>Some pets wait a while for the right home. Treat Jar gives them a page of their own, where people can help cover a month of food and care.</p> }
+  </header>
+  <main id="main">@RenderBody()</main>
+  <script src="~/js/pets.js" asp-append-version="true"></script>
+  @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

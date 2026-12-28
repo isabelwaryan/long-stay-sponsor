@@ -1,0 +1,40 @@
+// Draws each pet's portrait (standing in for a photo), and the sparkles when there's good news.
+(function () {
+  // Simple portraits on a colored tile, standing in for photos
+  var TILE = { dog: '#cdeaf5', cat: '#ffe0d2', rabbit: '#dcefc6', bird: '#fff0bd', other: '#f3dcef' };
+  function face(p) {
+    var a = p.look[0], b = p.look[1], c = p.look[2], eyes = '<g fill="#2f211a"><circle cx="38" cy="50" r="4.6"/><circle cx="62" cy="50" r="4.6"/></g><g fill="#fff"><circle cx="39.6" cy="48.4" r="1.6"/><circle cx="63.6" cy="48.4" r="1.6"/></g>';
+    var mouth = '<path d="M50 63v4M42 66q4 5 8 1q4 4 8-1" fill="none" stroke="#2f211a" stroke-width="2.2" stroke-linecap="round"/>', art;
+    if (p.kind === 'dog') art = '<ellipse cx="50" cy="54" rx="31" ry="30" fill="' + a + '"/><path d="M50 25q5 12 6 24q10 6 8 16q-4 17-14 17t-14-17q-2-10 8-16q1-12 6-24Z" fill="' + c + '"/><path d="M30 27Q13 24 11 46Q11 68 20 68Q28 66 29 48Q30 36 36 30Z" fill="' + b + '"/><path d="M70 27Q87 24 89 46Q89 68 80 68Q72 66 71 48Q70 36 64 30Z" fill="' + b + '"/>' + eyes + '<path d="M43 58q7-4 14 0q0 6-7 6.500t-7-6.500Z" fill="#2f211a"/>' + mouth;
+    else if (p.kind === 'cat') art = '<path d="M21 46L22 16L42 28ZM79 46L78 16L58 28Z" fill="' + b + '"/><path d="M26 34L27 23L36 29ZM74 34L73 23L64 29Z" fill="#f2a79b"/><ellipse cx="50" cy="54" rx="32" ry="28" fill="' + a + '"/><ellipse cx="50" cy="66" rx="15" ry="12" fill="' + c + '"/><path d="M50 27v9M42 28l2 8M58 28l-2 8" stroke="' + b + '" stroke-width="3.500" stroke-linecap="round"/><g fill="#a9cf6a"><ellipse cx="37" cy="51" rx="6.500" ry="7"/><ellipse cx="63" cy="51" rx="6.500" ry="7"/></g><g fill="#2f211a"><ellipse cx="37" cy="51" rx="2.800" ry="5.800"/><ellipse cx="63" cy="51" rx="2.800" ry="5.800"/></g><path d="M46 60h8l-4 4Z" fill="#e58377"/>' + mouth + '<path d="M30 63l-14-2M30 67l-13 3M70 63l14-2M70 67l13 3" stroke="#fff" stroke-width="1.500" stroke-linecap="round"/>';
+    else if (p.kind === 'rabbit') art = '<path d="M38 34Q20 22 14 44Q10 70 20 76Q30 74 32 52ZM62 34Q80 22 86 44Q90 70 80 76Q70 74 68 52Z" fill="' + b + '"/><ellipse cx="50" cy="55" rx="27" ry="28" fill="' + a + '"/><ellipse cx="50" cy="68" rx="15" ry="13" fill="' + c + '"/>' + eyes + '<path d="M46 60h8l-4 4Z" fill="#e58377"/>' + mouth;
+    else if (p.kind === 'bird') art = '<path d="M50 14Q80 16 80 54Q80 90 50 92Q20 90 20 54Q20 16 50 14Z" fill="' + a + '"/><path d="M50 14Q77 16 78 46Q64 58 50 50Q36 58 22 46Q23 16 50 14Z" fill="' + p.look[2] + '"/><path d="M22 60Q30 88 44 90Q24 88 20 62ZM78 60Q70 88 56 90Q76 88 80 62Z" fill="' + b + '"/><g fill="#2f211a"><circle cx="37" cy="38" r="4.200"/><circle cx="63" cy="38" r="4.200"/></g><path d="M43 41q7-6 14 0q0 10-7 15q-7-5-7-15Z" fill="#ef9a3a"/>';
+    else art = '<g fill="' + b + '"><ellipse cx="50" cy="64" rx="19" ry="15"/><ellipse cx="25" cy="48" rx="8" ry="11"/><ellipse cx="41" cy="33" rx="8" ry="11"/><ellipse cx="59" cy="33" rx="8" ry="11"/><ellipse cx="75" cy="48" rx="8" ry="11"/></g>';
+    return '<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="100" fill="' + TILE[p.kind] + '"/>' + art + '</svg>';
+  }
+
+  var STAR = 'M12 0Q13 11 24 12Q13 13 12 24Q11 13 0 12Q11 11 12 0Z', HEART = 'M12 22C-6 10 4 -2 12 6C20 -2 30 10 12 22Z', TINTS = ['#ffc94a', '#e4573d', '#ff9e7a', '#7fb65a', '#f7b500'];
+  function shower(count) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for (var i = 0; i < count; i++) (function () {
+      var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), size = 12 + Math.random() * 22, x = Math.random() * innerWidth, dx = Math.random() * 120 - 60, dy = innerHeight * (.5 + Math.random() * .6), time = 2000 + Math.random() * 1400, wait = Math.random() * 2000;
+      s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('width', size); s.setAttribute('height', size); s.setAttribute('class', 'spark'); s.setAttribute('aria-hidden', 'true');
+      s.innerHTML = '<path d="' + (Math.random() < .65 ? STAR : HEART) + '" fill="' + TINTS[Math.floor(Math.random() * 5)] + '"/>';
+      document.body.appendChild(s);
+      s.animate([{ transform: 'translate(' + x + 'px,-40px) scale(.4)', opacity: 1 }, { transform: 'translate(' + (x + dx) + 'px,' + dy + 'px) scale(1) rotate(200deg)', opacity: 0 }], { duration: time, delay: wait, fill: 'both', easing: 'ease-out' });
+      setTimeout(function () { s.remove(); }, time + wait + 50);
+    })();
+  }
+
+  document.querySelectorAll('.face').forEach(function (el) {
+    var look = el.dataset.look.split(' ');
+    if (look.length === 3) el.innerHTML = face({ kind: el.dataset.kind, look: look });
+  });
+  if (document.querySelector('[data-shower=True]')) shower(130);
+  // "How it works" stays folded once someone has folded it
+  var how = document.getElementById('how');
+  if (how) {
+    try { if (localStorage.getItem('howFolded')) how.open = false; } catch (e) { }
+    how.addEventListener('toggle', function () { try { if (how.open) localStorage.removeItem('howFolded'); else localStorage.setItem('howFolded', '1'); } catch (e) { } });
+  }
+})();

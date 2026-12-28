@@ -1,5 +1,5 @@
 # --- Competition data: the rules forbid redistributing it, so it never goes in the public repo ---
-data/
+/data/
 *.csv
 *.zip
 *.parquet
@@ -21,7 +21,7 @@ __pycache__/
 .ipynb_checkpoints/
 
 # --- Trained model files: regenerate from the notebook (small exported models for the app can be added on purpose later) ---
-models/
+/models/
 
 # --- Editors and OS ---
 .vscode/
@@ -29,3 +29,7 @@ models/
 *.user
 Thumbs.db
 .DS_Store
+
+# --- .NET build output ---
+bin/
+obj/

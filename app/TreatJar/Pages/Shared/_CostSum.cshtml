@@ -1,0 +1,10 @@
+@model CostsModel
+@{ var c = Model.Costs; var waiting = c.Waiting().ToList(); }
+<h2>@Model.Pet.Name’s month</h2>
+<dl>
+  <div><dt>Food and treats</dt><dd>@CostsModel.Dollars(c.Food)</dd></div>
+  <div><dt>Vet and medicine</dt><dd>@CostsModel.Dollars(c.Vet)</dd></div>
+  <div><dt>Anything else</dt><dd>@CostsModel.Dollars(c.Other)</dd></div>
+  <div class="total"><dt>A month of care</dt><dd>$@c.Goal.ToString("N0", System.Globalization.CultureInfo.InvariantCulture)</dd></div>
+</dl>
+@if (waiting.Count > 0) { <p class="tip">Still to add: @string.Join(", ", waiting).</p> }

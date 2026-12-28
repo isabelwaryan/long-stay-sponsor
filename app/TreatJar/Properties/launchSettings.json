@@ -1,0 +1,1 @@
+{ "profiles": { "TreatJar": { "commandName": "Project", "applicationUrl": "http://localhost:5350", "environmentVariables": { "ASPNETCORE_ENVIRONMENT": "Development" } } } }

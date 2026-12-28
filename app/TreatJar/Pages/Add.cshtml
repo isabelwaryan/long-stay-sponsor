@@ -1,0 +1,48 @@
+@page
+@model AddModel
+@{ ViewData["Title"] = "Add a pet"; }
+<a class="back" asp-page="/Index">‹ Your pets</a>
+<h1>Add a pet</h1>
+<p class="lead">A best guess is fine for any of these.</p>
+<form method="post" class="add">
+  <div asp-validation-summary="ModelOnly" class="wrong"></div>
+  <fieldset>
+    <legend>Who is it?</legend>
+    <div class="fields">
+      <div><label asp-for="Input.Name">Name</label><input asp-for="Input.Name" autocomplete="off"><span asp-validation-for="Input.Name" class="wrong"></span></div>
+      <div><label asp-for="Input.Kind">Kind</label><select asp-for="Input.Kind" asp-items="Html.GetEnumSelectList<Kind>()"></select></div>
+      <div id="breedBox"><label asp-for="Input.BreedId">Breed or coat</label>
+        <select asp-for="Input.BreedId">
+          <option value="0">Another breed, or not sure</option>
+          @foreach (var group in Breeds.All.GroupBy(b => b.Kind))
+          {
+            <optgroup label="@(group.Key)s" data-kind="@((int)group.Key)">@foreach (var b in group) { <option value="@b.Id">@b.Name</option> }</optgroup>
+          }
+        </select></div>
+      <div id="otherBox"><label asp-for="Input.KindOrBreed">What kind, in a word or two</label><input asp-for="Input.KindOrBreed" autocomplete="off"><span asp-validation-for="Input.KindOrBreed" class="wrong"></span></div>
+      <div><label asp-for="Input.Age">Age</label>
+        <span class="pair"><input asp-for="Input.Age" inputmode="numeric"><select asp-for="Input.AgeIn" aria-label="Age in"><option value="months">months</option><option value="years">years</option></select></span>
+        <span asp-validation-for="Input.Age" class="wrong"></span></div>
+      <div><label asp-for="Input.Gender">Male or female</label><select asp-for="Input.Gender"><option value="Female">Female</option><option value="Male">Male</option><option value="Group">A mix (more than one pet)</option></select></div>
+      <div><label asp-for="Input.HowMany">How many pets together</label><input asp-for="Input.HowMany" inputmode="numeric"><span asp-validation-for="Input.HowMany" class="wrong"></span></div>
+      <div><label asp-for="Input.Arrived">With you since</label><input asp-for="Input.Arrived" type="date" max="@DateTime.UtcNow.ToString("yyyy-MM-dd")"><span asp-validation-for="Input.Arrived" class="wrong"></span></div>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>A few details</legend>
+    <div class="fields">
+      <div><label asp-for="Input.Size">Size when grown</label><select asp-for="Input.Size"><option value="Small">Small</option><option value="Medium">Medium</option><option value="Large">Large</option><option value="ExtraLarge">Extra large</option></select></div>
+      <div><label asp-for="Input.Fur">Fur</label><select asp-for="Input.Fur"><option>Short</option><option>Medium</option><option>Long</option></select></div>
+      <div><label asp-for="Input.Vaccinated">Vaccinated</label><select asp-for="Input.Vaccinated"><option value="Yes">Yes</option><option value="No">Not yet</option><option value="NotSure">Not sure</option></select></div>
+      <div><label asp-for="Input.Dewormed">Dewormed</label><select asp-for="Input.Dewormed"><option value="Yes">Yes</option><option value="No">Not yet</option><option value="NotSure">Not sure</option></select></div>
+      <div><label asp-for="Input.Sterilized">Spayed or neutered</label><select asp-for="Input.Sterilized"><option value="Yes">Yes</option><option value="No">Not yet</option><option value="NotSure">Not sure</option></select></div>
+      <div><label asp-for="Input.Health">Health</label><select asp-for="Input.Health"><option value="Healthy">Healthy</option><option value="MinorCare">Needs a little care</option><option value="MajorCare">Needs a lot of care</option></select></div>
+      <div><label asp-for="Input.Photos">Photos you have so far</label><input asp-for="Input.Photos" inputmode="numeric"><span asp-validation-for="Input.Photos" class="wrong"></span></div>
+      <div class="tick"><input asp-for="Input.HasFee"><label asp-for="Input.HasFee">There’s an adoption fee</label></div>
+    </div>
+  </fieldset>
+  <div class="story"><label asp-for="Input.Story">Tell people a little about them</label>
+    <textarea asp-for="Input.Story" rows="4"></textarea><span asp-validation-for="Input.Story" class="wrong"></span></div>
+  <button class="go">Add this pet</button>
+</form>
+@section Scripts { <script src="~/js/add.js" asp-append-version="true"></script> }

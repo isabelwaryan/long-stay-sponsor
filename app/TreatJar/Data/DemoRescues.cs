@@ -1,0 +1,75 @@
+using System.Collections.Concurrent;
+
+namespace TreatJar.Data;
+
+/// <summary>One visitor's practice rescue.</summary>
+public sealed class Rescue(IEnumerable<Pet> pets)
+{
+    public const int MostPets = 60;
+    private readonly Lock _lock = new();
+    private List<Pet> _pets = [.. pets];
+
+    public string Name => "Sunny Lane Pet Rescue";
+    internal DateTime LastUsed = DateTime.UtcNow;
+
+    public IReadOnlyList<Pet> Pets { get { lock (_lock) return [.. _pets]; } }
+    public Pet? Find(Guid id) => Pets.FirstOrDefault(p => p.Id == id);
+    public bool Add(Pet pet) { lock (_lock) { if (_pets.Count >= MostPets) return false; _pets.Insert(0, pet); return true; } }
+    public void StartOver() { lock (_lock) _pets = [.. DemoPets.Make(DateOnly.FromDateTime(DateTime.UtcNow))]; }
+}
+
+/// <summary>
+/// Every visitor gets their own practice rescue with the same made-up pets, so nobody sees what anyone else typed.
+/// Kept in memory only: it's gone after a day without a visit, or when the app restarts.
+/// </summary>
+public sealed class DemoRescues
+{
+    private const string Cookie = "treatjar-demo";
+    private const int MostRescues = 1000;
+    private static readonly TimeSpan Keep = TimeSpan.FromDays(1);
+    private readonly ConcurrentDictionary<Guid, Rescue> _rescues = new();
+
+    public Rescue For(HttpContext http)
+    {
+        if (!Guid.TryParse(http.Request.Cookies[Cookie], out var id) || !_rescues.TryGetValue(id, out var rescue))
+        {
+            MakeRoom();
+            id = Guid.NewGuid();     // always a new one: never trust an id the visitor made up
+            rescue = _rescues[id] = new Rescue(DemoPets.Make(DateOnly.FromDateTime(DateTime.UtcNow)));
+            http.Response.Cookies.Append(Cookie, id.ToString(), new CookieOptions
+            {
+                HttpOnly = true, Secure = http.Request.IsHttps, SameSite = SameSiteMode.Lax, IsEssential = true, MaxAge = Keep
+            });
+        }
+        rescue.LastUsed = DateTime.UtcNow;
+        return rescue;
+    }
+
+    private void MakeRoom()
+    {
+        if (_rescues.Count < MostRescues) return;
+        var old = DateTime.UtcNow - Keep;
+        foreach (var (id, _) in _rescues.Where(r => r.Value.LastUsed < old).ToList()) _rescues.TryRemove(id, out _);
+        foreach (var (id, _) in _rescues.OrderBy(r => r.Value.LastUsed).Take(_rescues.Count - MostRescues + 1).ToList()) _rescues.TryRemove(id, out _);
+    }
+}
+
+/// <summary>The made-up pets everyone starts with. Which ones are suggested, and why, is worked out by the model.</summary>
+public static class DemoPets
+{
+    public static IEnumerable<Pet> Make(DateOnly today) =>
+    [
+        new() { Name = "Duke", Kind = Kind.Dog, AgeMonths = 72, BreedId = 307, Gender = Gender.Male, Size = GrownSize.Large, Photos = 4, Arrived = today.AddDays(-125), Look = "#6b5a50 #45372f #d8c4ae",
+            Story = "Duke is a gentle old soul who leans on your legs when he wants a scratch. He walks nicely on a lead and naps through thunderstorms." },
+        new() { Name = "Rosie", Kind = Kind.Dog, AgeMonths = 36, BreedId = 307, Photos = 1, Arrived = today.AddDays(-15), Look = "#e9c79a #b98a55 #fff6e8",
+            Story = "Rosie loves everyone she meets, and her tail never stops. She knows sit and paw and is learning to wait at the door for her walk." },
+        new() { Name = "Olive", Kind = Kind.Cat, AgeMonths = 24, BreedId = 266, Photos = 3, Arrived = today.AddDays(-22), Look = "#8d8f94 #6b6d73 #eceef0", Story = "Quiet and sweet. Likes windows." },
+        new() { Name = "Pepper", Kind = Kind.Cat, AgeMonths = 7, BreedId = 266, Photos = 0, Arrived = today.AddDays(-5), Look = "#3f3a3c #2b2729 #5a5456", Story = "Pepper chases her own tail and always wins." },
+        new() { Name = "Clover", Kind = Kind.Rabbit, KindOrBreed = "Lop rabbit", AgeMonths = 12, Photos = 3, Arrived = today.AddDays(-95), Look = "#cbb299 #a98c70 #fff6ea", Story = "Clover hops over for parsley." },
+        new() { Name = "Sunny", Kind = Kind.Dog, AgeMonths = 2, BreedId = 109, Gender = Gender.Male, Size = GrownSize.Large, Fur = Fur.Medium, Sterilized = YesNo.No, Photos = 6, Arrived = today.AddDays(-7), Look = "#f0c67c #d9a24e #fff2d6",
+            Story = "Sunny is a bundle of paws and enthusiasm. He sleeps with his toy duck and wakes up ready to meet the whole world." },
+        new() { Name = "Noodle", Kind = Kind.Cat, AgeMonths = 2, BreedId = 292, Sterilized = YesNo.No, Photos = 5, Arrived = today.AddDays(-14), Look = "#f1e4d1 #8b6b55 #fffaf2",
+            Story = "Noodle talks all day long and will tell you exactly when dinner is late. She loves laps, sunny spots and her brother’s ears." },
+        new() { Name = "Kiwi", Kind = Kind.Bird, KindOrBreed = "Parakeet", AgeMonths = 12, Photos = 2, Arrived = today.AddDays(-21), Look = "#8fcf5b #5fa03a #f7e04d", Story = "Kiwi whistles along with the kettle." }
+    ];
+}
