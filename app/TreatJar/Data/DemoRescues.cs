@@ -31,10 +31,11 @@ public sealed class DemoRescues
 
     public Rescue For(HttpContext http)
     {
-        if (!Guid.TryParse(http.Request.Cookies[Cookie], out var id) || !_rescues.TryGetValue(id, out var rescue))
+        var rescue = Existing(http);
+        if (rescue is null)
         {
             MakeRoom();
-            id = Guid.NewGuid();     // always a new one: never trust an id the visitor made up
+            var id = Guid.NewGuid();     // always a new one: never trust an id the visitor made up
             rescue = _rescues[id] = new Rescue(DemoPets.Make(DateOnly.FromDateTime(DateTime.UtcNow)));
             http.Response.Cookies.Append(Cookie, id.ToString(), new CookieOptions
             {
@@ -43,6 +44,25 @@ public sealed class DemoRescues
         }
         rescue.LastUsed = DateTime.UtcNow;
         return rescue;
+    }
+
+    /// <summary>The visitor's own rescue if they have one. Someone who only followed a link doesn't.</summary>
+    public Rescue? Existing(HttpContext http) =>
+        Guid.TryParse(http.Request.Cookies[Cookie], out var id) && _rescues.TryGetValue(id, out var rescue) ? rescue : null;
+
+    /// <summary>
+    /// A pet whose page has been put up, in anyone's rescue: this is what a shared link opens. The pet's id is a long
+    /// random one, so a page is found only through its link, and nothing else in that rescue can be reached from it.
+    /// </summary>
+    public (Pet Pet, SponsorPage Page, Rescue Rescue)? Shared(Guid petId)
+    {
+        foreach (var rescue in _rescues.Values)
+            if (rescue.Find(petId) is { Place: Place.HasPage or Place.WentHome, Page: { } page } pet)
+            {
+                rescue.LastUsed = DateTime.UtcNow;
+                return (pet, page, rescue);
+            }
+        return null;
     }
 
     /// <summary>Photos live in memory too, so when there are too many, the rescues left longest lose theirs first.</summary>
@@ -84,7 +104,7 @@ public static class DemoPets
         new() { Name = "Pepper", Kind = Kind.Cat, AgeMonths = 7, BreedId = 266, Photos = 0, Arrived = today.AddDays(-5), Look = "#3f3a3c #2b2729 #5a5456", Story = "Pepper chases her own tail and always wins." },
         new() { Name = "Clover", Kind = Kind.Rabbit, KindOrBreed = "Lop rabbit", AgeMonths = 12, Photos = 3, Arrived = today.AddDays(-95), Look = "#cbb299 #a98c70 #fff6ea", Story = "Clover hops over for parsley." },
         new() { Name = "Biscuit", Kind = Kind.Dog, AgeMonths = 24, BreedId = 307, Gender = Gender.Male, Photos = 5, Arrived = today.AddDays(-128), Look = "#dca566 #a9703a #fff3df",
-            Place = Place.HasPage, Given = 78, Story = Biscuit, Page = new(Biscuit, 60, 45, 15) },
+            Place = Place.HasPage, Given = 78, Drawing = "/img/biscuit.svg", Story = Biscuit, Page = new(Biscuit, 60, 45, 15) },
         new() { Name = "Maple", Kind = Kind.Cat, AgeMonths = 60, BreedId = 264, Fur = Fur.Long, Photos = 4, Arrived = today.AddDays(-185), Look = "#e39a55 #c47831 #ffeeda",
             Place = Place.HasPage, Given = 90, Story = Maple, Page = new(Maple, 40, 35, 15) },
         new() { Name = "Sunny", Kind = Kind.Dog, AgeMonths = 2, BreedId = 109, Gender = Gender.Male, Size = GrownSize.Large, Fur = Fur.Medium, Sterilized = YesNo.No, Photos = 6, Arrived = today.AddDays(-7), Look = "#f0c67c #d9a24e #fff2d6",

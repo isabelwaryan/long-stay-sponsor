@@ -101,3 +101,20 @@ h2:focus { outline: none; }
 .gifts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .45rem; } .gifts div { border: 2px solid var(--line); border-radius: 13px; text-align: center; padding: .35rem .2rem; font-size: .85rem; line-height: 1.2; } .gifts b { display: block; font-size: 1.1rem; }
 .fake { background: var(--coral); color: #fff; font-weight: 800; border-radius: 999px; text-align: center; padding: .55rem; margin-top: .7rem; }
 .enter { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; }
+.mine { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin: 0 0 1rem; } .mine .back { margin: 0; }
+.meet { display: grid; gap: 1.75rem 3rem; margin-top: .75rem; } .meet > * { min-width: 0; } .meet .big { aspect-ratio: 1; border-radius: 28px; } .meet h1 { font-size: clamp(2.2rem, 6vw, 3.1rem); overflow-wrap: anywhere; margin-bottom: .35rem; } .meet p { margin: 0 0 1rem; } .meet .story { white-space: pre-line; overflow-wrap: anywhere; }
+@media (min-width: 760px) { .meet { grid-template-columns: 1fr 1fr; align-items: start; } }
+@media (max-width: 759px) { .meet .big { aspect-ratio: 1.25; } }
+.jar-row { display: grid; grid-template-columns: 140px 1fr; gap: 1.1rem; align-items: center; margin-bottom: .5rem; } .jar-row svg { width: 100%; height: auto; overflow: visible; } .jar-text p { margin: .2rem 0 0; color: var(--soft); }
+.treat { opacity: 0; transform: translateY(-190px); } .treat.in { opacity: 1; transform: none; transition: transform .55s cubic-bezier(.45, 0, .7, 1.12), opacity .12s; }
+.lid { transform-origin: 186px 62px; transition: transform .35s ease-out; } .open .lid { transform: translate(14px, -10px) rotate(32deg); }
+.amount { font-size: 1.6rem; font-weight: 800; line-height: 1.15; }
+#give fieldset { border: 0; padding: 0; margin: 0 0 1rem; min-width: 0; } #give legend { font-weight: 700; padding: 0; margin-bottom: .5rem; }
+.choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; } .often { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.pick { position: relative; } .pick input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
+.pick span { display: block; text-align: center; border: 2px solid var(--line); background: var(--card); border-radius: 16px; padding: .6rem .4rem; height: 100%; line-height: 1.25; font-size: .95rem; } .pick b { display: block; font-size: 1.3rem; }
+.pick input:checked + span { border-color: var(--coral); background: var(--peach); } .pick input:focus-visible + span { outline: 3px solid var(--leaf); outline-offset: 2px; }
+.go.wide { width: 100%; font-size: 1.15rem; padding: .8rem 1.4rem; } .pretend { text-align: center; } .meet .pretend { margin: .5rem 0 0; } .share { width: 100%; padding: .7rem; } .meet .cheer { text-align: center; margin: 0 0 .5rem; }
+dialog { border: 0; border-radius: 24px; padding: 1.6rem; width: min(92vw, 400px); color: var(--ink); background: var(--card); } dialog::backdrop { background: rgb(59 42 32 / .5); } dialog h2 { margin: 0 0 .5rem; overflow-wrap: anywhere; } dialog p { margin: 0 0 1.1rem; }
+@media (prefers-reduced-motion: reduce) { .treat.in, .lid { transition: none; } }
+@media (max-width: 420px) { .jar-row { grid-template-columns: 110px 1fr; } .amount { font-size: 1.35rem; } }

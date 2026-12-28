@@ -1,0 +1,3 @@
+@model Pet
+@if (Model.Photo is null && Model.Drawing is { } drawing) { <img class="face" src="@drawing" alt="Drawing of @Model.Name"> }
+else { <partial name="_Face" model="Model" /> }

@@ -42,7 +42,14 @@ public sealed class Pet
 
     /// <summary>What sponsors see, once the page is up.</summary>
     public SponsorPage? Page { get; set; }
-    public int Given { get; set; }
+    public int Given { get => _given; init => _given = value; }
+    private int _given;
+
+    /// <summary>Adds a pretend gift to the jar. Two people can give at the same moment.</summary>
+    public int Receive(int dollars) => _given > 1_000_000 ? _given : Interlocked.Add(ref _given, dollars);
+
+    /// <summary>A drawing to show large when there's no photo, for the made-up pets that have one.</summary>
+    public string? Drawing { get; init; }
     public DateOnly? NotNowUntil { get; set; }
 
     public int DaysHere(DateOnly today) => Math.Max(0, today.DayNumber - Arrived.DayNumber);

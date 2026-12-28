@@ -41,7 +41,7 @@ public sealed class EditModel(Rescue rescue, DemoRescues rescues) : PageModel
             Kind.Bird => $"What makes {Pet.Name} sing?",
             _ => $"What makes {Pet.Name} happy?"
         }, $"{Pet.Name} lights up when "),
-        ($"What is {Pet.Name} like to be around?", $"Spend five minutes with {Pet.Name} and "),
+        ($"What’s {Pet.Name}’s personality like?", $"{Pet.Name} is the kind of pet who "),
         ("What does a perfect day look like?", $"A perfect day for {Pet.Name} starts with "),
         ("What’s a funny little habit?", $"Ask anyone here about {Pet.Name} and they’ll tell you ")
     ];
@@ -89,9 +89,9 @@ public sealed class EditModel(Rescue rescue, DemoRescues rescues) : PageModel
         Pet.Story = page.Story;
         Pet.Draft = null;
         Pet.Place = Place.HasPage;
-        Said = first ? $"{Pet.Name} has a sponsor page!" : $"{Pet.Name}’s page is up to date.";
+        Said = first ? $"{Pet.Name}’s page is up! Copy the link to share it." : $"{Pet.Name}’s page is up to date.";
         Sparkle = first;
-        return RedirectToPage("/Index");
+        return RedirectToPage("/Meet", new { id });
     }
 
     public IActionResult OnPostTakeDown(Guid id)

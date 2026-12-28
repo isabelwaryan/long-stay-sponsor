@@ -3,7 +3,7 @@
 <li class="pet">
   <partial name="_Face" model="pet" />
   <div>
-    <h3 class="name">@pet.Name</h3>
+    <h3 class="name">@if (pet.Page is not null) { <a asp-page="/Meet" asp-route-id="@pet.Id">@pet.Name</a> } else { @pet.Name }</h3>
     <p class="facts">@Words.Facts(pet)@(pet.Place == Place.WentHome || Model.Suggestion?.Why.StartsWith("With you") == true ? "" : $" · here {Words.Span(Model.DaysHere)}")</p>
     @if (Model.Suggestion is { } idea)
     {
@@ -17,9 +17,11 @@
   {
     <form class="acts" method="post">
       <input type="hidden" name="id" value="@pet.Id">
-      <a class="@(Model.Suggestion is null ? "soft" : "go")" asp-page="/Edit" asp-route-id="@pet.Id" aria-label="@(pet.Place == Place.HasPage ? "Edit page" : "Make a page"): @pet.Name">@(pet.Place == Place.HasPage ? "Edit page" : "Make a page")</a>
+      @if (pet.Place == Place.HasPage) { <a class="soft" asp-page="/Meet" asp-route-id="@pet.Id" aria-label="See page: @pet.Name">See page</a> }
+      <a class="@(Model.Suggestion is null ? "soft" : "go")" asp-page="/Edit" asp-route-id="@pet.Id" aria-label="@(pet.Place == Place.HasPage ? "Edit page" : "Make a page"): @pet.Name">@(pet.Place == Place.HasPage ? "Edit" : "Make a page")</a>
       <button class="soft" asp-page-handler="WentHome" aria-label="Went home!: @pet.Name">Went home!</button>
       @if (Model.Suggestion is not null) { <button class="quiet" asp-page-handler="NotNow" aria-label="Not now: @pet.Name">Not now</button> }
+      @if (pet.Place == Place.HasPage) { <button type="button" class="quiet" data-copy="@Url.Page("/Meet", new { id = pet.Id })" aria-label="Copy link: @pet.Name" hidden>Copy link</button> }
     </form>
   }
 </li>

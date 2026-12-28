@@ -31,7 +31,16 @@
     if (look.length === 3) el.innerHTML = face({ kind: el.dataset.kind, look: look });
   }); }
   draw(document);
-  window.TreatJar = { draw: draw };
+  window.TreatJar = { draw: draw, shower: shower };
+  // "Copy link" beside each live page
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    if (!navigator.clipboard) return;       // only works on https and localhost; the page's address bar still does
+    b.hidden = false;
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(new URL(b.dataset.copy, location.href).href).then(function () { b.textContent = 'Copied!'; }, function () { b.textContent = 'Try again'; });
+      setTimeout(function () { b.textContent = 'Copy link'; }, 2500);
+    });
+  });
   if (document.querySelector('[data-shower=True]')) shower(130);
   // "How it works" stays folded once someone has folded it
   var how = document.getElementById('how');

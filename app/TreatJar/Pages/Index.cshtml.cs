@@ -55,7 +55,7 @@ public sealed class IndexModel(Rescue rescue, Suggester suggester) : PageModel
         if (rescue.Find(id) is { } pet)
         {
             pet.Place = Place.WentHome;
-            Said = $"{pet.Name} went home!";
+            Said = pet.Page is null ? $"{pet.Name} went home!" : $"{pet.Name} went home! Their page now shares the good news with sponsors.";
             Sparkle = true;
         }
         return RedirectToPage();

@@ -4,14 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>@ViewData["Title"] · Treat Jar</title>
+  @if (ViewData["Public"] is true)
+  {
+    <meta name="robots" content="noindex">
+    <meta property="og:title" content="@ViewData["Title"] · Treat Jar">
+    <meta property="og:description" content="@ViewData["Description"]">
+  }
   <link rel="icon" href="~/jar.svg" type="image/svg+xml">
   <link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
 </head>
 <body>
   <a class="skip" href="#main">Skip to the page</a>
   <div class="demo">
-    <span>Demo: made-up pets and a made-up rescue. Changes are only for you, and are forgotten after a day.</span>
-    <form method="post" asp-page="/Index" asp-page-handler="StartOver"><button>Start over</button></form>
+    @if (ViewData["Public"] is true)
+    {
+      <span>Demo: a practice page. No real payments, and it’s forgotten after a day.</span>
+      @if (ViewData["Mine"] is not true) { <a asp-page="/Index">Try Treat Jar</a> }
+    }
+    else
+    {
+      <span>Demo: made-up pets and a made-up rescue. Only you see your changes, unless you share a pet’s page. All forgotten after a day.</span>
+      <form method="post" asp-page="/Index" asp-page-handler="StartOver"><button>Start over</button></form>
+    }
   </div>
   <header class="brand">
     <img src="~/jar.svg" width="34" height="43" alt="">

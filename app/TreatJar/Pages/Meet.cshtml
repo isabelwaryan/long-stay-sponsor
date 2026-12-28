@@ -1,0 +1,83 @@
+@page "{id:guid}"
+@model MeetModel
+@{ ViewData["Public"] = true; ViewData["Mine"] = Model.IsMine; }
+@if (Model.Pet is not { } pet)
+{
+  ViewData["Title"] = "This page isn’t here any more";
+  <h1>This page isn’t here any more</h1>
+  <p class="lead">The rescue may have taken it down, or it was a practice page. Those are forgotten after a day.</p>
+  <p><a class="go" asp-page="/Index">See how Treat Jar works</a></p>
+  return;
+}
+@{
+  var name = pet.Name; var goal = Model.Written.Goal; var full = pet.Given >= goal;
+  ViewData["Title"] = Model.IsHome ? $"{name} went home!" : $"Meet {name}";
+  ViewData["Description"] = Model.IsHome ? $"Thank you to everyone who helped {name} on the way to a new home." : $"Help cover {name}’s care on the way to a new home.";
+}
+@if (Model.IsMine)
+{
+  <p class="mine"><a class="back" asp-page="/Index">‹ Your pets</a> @if (!Model.IsHome) { <a class="soft" asp-page="/Edit" asp-route-id="@pet.Id">Edit this page</a> }</p>
+}
+@if (Model.Said is { } said) { <p class="said" role="status" data-shower="@Model.Sparkle">@said</p> }
+<p class="rescue">@Model.RescueName</p>
+<div class="meet">
+  <div class="big" id="portrait"><partial name="_BigFace" model="pet" /></div>
+  <div>
+  @if (Model.IsHome)
+  {
+    <h1>@name went home!</h1>
+    <p>Thank you to everyone who helped along the way. You were part of this.</p>
+    <p class="tip">Monthly gifts for @name have stopped. They never move to another pet unless you choose one.</p>
+  }
+  else
+  {
+    <h1>Meet @name</h1>
+    <p class="facts">@Words.Facts(pet)</p>
+    <p class="story">@Model.Written.Story</p>
+    <p>Help cover @name’s care on the way to a new home.</p>
+    <div class="jar-row">
+      <svg id="jar" viewBox="0 0 240 290" role="progressbar" aria-label="This month’s care for @name" aria-valuemin="0" aria-valuemax="@goal" aria-valuenow="@Math.Min(pet.Given, goal)" data-fill="@Model.JarFill" data-given="@pet.Given" data-goal="@goal">
+        <ellipse cx="120" cy="278" rx="92" ry="9" fill="#ecdcc4"/>
+        <path d="M58 78 H182 Q214 92 214 128 V240 Q214 274 180 274 H60 Q26 274 26 240 V128 Q26 92 58 78Z" fill="#eaf6f8"/>
+        <g id="treats"></g>
+        <path d="M58 78 H182 Q214 92 214 128 V240 Q214 274 180 274 H60 Q26 274 26 240 V128 Q26 92 58 78Z" fill="none" stroke="#8fbccb" stroke-width="6"/>
+        <path d="M44 132 V226" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".75"/>
+        <rect x="52" y="66" width="136" height="16" rx="8" fill="#cfe6ec" stroke="#8fbccb" stroke-width="5"/>
+        <g class="lid"><circle cx="120" cy="28" r="13" fill="#c8412b"/><path d="M54 64 Q56 38 92 38 H148 Q184 38 186 64Z" fill="#e4573d"/><rect x="46" y="55" width="148" height="14" rx="7" fill="#c8412b"/></g>
+        <g transform="translate(120 206)"><circle r="33" fill="#fff8ec" stroke="#e4573d" stroke-width="4"/><path d="M0 17 C-34 -5 -14 -24 0 -9 C14 -24 34 -5 0 17Z" fill="#e4573d"/></g>
+      </svg>
+      <div class="jar-text"><div class="amount" id="amount">@(full ? "The jar is full!" : $"{CostsModel.Dollars(pet.Given)} of {CostsModel.Dollars(goal)}")</div>
+        <p id="amountNote">@(full ? "This month is covered. Anything more goes toward next month." : "for this month’s food and care")</p></div>
+    </div>
+    <p class="cheer" id="thanks" role="status"></p>
+    <form method="post" asp-page-handler="Give" id="give" data-name="@name" data-thanks="@Model.Thanks">
+      <fieldset><legend>Fill @name’s jar</legend>
+        <div class="choices">
+          @foreach (var (gift, i) in Model.Written.Gifts().Select((g, i) => (g, i)))
+          {
+            <label class="pick"><input type="radio" name="amount" value="@gift.Dollars" checked="@(i == 1)"><span><b>$@gift.Dollars</b>@gift.Covers</span></label>
+          }
+        </div></fieldset>
+      <fieldset><legend>How often?</legend>
+        <div class="often">
+          <label class="pick"><input type="radio" name="often" value="once" checked><span>Just once</span></label>
+          <label class="pick"><input type="radio" name="often" value="monthly"><span>Every month</span></label>
+        </div></fieldset>
+      <button class="go wide">Sponsor @name</button>
+      <p class="tip pretend">This is a demo. Giving is pretend and nothing is charged.</p>
+    </form>
+  }
+    <button type="button" class="plain share" id="share" hidden>Copy the link to share</button>
+    <p class="cheer" id="shared" role="status"></p>
+  </div>
+</div>
+@if (!Model.IsHome)
+{
+  <dialog id="checkout" aria-labelledby="checkoutTitle">
+    <h2 id="checkoutTitle"></h2>
+    <p>This stands in for the payment company’s secure page. Nothing is charged and no card is needed.</p>
+    <button type="button" class="go wide" id="pay"></button>
+    <button type="button" class="plain share" id="cancel">Go back</button>
+  </dialog>
+}
+@section Scripts { <script src="~/js/meet.js" asp-append-version="true"></script> }
