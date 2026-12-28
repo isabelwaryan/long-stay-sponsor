@@ -1,0 +1,50 @@
+@page "{id:guid}"
+@model EditModel
+@{ var pet = Model.Pet; var live = pet.Place == Place.HasPage; ViewData["Title"] = $"A page for {pet.Name}"; }
+<a class="back" asp-page="/Index">‹ Your pets</a>
+<h1>A page for @pet.Name</h1>
+<p class="lead">A photo, a few words and a monthly goal. You can change any of it later.</p>
+@if (Model.Said is { } said) { <p class="said" role="status">@said</p> }
+<div class="work">
+  <form method="post" class="add" id="edit" enctype="multipart/form-data">
+    @* Enter in a box uses a form’s first button, so that one saves *@
+    <button class="enter" tabindex="-1" aria-hidden="true" asp-page-handler=""></button>
+    <div class="step">
+      <h2>A photo</h2>
+      <p class="tip">One where you can see @pet.Name’s face, in daylight if you can.</p>
+      <div class="photo-row"><div class="thumb" id="thumb"><partial name="_Face" model="pet" /></div>
+        <div><span class="file" id="file" hidden><input type="file" name="Upload" id="photo" accept="image/*" aria-label="Choose a photo" aria-describedby="photoSaid"><span class="soft">Choose a photo</span></span>
+        <noscript><p class="tip">Adding a photo needs JavaScript.</p></noscript>
+        <p id="photoSaid" class="wrong" role="status">@Html.ValidationMessage("Upload")</p></div></div>
+    </div>
+    <div class="step">
+      <h2><label asp-for="Input.Story">Tell people about @pet.Name</label></h2>
+      <p class="tip">Two or three sentences are plenty. Need a start? Pick one and finish the thought.</p>
+      <div class="starters" id="starters" role="group" aria-label="Ways to start" hidden>
+        @foreach (var (ask, start) in Model.Starters) { <button type="button" class="soft" data-start="@start">@ask</button> }
+      </div>
+      <textarea asp-for="Input.Story" rows="6" aria-describedby="cheer"></textarea>
+      <p class="cheer" id="cheer" role="status"></p>
+      <span asp-validation-for="Input.Story" class="wrong"></span>
+    </div>
+    <div class="step">
+      <h2>A month of care</h2>
+      <p class="tip">Your best guess is fine. This becomes the goal on the jar.</p>
+      <div class="fields money">
+        <div><label asp-for="Input.Food">Food and treats</label><span class="dollar"><input asp-for="Input.Food" type="text" inputmode="numeric" autocomplete="off"></span><span asp-validation-for="Input.Food" class="wrong"></span></div>
+        <div><label asp-for="Input.Vet">Vet and medicine</label><span class="dollar"><input asp-for="Input.Vet" type="text" inputmode="numeric" autocomplete="off"></span><span asp-validation-for="Input.Vet" class="wrong"></span></div>
+        <div><label asp-for="Input.Other">Anything else</label><span class="dollar"><input asp-for="Input.Other" type="text" inputmode="numeric" autocomplete="off"></span><span asp-validation-for="Input.Other" class="wrong"></span></div>
+      </div>
+      <p class="helper"><button class="soft" asp-page-handler="Costs">Help me work it out</button></p>
+    </div>
+    <div class="finish">
+      <button class="go" asp-page-handler="">@(live ? "Save changes" : $"Put {pet.Name}’s page up")</button>
+      @if (live) { <button class="quiet down" asp-page-handler="TakeDown">Take the page down</button> }
+    </div>
+  </form>
+  <aside class="preview" aria-label="Preview of the sponsor page">
+    <p>What sponsors will see</p>
+    <div class="sheet" id="sheet"><partial name="_SponsorCard" model="Model.Card" /></div>
+  </aside>
+</div>
+@section Scripts { <script src="~/js/edit.js" asp-append-version="true"></script> }

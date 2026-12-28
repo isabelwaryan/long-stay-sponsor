@@ -1,7 +1,7 @@
 @model PetRow
 @{ var pet = Model.Pet; }
 <li class="pet">
-  <span class="face" data-kind="@pet.Kind.ToString().ToLowerInvariant()" data-look="@pet.Look"></span>
+  <partial name="_Face" model="pet" />
   <div>
     <h3 class="name">@pet.Name</h3>
     <p class="facts">@Words.Facts(pet)@(pet.Place == Place.WentHome || Model.Suggestion?.Why.StartsWith("With you") == true ? "" : $" · here {Words.Span(Model.DaysHere)}")</p>
@@ -11,13 +11,13 @@
       @if (idea.Tip is { } tip) { <p class="tip">@tip</p> }
     }
     else if (pet.NotNowUntil is not null && pet.Place == Place.WithRescue) { <p class="tip">We’ll suggest a page again in a month.</p> }
-    @if (pet.Costs is { Goal: > 0 } costs) { <p class="facts">A month of care: $@costs.Goal.ToString("N0", System.Globalization.CultureInfo.InvariantCulture)</p> }
+    @if (pet.Place == Place.HasPage && pet.Page is { } page) { <partial name="_JarLine" model="(pet.Given, page.Goal)" /> }
   </div>
   @if (pet.Place != Place.WentHome)
   {
     <form class="acts" method="post">
       <input type="hidden" name="id" value="@pet.Id">
-      <a class="soft" asp-page="/Costs" asp-route-id="@pet.Id" aria-label="Work out costs: @pet.Name">Work out costs</a>
+      <a class="@(Model.Suggestion is null ? "soft" : "go")" asp-page="/Edit" asp-route-id="@pet.Id" aria-label="@(pet.Place == Place.HasPage ? "Edit page" : "Make a page"): @pet.Name">@(pet.Place == Place.HasPage ? "Edit page" : "Make a page")</a>
       <button class="soft" asp-page-handler="WentHome" aria-label="Went home!: @pet.Name">Went home!</button>
       @if (Model.Suggestion is not null) { <button class="quiet" asp-page-handler="NotNow" aria-label="Not now: @pet.Name">Not now</button> }
     </form>

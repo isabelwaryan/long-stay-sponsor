@@ -34,13 +34,13 @@ public sealed class CareCosts
 
     public enum Unit { Days, Weeks, Months }
 
-    public decimal Food => PerMonth(FoodPrice, FoodLasts, FoodUnit);
-    public decimal Vet => (YearlyVet ?? 0) / 12 + (MonthlyMedicine ?? 0) + PerMonth(PreventionPrice, PreventionLasts, PreventionUnit)
-        + Divide(Treatment, TreatmentMonths);
-    public decimal Other => PerMonth(LitterPrice, LitterLasts, LitterUnit) + Divide(SharedBills, SharedPets);
+    // Each part is rounded up to a whole dollar, so the month is covered and the parts add up to the goal
+    public int Food => RoundUp(PerMonth(FoodPrice, FoodLasts, FoodUnit));
+    public int Vet => RoundUp((YearlyVet ?? 0) / 12 + (MonthlyMedicine ?? 0) + PerMonth(PreventionPrice, PreventionLasts, PreventionUnit)
+        + Divide(Treatment, TreatmentMonths));
+    public int Other => RoundUp(PerMonth(LitterPrice, LitterLasts, LitterUnit) + Divide(SharedBills, SharedPets));
 
-    /// <summary>The goal on the jar, rounded up to a whole dollar so the month is covered.</summary>
-    public int Goal => (int)Math.Ceiling(Math.Round(Food + Vet + Other, 2));
+    public int Goal => Food + Vet + Other;
 
     /// <summary>A price was typed without the number it needs to be divided by, so it isn't counted yet.</summary>
     public IEnumerable<string> Waiting()
@@ -53,6 +53,8 @@ public sealed class CareCosts
     }
 
     public CareCosts Copy() => (CareCosts)MemberwiseClone();
+
+    private static int RoundUp(decimal amount) => (int)Math.Ceiling(Math.Round(amount, 2));
 
     private static decimal Divide(decimal? cost, int? by) => cost is > 0 && by is > 0 ? cost.Value / by.Value : 0;
 

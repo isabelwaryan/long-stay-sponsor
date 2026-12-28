@@ -28,13 +28,21 @@ public sealed class Pet
     public YesNo Sterilized { get; init; } = YesNo.Yes;
     public Health Health { get; init; } = Health.Healthy;
     public bool HasFee { get; init; }
-    public int Photos { get; init; }
-    public string Story { get; init; } = "";
+    public int Photos { get; set; }
+    public string Story { get; set; } = "";
     public DateOnly Arrived { get; init; }
     public string Look { get; init; } = "";
 
     public Place Place { get; set; }
     public CareCosts? Costs { get; set; }
+    public Photo? Photo { get; set; }
+
+    /// <summary>What's being written, kept while the rescuer visits the calculator. Nobody else sees it.</summary>
+    public SponsorPage? Draft { get; set; }
+
+    /// <summary>What sponsors see, once the page is up.</summary>
+    public SponsorPage? Page { get; set; }
+    public int Given { get; set; }
     public DateOnly? NotNowUntil { get; set; }
 
     public int DaysHere(DateOnly today) => Math.Max(0, today.DayNumber - Arrived.DayNumber);

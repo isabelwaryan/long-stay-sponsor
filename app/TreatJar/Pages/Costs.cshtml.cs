@@ -12,7 +12,7 @@ public sealed class CostsModel(Rescue rescue) : PageModel
     [BindProperty] public CareCosts Costs { get; set; } = new();
     [TempData] public string? Said { get; set; }
 
-    public static string Dollars(decimal amount) => "$" + amount.ToString("N2", CultureInfo.InvariantCulture);
+    public static string Dollars(decimal amount) => "$" + amount.ToString("N0", CultureInfo.InvariantCulture);
 
     private bool Found(Guid id)
     {
@@ -42,7 +42,9 @@ public sealed class CostsModel(Rescue rescue) : PageModel
         if (!Found(id)) return RedirectToPage("/Index");
         if (!ModelState.IsValid) return Page();
         Pet.Costs = Costs;
-        Said = $"{Pet.Name}’s month of care is ${Costs.Goal.ToString("N0", CultureInfo.InvariantCulture)}.";
-        return RedirectToPage("/Index");
+        // Into the page being written, along with whatever has been typed there so far
+        Pet.Draft = new(Pet.Draft?.Story ?? Pet.Page?.Story ?? Pet.Story, Costs.Food, Costs.Vet, Costs.Other);
+        Said = $"{Pet.Name}’s month of care is {Dollars(Costs.Goal)}.";
+        return RedirectToPage("/Edit", new { id });
     }
 }

@@ -40,8 +40,8 @@ Progress is easy to see, and sponsors hear the good news when their pet goes hom
 - [x] [Sponsor page mockup](mockups/sponsor-page.html) (a made-up pet; open the file in a browser)
 - [x] [Rescue page mockup](mockups/rescue-pets.html): the pet list, its suggestions and their reasons
 - [x] [Page editor mockup](mockups/page-editor.html): photo, story and monthly goal, with a live preview
-- [x] [Web app](app/TreatJar), first part: the pet list with the model's suggestions, adding a pet, and a care cost calculator
-- [ ] Web app: page editor, public sponsor page and pretend checkout
+- [x] [Web app](app/TreatJar), first part: the pet list with the model's suggestions, adding a pet, a page editor with a live preview, and a care cost calculator
+- [ ] Web app: public sponsor page and pretend checkout
 - [ ] Cost estimate per 1,000 users
 - [ ] Kaggle notebook, writeup and demo video
 

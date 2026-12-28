@@ -1,0 +1,10 @@
+@model SponsorCard
+@{ var story = Model.Page.Story.Trim(); var name = Model.Pet.Name; }
+<div class="big"><partial name="_Face" model="Model.Pet" /></div>
+<h3>Meet @name</h3>
+<p class="facts">@Words.Facts(Model.Pet)</p>
+@if (story == "") { <p class="story waiting">@name’s story will go here.</p> } else { <p class="story">@story</p> }
+<p>Help cover @name’s care on the way to a new home.</p>
+<partial name="_JarLine" model="(Model.Pet.Given, Model.Page.Goal)" />
+<div class="gifts">@foreach (var (dollars, covers) in Model.Page.Gifts()) { <div><b>$@dollars</b>@covers</div> }</div>
+<div class="fake">Sponsor @name</div>

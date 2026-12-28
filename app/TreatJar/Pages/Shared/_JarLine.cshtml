@@ -1,0 +1,8 @@
+@model (int Given, int Goal)
+@{
+    var part = Model.Goal > 0 ? Math.Min((double)Model.Given / Model.Goal, 1) : 0;
+    var h = (27 * part).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture);
+    var y = (36 - 27 * part).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture);
+}
+<div class="jar"><svg viewBox="0 0 30 38" aria-hidden="true"><rect x="3" y="8" width="24" height="28" rx="6" fill="#eaf6f8"/><rect x="3" y="@y" width="24" height="@h" rx="@(part > .45 ? 6 : 2)" fill="#e88a5f"/><rect x="3" y="8" width="24" height="28" rx="6" fill="none" stroke="#8fbccb" stroke-width="2.2"/><rect x="3" y="2" width="24" height="6" rx="3" fill="#c8412b"/></svg>
+<span>@(part >= 1 ? $"Jar is full! {CostsModel.Dollars(Model.Goal)} this month" : $"{CostsModel.Dollars(Model.Given)} of {CostsModel.Dollars(Model.Goal)} this month")</span></div>

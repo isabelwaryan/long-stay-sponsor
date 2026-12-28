@@ -33,6 +33,15 @@
   </ul>
 </section>
 
+<section aria-labelledby="h-pages">
+  <h2 id="h-pages">Sponsor pages</h2>
+  <p class="lead">Pets with a page of their own, and how full each jar is this month.</p>
+  <ul class="pets">
+    @foreach (var row in Model.WithPage) { <partial name="_PetRow" model="row" /> }
+    @if (Model.WithPage.Count == 0) { <li class="empty">No pages yet. Pick a pet to start with.</li> }
+  </ul>
+</section>
+
 <section aria-labelledby="h-rest">
   <h2 id="h-rest">More of your pets</h2>
   <p class="lead">Any of them can have a page, whenever you like.</p>

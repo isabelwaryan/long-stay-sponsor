@@ -26,10 +26,12 @@
     })();
   }
 
-  document.querySelectorAll('.face').forEach(function (el) {
+  function draw(where) { where.querySelectorAll('span.face').forEach(function (el) {
     var look = el.dataset.look.split(' ');
     if (look.length === 3) el.innerHTML = face({ kind: el.dataset.kind, look: look });
-  });
+  }); }
+  draw(document);
+  window.TreatJar = { draw: draw };
   if (document.querySelector('[data-shower=True]')) shower(130);
   // "How it works" stays folded once someone has folded it
   var how = document.getElementById('how');

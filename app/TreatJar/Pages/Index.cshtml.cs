@@ -14,6 +14,7 @@ public sealed class IndexModel(Rescue rescue, Suggester suggester) : PageModel
     public Rescue Rescue => rescue;
     public string Show { get; private set; } = "all";
     public List<PetRow> Suggested { get; private set; } = [];
+    public List<PetRow> WithPage { get; private set; } = [];
     public List<PetRow> Rest { get; private set; } = [];
     public List<PetRow> Home { get; private set; } = [];
 
@@ -34,6 +35,7 @@ public sealed class IndexModel(Rescue rescue, Suggester suggester) : PageModel
         var today = DateOnly.FromDateTime(DateTime.UtcNow);
         var rows = rescue.Pets.Select(p => new PetRow(p, suggester.For(p, today), p.DaysHere(today))).ToList();
         Suggested = [.. rows.Where(r => r.Suggestion is not null).OrderByDescending(r => r.DaysHere)];
+        WithPage = [.. rows.Where(r => r.Pet.Place == Place.HasPage)];
         Rest = [.. rows.Where(r => r.Suggestion is null && r.Pet.Place == Place.WithRescue)];
         Home = [.. rows.Where(r => r.Pet.Place == Place.WentHome)];
     }

@@ -5,7 +5,7 @@
     ViewData["Title"] = $"A month of care for {Model.Pet.Name}";
     var units = Html.GetEnumSelectList<CareCosts.Unit>().Select(u => new SelectListItem(u.Text.ToLowerInvariant(), u.Value)).ToList();
 }
-<a class="back" asp-page="/Index">‹ Your pets</a>
+<a class="back" asp-page="/Edit" asp-route-id="@Model.Pet.Id">‹ @Model.Pet.Name’s page</a>
 <h1>A month of care for @Model.Pet.Name</h1>
 <p class="lead">Fill in what you know and skip the rest. We’ll turn it into a monthly amount.</p>
 <form method="post" class="add costs" id="costs">
@@ -44,7 +44,7 @@
   </div>
   <aside class="sum">
     <div id="sum" role="status"><partial name="_CostSum" model="Model" /></div>
-    <button class="go">Save this amount</button>
+    <button class="go">Use this amount</button>
   </aside>
 </form>
 @section Scripts { <script src="~/js/costs.js" asp-append-version="true"></script> }

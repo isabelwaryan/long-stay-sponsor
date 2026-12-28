@@ -45,6 +45,20 @@ public sealed class DemoRescues
         return rescue;
     }
 
+    /// <summary>Photos live in memory too, so when there are too many, the rescues left longest lose theirs first.</summary>
+    public void MakeRoomForPhotos(Rescue keep)
+    {
+        const long mostBytes = 100_000_000;
+        var withPhotos = _rescues.Values.Select(r => (Rescue: r, Bytes: r.Pets.Sum(p => (long)(p.Photo?.Bytes.Length ?? 0)))).Where(r => r.Bytes > 0).ToList();
+        var total = withPhotos.Sum(r => r.Bytes);
+        foreach (var (rescue, bytes) in withPhotos.Where(r => r.Rescue != keep).OrderBy(r => r.Rescue.LastUsed))
+        {
+            if (total <= mostBytes) return;
+            foreach (var pet in rescue.Pets) pet.Photo = null;
+            total -= bytes;
+        }
+    }
+
     private void MakeRoom()
     {
         if (_rescues.Count < MostRescues) return;
@@ -57,6 +71,9 @@ public sealed class DemoRescues
 /// <summary>The made-up pets everyone starts with. Which ones are suggested, and why, is worked out by the model.</summary>
 public static class DemoPets
 {
+    private const string Biscuit = "Biscuit greets everyone with a full-body wag and has never met a sunny spot he didn’t like. Tennis balls are his whole world.";
+    private const string Maple = "Maple has the softest coat and the loudest purr in the building. She likes slow mornings, warm laundry and a chin scratch before breakfast.";
+
     public static IEnumerable<Pet> Make(DateOnly today) =>
     [
         new() { Name = "Duke", Kind = Kind.Dog, AgeMonths = 72, BreedId = 307, Gender = Gender.Male, Size = GrownSize.Large, Photos = 4, Arrived = today.AddDays(-125), Look = "#6b5a50 #45372f #d8c4ae",
@@ -66,6 +83,10 @@ public static class DemoPets
         new() { Name = "Olive", Kind = Kind.Cat, AgeMonths = 24, BreedId = 266, Photos = 3, Arrived = today.AddDays(-22), Look = "#8d8f94 #6b6d73 #eceef0", Story = "Quiet and sweet. Likes windows." },
         new() { Name = "Pepper", Kind = Kind.Cat, AgeMonths = 7, BreedId = 266, Photos = 0, Arrived = today.AddDays(-5), Look = "#3f3a3c #2b2729 #5a5456", Story = "Pepper chases her own tail and always wins." },
         new() { Name = "Clover", Kind = Kind.Rabbit, KindOrBreed = "Lop rabbit", AgeMonths = 12, Photos = 3, Arrived = today.AddDays(-95), Look = "#cbb299 #a98c70 #fff6ea", Story = "Clover hops over for parsley." },
+        new() { Name = "Biscuit", Kind = Kind.Dog, AgeMonths = 24, BreedId = 307, Gender = Gender.Male, Photos = 5, Arrived = today.AddDays(-128), Look = "#dca566 #a9703a #fff3df",
+            Place = Place.HasPage, Given = 78, Story = Biscuit, Page = new(Biscuit, 60, 45, 15) },
+        new() { Name = "Maple", Kind = Kind.Cat, AgeMonths = 60, BreedId = 264, Fur = Fur.Long, Photos = 4, Arrived = today.AddDays(-185), Look = "#e39a55 #c47831 #ffeeda",
+            Place = Place.HasPage, Given = 90, Story = Maple, Page = new(Maple, 40, 35, 15) },
         new() { Name = "Sunny", Kind = Kind.Dog, AgeMonths = 2, BreedId = 109, Gender = Gender.Male, Size = GrownSize.Large, Fur = Fur.Medium, Sterilized = YesNo.No, Photos = 6, Arrived = today.AddDays(-7), Look = "#f0c67c #d9a24e #fff2d6",
             Story = "Sunny is a bundle of paws and enthusiasm. He sleeps with his toy duck and wakes up ready to meet the whole world." },
         new() { Name = "Noodle", Kind = Kind.Cat, AgeMonths = 2, BreedId = 292, Sterilized = YesNo.No, Photos = 5, Arrived = today.AddDays(-14), Look = "#f1e4d1 #8b6b55 #fffaf2",
