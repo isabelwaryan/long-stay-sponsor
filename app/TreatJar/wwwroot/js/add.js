@@ -11,4 +11,14 @@
   }
   kind.addEventListener('change', function () { sort(false); });
   sort(true);
+
+  // The server's "today" is already tomorrow on a US evening, so use the date where the rescuer is
+  var since = document.getElementById('Input_Arrived'), now = new Date();
+  var today = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+  if (since.value === since.max) since.value = today;
+  since.max = today;
+
+  // A double-click shouldn't add the pet twice
+  var sent = 0;
+  kind.form.addEventListener('submit', function (e) { if (Date.now() - sent < 3000) e.preventDefault(); else sent = Date.now(); });
 })();

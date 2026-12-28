@@ -1,7 +1,7 @@
 // The page editor: story starters, shrinking the photo before it's sent, and a live preview drawn by the server.
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var form = $('edit'), story = $('Input_Story'), sheet = $('sheet'), wait, asked = 0, picked = null;
+  var form = $('edit'), story = $('Input_Story'), sheet = $('sheet'), wait, asked = 0, picked = null, ready = null, busy = 0, picks = 0, pressed = null;
   $('file').hidden = $('starters').hidden = false;
 
   function preview() {
@@ -38,12 +38,24 @@
       box.replaceChildren(img);
     });
   }
+  function keep(input) {
+    if (!ready) { input.value = ''; return; }
+    var files = new DataTransfer(); files.items.add(ready); input.files = files.files;
+  }
+  // Saving while a photo is still being made smaller waits for it
+  function done() { busy = 0; if (pressed) { var button = pressed; pressed = null; button.click(); } }
+  form.addEventListener('submit', function (e) {
+    if (!busy) return;
+    e.preventDefault(); pressed = e.submitter; $('photoSaid').textContent = 'One moment, getting your photo ready…';
+  });
   // Drawing the photo again at a smaller size keeps it quick to load, and leaves out where it was taken
   $('photo').addEventListener('change', function () {
     var input = this, file = input.files[0], said = $('photoSaid');
     said.textContent = '';
-    if (!file) return;
-    var sorry = function () { input.value = ''; said.textContent = 'We couldn’t open that photo. Could you try another one?'; };
+    keep(input);                            // until the small copy is made, the box holds the last good one, never the original
+    if (!file) return;                      // the file window was closed without choosing
+    var mine = busy = ++picks;
+    var sorry = function () { if (mine !== busy) return; pressed = null; done(); said.textContent = 'We couldn’t open that photo. Could you try another one?'; };
     var url = URL.createObjectURL(file), img = new Image();
     img.onerror = function () { URL.revokeObjectURL(url); sorry(); };
     img.onload = function () {
@@ -53,11 +65,12 @@
       URL.revokeObjectURL(url);
       (function save(quality) {
         c.toBlob(function (small) {
+          if (mine !== busy) return;        // another photo was chosen meanwhile
           if (!small) return sorry();
           if (small.size > 550000 && quality > .4) return save(quality - .15);
-          var files = new DataTransfer(); files.items.add(new File([small], 'photo.jpg', { type: 'image/jpeg' })); input.files = files.files;
+          ready = new File([small], 'photo.jpg', { type: 'image/jpeg' }); keep(input);
           if (picked) URL.revokeObjectURL(picked);
-          picked = URL.createObjectURL(small); showPicked();
+          picked = URL.createObjectURL(small); showPicked(); done();
         }, 'image/jpeg', quality);
       })(.85);
     };

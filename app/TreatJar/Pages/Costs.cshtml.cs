@@ -17,6 +17,7 @@ public sealed class CostsModel(Rescue rescue) : PageModel
     private bool Found(Guid id)
     {
         Pet = rescue.Find(id)!;
+        if (Pet is null) Said = Rescue.Gone;
         return Pet is not null;
     }
 

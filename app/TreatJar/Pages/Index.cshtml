@@ -17,7 +17,15 @@
     <p>See a finished page: <partial name="_SampleLinks" /></p>
   </details>
 </div>
-@if (Model.Said is { } said) { <p class="said" role="status" data-shower="@Model.Sparkle">@said</p> }
+@if (Model.Said is { } said)
+{
+  <div class="said" data-shower="@Model.Sparkle"><span role="status">@said</span>
+    @if (Model.JustHome is { } home)
+    {
+      <form method="post"><input type="hidden" name="id" value="@home"><input type="hidden" name="show" value="@Model.Show"><button class="soft" asp-page-handler="UndoHome">Undo</button></form>
+    }
+  </div>
+}
 
 <section aria-labelledby="h-suggest">
   <h2 id="h-suggest">Ready to meet a sponsor</h2>

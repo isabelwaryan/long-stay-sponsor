@@ -12,15 +12,15 @@ public sealed class CareCosts
     public const decimal DaysInMonth = 365m / 12;
 
     [Range(0, 10000, ErrorMessage = Money)] public decimal? FoodPrice { get; set; }
-    [Range(1, 1000, ErrorMessage = "At least 1.")] public int? FoodLasts { get; set; }
+    [Range(0.1, 1000, ErrorMessage = "From 0.1 to 1,000.")] public decimal? FoodLasts { get; set; }
     public Unit FoodUnit { get; set; } = Unit.Weeks;
 
     [Range(0, 10000, ErrorMessage = Money)] public decimal? LitterPrice { get; set; }
-    [Range(1, 1000, ErrorMessage = "At least 1.")] public int? LitterLasts { get; set; }
+    [Range(0.1, 1000, ErrorMessage = "From 0.1 to 1,000.")] public decimal? LitterLasts { get; set; }
     public Unit LitterUnit { get; set; } = Unit.Weeks;
 
     [Range(0, 10000, ErrorMessage = Money)] public decimal? PreventionPrice { get; set; }
-    [Range(1, 1000, ErrorMessage = "At least 1.")] public int? PreventionLasts { get; set; }
+    [Range(0.1, 1000, ErrorMessage = "From 0.1 to 1,000.")] public decimal? PreventionLasts { get; set; }
     public Unit PreventionUnit { get; set; } = Unit.Months;
 
     [Range(0, 10000, ErrorMessage = Money)] public decimal? YearlyVet { get; set; }
@@ -58,7 +58,7 @@ public sealed class CareCosts
 
     private static decimal Divide(decimal? cost, int? by) => cost is > 0 && by is > 0 ? cost.Value / by.Value : 0;
 
-    private static decimal PerMonth(decimal? price, int? lasts, Unit unit)
+    private static decimal PerMonth(decimal? price, decimal? lasts, Unit unit)
     {
         if (price is not > 0 || lasts is not > 0) return 0;
         return unit switch

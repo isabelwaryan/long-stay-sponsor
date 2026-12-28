@@ -6,11 +6,13 @@ namespace TreatJar.Data;
 public sealed class Rescue(IEnumerable<Pet> pets)
 {
     public const int MostPets = 60;
+    public const string Gone = "That pet isn’t here any more. Practice pets are forgotten after a day, so you have a fresh list.";
     private readonly Lock _lock = new();
     private List<Pet> _pets = [.. pets];
 
     public string Name => SamplePages.RescueName;
-    internal DateTime LastUsed = DateTime.UtcNow;
+    internal DateTimeOffset Made, LastUsed;
+    internal bool Changed;      // has this visitor done anything besides look?
 
     public IReadOnlyList<Pet> Pets { get { lock (_lock) return [.. _pets]; } }
     public Pet? Find(Guid id) => Pets.FirstOrDefault(p => p.Id == id);
@@ -20,14 +22,15 @@ public sealed class Rescue(IEnumerable<Pet> pets)
 
 /// <summary>
 /// Every visitor gets their own practice rescue with the same made-up pets, so nobody sees what anyone else typed.
-/// Kept in memory only: it's gone after a day without a visit, or when the app restarts.
+/// Kept in memory only: it's gone a day after it was made, or when the app restarts.
 /// </summary>
-public sealed class DemoRescues
+public sealed class DemoRescues(TimeProvider clock)
 {
     private const string Cookie = "treatjar-demo";
     private const int MostRescues = 1000;
     private static readonly TimeSpan Keep = TimeSpan.FromDays(1);
     private readonly ConcurrentDictionary<Guid, Rescue> _rescues = new();
+    private readonly Lock _room = new();
 
     public Rescue For(HttpContext http)
     {
@@ -36,19 +39,28 @@ public sealed class DemoRescues
         {
             MakeRoom();
             var id = Guid.NewGuid();     // always a new one: never trust an id the visitor made up
-            rescue = _rescues[id] = new Rescue(DemoPets.Make(DateOnly.FromDateTime(DateTime.UtcNow)));
+            rescue = _rescues[id] = new Rescue(DemoPets.Make(DateOnly.FromDateTime(clock.GetUtcNow().UtcDateTime))) { Made = clock.GetUtcNow() };
             http.Response.Cookies.Append(Cookie, id.ToString(), new CookieOptions
             {
                 HttpOnly = true, Secure = http.Request.IsHttps, SameSite = SameSiteMode.Lax, IsEssential = true, MaxAge = Keep
             });
         }
-        rescue.LastUsed = DateTime.UtcNow;
+        rescue.LastUsed = clock.GetUtcNow();
+        if (HttpMethods.IsPost(http.Request.Method)) rescue.Changed = true;
         return rescue;
     }
 
     /// <summary>The visitor's own rescue if they have one. Someone who only followed a link doesn't.</summary>
     public Rescue? Existing(HttpContext http) =>
-        Guid.TryParse(http.Request.Cookies[Cookie], out var id) && _rescues.TryGetValue(id, out var rescue) ? rescue : null;
+        Guid.TryParse(http.Request.Cookies[Cookie], out var id) && _rescues.TryGetValue(id, out var rescue) && !IsOver(rescue) ? rescue : null;
+
+    private bool IsOver(Rescue rescue) => clock.GetUtcNow() - rescue.Made >= Keep;
+
+    /// <summary>Forgets every rescue that has had its day, photos and all.</summary>
+    public void Forget()
+    {
+        foreach (var (id, rescue) in _rescues) if (IsOver(rescue)) _rescues.TryRemove(id, out _);
+    }
 
     /// <summary>
     /// A pet whose page has been put up, in anyone's rescue: this is what a shared link opens. The pet's id is a long
@@ -57,9 +69,9 @@ public sealed class DemoRescues
     public (Pet Pet, SponsorPage Page, Rescue Rescue)? Shared(Guid petId)
     {
         foreach (var rescue in _rescues.Values)
-            if (rescue.Find(petId) is { Place: Place.HasPage or Place.WentHome, Page: { } page } pet)
+            if (!IsOver(rescue) && rescue.Find(petId) is { Place: Place.HasPage or Place.WentHome, Page: { } page } pet)
             {
-                rescue.LastUsed = DateTime.UtcNow;
+                rescue.LastUsed = clock.GetUtcNow();
                 return (pet, page, rescue);
             }
         return null;
@@ -68,7 +80,7 @@ public sealed class DemoRescues
     /// <summary>Photos live in memory too, so when there are too many, the rescues left longest lose theirs first.</summary>
     public void MakeRoomForPhotos(Rescue keep)
     {
-        const long mostBytes = 100_000_000;
+        const long mostBytes = 50_000_000;
         var withPhotos = _rescues.Values.Select(r => (Rescue: r, Bytes: r.Pets.Sum(p => (long)(p.Photo?.Bytes.Length ?? 0)))).Where(r => r.Bytes > 0).ToList();
         var total = withPhotos.Sum(r => r.Bytes);
         foreach (var (rescue, bytes) in withPhotos.Where(r => r.Rescue != keep).OrderBy(r => r.Rescue.LastUsed))
@@ -82,9 +94,24 @@ public sealed class DemoRescues
     private void MakeRoom()
     {
         if (_rescues.Count < MostRescues) return;
-        var old = DateTime.UtcNow - Keep;
-        foreach (var (id, _) in _rescues.Where(r => r.Value.LastUsed < old).ToList()) _rescues.TryRemove(id, out _);
-        foreach (var (id, _) in _rescues.OrderBy(r => r.Value.LastUsed).Take(_rescues.Count - MostRescues + 1).ToList()) _rescues.TryRemove(id, out _);
+        lock (_room)
+        {
+            Forget();
+            // ToArray takes one steady copy: sorting the live collection fails when others are being added.
+            // Robots make lots of rescues and never use them, so those go before anyone's real work.
+            var all = _rescues.ToArray();
+            foreach (var (id, _) in all.OrderBy(r => r.Value.Changed).ThenBy(r => r.Value.LastUsed).Take(all.Length - MostRescues + 20)) _rescues.TryRemove(id, out _);
+        }
+    }
+}
+
+/// <summary>Clears out finished rescues every few minutes, so "forgotten after a day" is true even when nobody visits.</summary>
+public sealed class Forgetter(DemoRescues rescues) : BackgroundService
+{
+    protected override async Task ExecuteAsync(CancellationToken stop)
+    {
+        using var timer = new PeriodicTimer(TimeSpan.FromMinutes(10));
+        while (await timer.WaitForNextTickAsync(stop)) rescues.Forget();
     }
 }
 

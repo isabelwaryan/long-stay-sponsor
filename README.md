@@ -42,7 +42,8 @@ Progress is easy to see, and sponsors hear the good news when their pet goes hom
 - [x] [Page editor mockup](mockups/page-editor.html): photo, story and monthly goal, with a live preview
 - [x] [Web app](app/TreatJar): the pet list with the model's suggestions, adding a pet, a page editor with a live preview, a care cost calculator, and public sponsor pages with a pretend checkout
   - Three sample pages keep the same addresses and start their jars over each day: `/Meet/biscuit`, `/Meet/maple` and `/Meet/poppy`
-- [ ] Web app: QR codes and hosting
+  - Ready for hosting: https only, limits on uploads and repeated requests, and practice rescues cleared after a day. It keeps everything in memory, so run one instance
+- [ ] Web app: hosting and QR codes
 - [ ] Cost estimate per 1,000 users
 - [ ] Kaggle notebook, writeup and demo video
 

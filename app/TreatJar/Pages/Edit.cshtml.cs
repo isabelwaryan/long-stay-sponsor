@@ -15,12 +15,12 @@ public sealed class EditModel(Rescue rescue, DemoRescues rescues) : PageModel
     {
         private const string Amount = "From $0 to $10,000.";
         [StringLength(3000, ErrorMessage = "So much to love! Up to 3,000 characters, please.")] public string? Story { get; set; }
-        [Range(0, 10000, ErrorMessage = Amount)] public int? Food { get; set; }
-        [Range(0, 10000, ErrorMessage = Amount)] public int? Vet { get; set; }
-        [Range(0, 10000, ErrorMessage = Amount)] public int? Other { get; set; }
+        [Range(0, 10000, ErrorMessage = Amount)] public decimal? Food { get; set; }
+        [Range(0, 10000, ErrorMessage = Amount)] public decimal? Vet { get; set; }
+        [Range(0, 10000, ErrorMessage = Amount)] public decimal? Other { get; set; }
 
         public SponsorPage ToPage() => new(Story?.Trim() ?? "", Money(Food), Money(Vet), Money(Other));
-        private static int Money(int? amount) => Math.Clamp(amount ?? 0, 0, 10000);
+        private static int Money(decimal? amount) => (int)Math.Ceiling(Math.Clamp(amount ?? 0, 0, 10000));
     }
 
     public Pet Pet { get; private set; } = null!;
@@ -49,7 +49,9 @@ public sealed class EditModel(Rescue rescue, DemoRescues rescues) : PageModel
     private bool Found(Guid id)
     {
         Pet = rescue.Find(id)!;
-        return Pet is { Place: not Place.WentHome };
+        if (Pet is { Place: not Place.WentHome }) return true;
+        Said = Pet is null ? Rescue.Gone : $"{Pet.Name} already went home!";
+        return false;
     }
 
     public IActionResult OnGet(Guid id)
@@ -60,7 +62,7 @@ public sealed class EditModel(Rescue rescue, DemoRescues rescues) : PageModel
         return Page();
     }
 
-    private static int? Shown(int amount) => amount == 0 ? null : amount;
+    private static decimal? Shown(int amount) => amount == 0 ? null : amount;
 
     /// <summary>The preview on its own, refreshed while the rescuer types.</summary>
     public IActionResult OnPostPreview(Guid id) => Found(id) ? Partial("_SponsorCard", Card) : NotFound();
@@ -80,8 +82,9 @@ public sealed class EditModel(Rescue rescue, DemoRescues rescues) : PageModel
         if (!Found(id)) return RedirectToPage("/Index");
         await KeepPhoto();
         var page = Input.ToPage();
+        if (page.Goal == 0 && !ModelState.Any(box => box.Key is "Input.Food" or "Input.Vet" or "Input.Other" && box.Value?.Errors.Count > 0))
+            ModelState.AddModelError("Input.Food", $"Add an amount to set {Pet.Name}’s goal.");
         if (page.Story == "") ModelState.AddModelError("Input.Story", $"Add a sentence about {Pet.Name} and you’re all set.");
-        if (page.Goal == 0 && ModelState.IsValid) ModelState.AddModelError("Input.Food", $"Add an amount to set {Pet.Name}’s goal.");
         if (!ModelState.IsValid) return Page();
 
         var first = Pet.Place != Place.HasPage;

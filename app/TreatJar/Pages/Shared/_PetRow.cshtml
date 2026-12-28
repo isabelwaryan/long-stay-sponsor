@@ -17,6 +17,7 @@
   {
     <form class="acts" method="post">
       <input type="hidden" name="id" value="@pet.Id">
+      <input type="hidden" name="show" value="@Context.Request.Query["show"]">
       @if (pet.Place == Place.HasPage) { <a class="soft" asp-page="/Meet" asp-route-id="@pet.Id" aria-label="See page: @pet.Name">See page</a> }
       <a class="@(Model.Suggestion is null ? "soft" : "go")" asp-page="/Edit" asp-route-id="@pet.Id" aria-label="@(pet.Place == Place.HasPage ? "Edit page" : "Make a page"): @pet.Name">@(pet.Place == Place.HasPage ? "Edit" : "Make a page")</a>
       <button class="soft" asp-page-handler="WentHome" aria-label="Went home!: @pet.Name">Went home!</button>

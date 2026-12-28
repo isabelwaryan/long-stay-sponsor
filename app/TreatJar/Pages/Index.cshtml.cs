@@ -20,6 +20,7 @@ public sealed class IndexModel(Rescue rescue, Suggester suggester) : PageModel
 
     [TempData] public string? Said { get; set; }
     [TempData] public bool Sparkle { get; set; }
+    [TempData] public Guid? JustHome { get; set; }
 
     public static bool InGroup(Pet pet, string group) => group switch
     {
@@ -40,25 +41,40 @@ public sealed class IndexModel(Rescue rescue, Suggester suggester) : PageModel
         Home = [.. rows.Where(r => r.Pet.Place == Place.WentHome)];
     }
 
-    public IActionResult OnPostNotNow(Guid id)
+    public IActionResult OnPostNotNow(Guid id, string? show)
     {
         if (rescue.Find(id) is { } pet)
         {
             pet.NotNowUntil = DateOnly.FromDateTime(DateTime.UtcNow).AddMonths(1);
             Said = $"No problem. We’ll suggest {pet.Name} again in a month.";
         }
-        return RedirectToPage();
+        else Said = Data.Rescue.Gone;
+        return RedirectToPage(new { show });
     }
 
-    public IActionResult OnPostWentHome(Guid id)
+    public IActionResult OnPostWentHome(Guid id, string? show)
     {
         if (rescue.Find(id) is { } pet)
         {
             pet.Place = Place.WentHome;
             Said = pet.Page is null ? $"{pet.Name} went home!" : $"{pet.Name} went home! Their page now shares the good news with sponsors.";
             Sparkle = true;
+            JustHome = id;
         }
-        return RedirectToPage();
+        else Said = Data.Rescue.Gone;
+        return RedirectToPage(new { show });
+    }
+
+    /// <summary>For a mis-tap: puts the pet back as it was, page and jar included.</summary>
+    public IActionResult OnPostUndoHome(Guid id, string? show)
+    {
+        if (rescue.Find(id) is not { } pet) Said = Data.Rescue.Gone;
+        else if (pet.Place == Place.WentHome)
+        {
+            pet.Place = pet.Page is null ? Place.WithRescue : Place.HasPage;
+            Said = $"{pet.Name} is back on your list.";
+        }
+        return RedirectToPage(new { show });
     }
 
     public IActionResult OnPostStartOver()

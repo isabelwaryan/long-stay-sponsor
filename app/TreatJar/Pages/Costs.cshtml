@@ -15,7 +15,7 @@
       @if (Model.Usual?.Food is { } usualFood) { <p class="tip usual">@usualFood</p> }
       <div class="fields">
         <div><label asp-for="Costs.FoodPrice">Price of a bag or box</label><span class="dollar"><input asp-for="Costs.FoodPrice" type="text" inputmode="decimal" autocomplete="off"></span><span asp-validation-for="Costs.FoodPrice" class="wrong"></span></div>
-        <div><label asp-for="Costs.FoodLasts">Lasts @Model.Pet.Name about</label><span class="pair"><input asp-for="Costs.FoodLasts" type="text" inputmode="numeric" autocomplete="off"><select asp-for="Costs.FoodUnit" asp-items="units" aria-label="Food lasts, in"></select></span><span asp-validation-for="Costs.FoodLasts" class="wrong"></span></div>
+        <div><label asp-for="Costs.FoodLasts">Lasts @Model.Pet.Name about</label><span class="pair"><input asp-for="Costs.FoodLasts" type="text" inputmode="decimal" autocomplete="off"><select asp-for="Costs.FoodUnit" asp-items="units" aria-label="Food lasts, in"></select></span><span asp-validation-for="Costs.FoodLasts" class="wrong"></span></div>
       </div>
     </fieldset>
     <fieldset>
@@ -25,7 +25,7 @@
         <div><label asp-for="Costs.YearlyVet">Checkup and shots, per year</label><span class="dollar"><input asp-for="Costs.YearlyVet" type="text" inputmode="decimal" autocomplete="off"></span><span asp-validation-for="Costs.YearlyVet" class="wrong"></span></div>
         <div><label asp-for="Costs.MonthlyMedicine">Regular medicine, per month</label><span class="dollar"><input asp-for="Costs.MonthlyMedicine" type="text" inputmode="decimal" autocomplete="off"></span><span asp-validation-for="Costs.MonthlyMedicine" class="wrong"></span></div>
         <div><label asp-for="Costs.PreventionPrice">Flea and worm care, a pack</label><span class="dollar"><input asp-for="Costs.PreventionPrice" type="text" inputmode="decimal" autocomplete="off"></span><span asp-validation-for="Costs.PreventionPrice" class="wrong"></span></div>
-        <div><label asp-for="Costs.PreventionLasts">A pack lasts about</label><span class="pair"><input asp-for="Costs.PreventionLasts" type="text" inputmode="numeric" autocomplete="off"><select asp-for="Costs.PreventionUnit" asp-items="units" aria-label="Flea and worm medicine lasts, in"></select></span><span asp-validation-for="Costs.PreventionLasts" class="wrong"></span></div>
+        <div><label asp-for="Costs.PreventionLasts">A pack lasts about</label><span class="pair"><input asp-for="Costs.PreventionLasts" type="text" inputmode="decimal" autocomplete="off"><select asp-for="Costs.PreventionUnit" asp-items="units" aria-label="Flea and worm medicine lasts, in"></select></span><span asp-validation-for="Costs.PreventionLasts" class="wrong"></span></div>
         <div><label asp-for="Costs.Treatment">A one-time treatment</label><span class="dollar"><input asp-for="Costs.Treatment" type="text" inputmode="decimal" autocomplete="off"></span><span asp-validation-for="Costs.Treatment" class="wrong"></span></div>
         <div><label asp-for="Costs.TreatmentMonths">Spread it over this many months</label><input asp-for="Costs.TreatmentMonths" type="text" inputmode="numeric" autocomplete="off"><span asp-validation-for="Costs.TreatmentMonths" class="wrong"></span></div>
       </div>
@@ -35,7 +35,7 @@
       @if (Model.Usual?.Other is { } usualOther) { <p class="tip usual">@usualOther</p> }
       <div class="fields">
         <div><label asp-for="Costs.LitterPrice">Litter or bedding, per bag</label><span class="dollar"><input asp-for="Costs.LitterPrice" type="text" inputmode="decimal" autocomplete="off"></span><span asp-validation-for="Costs.LitterPrice" class="wrong"></span></div>
-        <div><label asp-for="Costs.LitterLasts">A bag lasts @Model.Pet.Name about</label><span class="pair"><input asp-for="Costs.LitterLasts" type="text" inputmode="numeric" autocomplete="off"><select asp-for="Costs.LitterUnit" asp-items="units" aria-label="Litter or bedding lasts, in"></select></span><span asp-validation-for="Costs.LitterLasts" class="wrong"></span></div>
+        <div><label asp-for="Costs.LitterLasts">A bag lasts @Model.Pet.Name about</label><span class="pair"><input asp-for="Costs.LitterLasts" type="text" inputmode="decimal" autocomplete="off"><select asp-for="Costs.LitterUnit" asp-items="units" aria-label="Litter or bedding lasts, in"></select></span><span asp-validation-for="Costs.LitterLasts" class="wrong"></span></div>
         <div><label asp-for="Costs.SharedBills">Shared bills, per month</label><span class="dollar"><input asp-for="Costs.SharedBills" type="text" inputmode="decimal" autocomplete="off" aria-describedby="sharedHint"></span><span class="tip" id="sharedHint">Rent, power, cleaning supplies</span><span asp-validation-for="Costs.SharedBills" class="wrong"></span></div>
         <div><label asp-for="Costs.SharedPets">Pets sharing them</label><input asp-for="Costs.SharedPets" type="text" inputmode="numeric" autocomplete="off"><span asp-validation-for="Costs.SharedPets" class="wrong"></span></div>
       </div>

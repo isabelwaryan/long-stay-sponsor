@@ -31,9 +31,9 @@
       <h2>A month of care</h2>
       <p class="tip">Your best guess is fine. This becomes the goal on the jar.</p>
       <div class="fields money">
-        <div><label asp-for="Input.Food">Food and treats</label><span class="dollar"><input asp-for="Input.Food" type="text" inputmode="numeric" autocomplete="off"></span><span asp-validation-for="Input.Food" class="wrong"></span></div>
-        <div><label asp-for="Input.Vet">Vet and medicine</label><span class="dollar"><input asp-for="Input.Vet" type="text" inputmode="numeric" autocomplete="off"></span><span asp-validation-for="Input.Vet" class="wrong"></span></div>
-        <div><label asp-for="Input.Other">Anything else</label><span class="dollar"><input asp-for="Input.Other" type="text" inputmode="numeric" autocomplete="off"></span><span asp-validation-for="Input.Other" class="wrong"></span></div>
+        <div><label asp-for="Input.Food">Food and treats</label><span class="dollar"><input asp-for="Input.Food" type="text" inputmode="decimal" autocomplete="off"></span><span asp-validation-for="Input.Food" class="wrong"></span></div>
+        <div><label asp-for="Input.Vet">Vet and medicine</label><span class="dollar"><input asp-for="Input.Vet" type="text" inputmode="decimal" autocomplete="off"></span><span asp-validation-for="Input.Vet" class="wrong"></span></div>
+        <div><label asp-for="Input.Other">Anything else</label><span class="dollar"><input asp-for="Input.Other" type="text" inputmode="decimal" autocomplete="off"></span><span asp-validation-for="Input.Other" class="wrong"></span></div>
       </div>
       <p class="helper"><button class="soft" asp-page-handler="Costs">Help me work it out</button></p>
     </div>

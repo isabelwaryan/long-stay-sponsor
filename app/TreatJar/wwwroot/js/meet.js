@@ -111,7 +111,7 @@
   pay.addEventListener('click', function () {
     pay.disabled = true;
     fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
-      .then(function (r) { if (r.status === 404 || r.status === 409) { location.reload(); throw 0; } if (!r.ok) throw 1; return r.json(); })
+      .then(function (r) { if (r.status === 400 || r.status === 404 || r.status === 409) { location.reload(); throw 0; } if (!r.ok) throw 1; return r.json(); })
       .then(function (now) {
         var filled = given < goal && now.given >= goal;
         given = now.given; goal = now.goal;

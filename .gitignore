@@ -33,3 +33,10 @@ Thumbs.db
 # --- .NET build output ---
 bin/
 obj/
+
+# Visual Studio publishing details
+*.pubxml
+*.pubxml.user
+*.PublishSettings
+**/Properties/ServiceDependencies/
+.vs/

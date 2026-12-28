@@ -1,4 +1,6 @@
 @page
-@{ ViewData["Title"] = "Something went wrong"; }
-<h1>Something went wrong</h1>
-<p class="lead">Sorry about that. <a href="/">Go back to your pets</a> and try again.</p>
+@model ErrorModel
+@{ ViewData["Public"] = true; ViewData["Title"] = Model.Title; }
+<h1>@Model.Title</h1>
+<p class="lead">@Model.Help</p>
+<p><a class="go" href="/">Go to your pets</a></p>
