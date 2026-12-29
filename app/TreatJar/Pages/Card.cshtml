@@ -1,0 +1,27 @@
+@page "{id}"
+@model CardModel
+@{
+  var pet = Model.Pet;
+  ViewData["Title"] = $"A card for {pet.Name}"; ViewData["Public"] = true; ViewData["Mine"] = Model.IsMine; ViewData["Sample"] = Model.IsSample;
+  ViewData["Description"] = $"Scan the code to meet {pet.Name}.";
+}
+<div class="screen">
+  <p><a class="back" asp-page="/Meet" asp-route-id="@Model.Id">‹ @pet.Name’s page</a></p>
+  <h1>A card for @pet.Name</h1>
+  <p class="lead">Print it for a kennel, a flyer or an adoption table. Anyone who scans the code lands on @pet.Name’s page.</p>
+</div>
+<section class="card" aria-label="The card">
+  <p class="rescue">@Model.RescueName</p>
+  <div class="big"><partial name="_BigFace" model="pet" /></div>
+  <h2>Meet @pet.Name</h2>
+  <p class="facts">@Words.Facts(pet)</p>
+  <img class="code" src="@Url.Page("/Card", "Code", new { id = Model.Id })" alt="QR code that opens @pet.Name’s page" width="220" height="220">
+  <p class="ask">Scan to help cover @pet.Name’s care on the way to a new home.</p>
+  <p class="small"><img src="~/jar.svg" width="16" height="20" alt=""> Treat Jar · Demo: a made-up pet, no real payments</p>
+</section>
+<div class="screen card-acts">
+  <button type="button" class="go" id="print" hidden>Print the card</button>
+  <a class="soft" href="@Url.Page("/Card", "Code", new { id = Model.Id, save = true })">Save just the code</a>
+  @if (!Model.IsSample) { <p class="tip">This is a practice page, so its code stops working after a day.</p> }
+</div>
+@section Scripts { <script src="~/js/card.js" asp-append-version="true"></script> }

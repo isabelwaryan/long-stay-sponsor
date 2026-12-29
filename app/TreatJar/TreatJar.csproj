@@ -9,4 +9,7 @@
     <!-- The model: a small table read once at startup -->
     <Content Update="Model\*.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="QRCoder" Version="1.10.0" />
+  </ItemGroup>
 </Project>

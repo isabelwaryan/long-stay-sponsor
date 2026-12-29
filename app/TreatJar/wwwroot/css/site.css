@@ -120,3 +120,10 @@ dialog { border: 0; border-radius: 24px; padding: 1.6rem; width: min(92vw, 400px
 @media (max-width: 420px) { .jar-row { grid-template-columns: 110px 1fr; } .amount { font-size: 1.35rem; } }
 .samples a { color: var(--coral); font-weight: 700; text-underline-offset: 3px; }
 div.said { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem; } div.said form { margin: 0; }
+.card { width: min(100%, 380px); margin: 1.5rem auto; background: var(--card); border: 2px solid var(--line); border-radius: 28px; padding: 1.4rem 1.5rem 1.1rem; text-align: center; } .card p { margin: 0; }
+.card .big { width: 210px; height: 210px; margin: .7rem auto .8rem; } .card .big > * { width: 100%; height: 100%; border-radius: 24px; } .card h2 { font-size: 2rem; margin: 0; overflow-wrap: anywhere; }
+.card .code { display: block; margin: .4rem auto; image-rendering: pixelated; } .card .ask { font-weight: 700; font-size: 1.1rem; line-height: 1.35; } .card .small { color: var(--soft); font-size: .82rem; margin-top: .9rem; } .card .small img { vertical-align: -4px; }
+.card-acts { display: flex; flex-wrap: wrap; gap: .75rem 1rem; justify-content: center; align-items: center; } .card-acts .tip { width: 100%; text-align: center; }
+.for-card { display: block; text-align: center; }
+@page { margin: .5in; }
+@media print { body:has(.card) { background: #fff; } body:has(.card) :is(.demo, .brand, .skip, .screen) { display: none; } body:has(.card) main { padding: 0; } .card { margin: 0 auto; break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }

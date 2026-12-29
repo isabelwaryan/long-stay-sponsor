@@ -43,7 +43,8 @@ Progress is easy to see, and sponsors hear the good news when their pet goes hom
 - [x] [Web app](app/TreatJar): the pet list with the model's suggestions, adding a pet, a page editor with a live preview, a care cost calculator, and public sponsor pages with a pretend checkout
   - Three sample pages keep the same addresses and start their jars over each day: `/Meet/biscuit`, `/Meet/maple` and `/Meet/poppy`
   - Ready for hosting: https only, limits on uploads and repeated requests, and practice rescues cleared after a day. It keeps everything in memory, so run one instance
-- [ ] Web app: hosting and QR codes
+- [x] Hosting: [treatjar.moon-data.com](https://treatjar.moon-data.com) (Azure App Service)
+- [x] QR codes: a card to print for each pet, made in the app with [QRCoder](https://github.com/codebude/QRCoder) (MIT), so nothing is sent to another company
 - [ ] Cost estimate per 1,000 users
 - [ ] Kaggle notebook, writeup and demo video
 

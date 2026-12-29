@@ -69,6 +69,7 @@
     </form>
   }
     <button type="button" class="plain share" id="share" hidden>Copy the link to share</button>
+    @if (!Model.IsHome && (Model.IsMine || Model.IsSample)) { <a class="plain for-card" asp-page="/Card" asp-route-id="@Model.RouteData.Values["id"]">Print a card with a QR code</a> }
     <p class="cheer" id="shared" role="status"></p>
   </div>
 </div>
