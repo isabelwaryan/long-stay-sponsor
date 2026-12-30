@@ -25,10 +25,10 @@ public sealed class FindModel(DemoRescues rescues, SamplePages samples) : PageMo
         Wanted = TraitWords.Together(like);
         if (!Asked) return;
 
-        var mine = (rescues.Existing(HttpContext)?.Pets ?? []).Where(p => p.Place == Place.HasPage).ToList();
-        var pets = mine.Select(p => (p, p.Id.ToString()))
-            // The practice rescue has its own Biscuit and Maple: show those, not the pair twice
-            .Concat(samples.All().Where(s => !mine.Any(p => p.Name == s.Name)).Select(s => (s, s.Name.ToLowerInvariant())));
+        var mine = rescues.Existing(HttpContext)?.Pets ?? [];
+        var pets = mine.Select(p => (p, p.Id.ToString()))      // the matcher keeps only those with a page up
+            // The practice rescue has its own Biscuit and Maple. Theirs count, even when they've gone home or have no page
+            .Concat(samples.All().Where(s => !mine.Any(p => p.Name == s.Name && p.Kind == s.Kind)).Select(s => (s, s.Name.ToLowerInvariant())));
         var found = Matcher.Find(pets, p => IndexModel.InGroup(p, Kind), Wanted);
         Best = [.. found.Where(m => Wanted == Traits.None || m.Shared != Traits.None).Take(3)];
         More = [.. found.Except(Best)];

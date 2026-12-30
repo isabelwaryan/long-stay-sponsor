@@ -122,7 +122,7 @@ public static class DemoPets
     private const string Maple = "Maple has the softest coat and the loudest purr in the building. She likes slow mornings, warm laundry and a chin scratch before breakfast.";
     private const string Poppy = "Poppy does a happy little leap whenever she hears the salad drawer open. She likes cardboard castles, fresh parsley and a quiet friend to sit beside.";
 
-    private const string Walter = "Walter is a gentleman with a gray muzzle and excellent manners. He likes a slow stroll, a good nap and any biscuit you were about to finish.";
+    private const string Walter = "Walter is a gentleman with a gray muzzle and excellent manners. He likes a slow stroll, a good nap and any snack you were about to finish.";
     private const string Tilly = "Tilly takes a minute to say hello, and then she’s your shadow. Bring a squeaky toy and you’ll have a friend for the afternoon.";
     private const string Jasper = "Jasper has opinions about everything and shares them all. He plays fetch with bottle caps and always brings them back.";
     private const string Willow = "Willow watches from her favorite shelf until she’s sure of you. Then comes a slow blink, which is her way of saying you’re all right.";
@@ -132,7 +132,7 @@ public static class DemoPets
     public static IEnumerable<Pet> Make(DateOnly today) =>
     [
         new() { Name = "Duke", Kind = Kind.Dog, AgeMonths = 72, BreedId = 307, Gender = Gender.Male, Size = GrownSize.Large, Photos = 4, Arrived = today.AddDays(-125), Look = "#6b5a50 #45372f #d8c4ae",
-            Story = "Duke is a gentle old soul who leans on your legs when he wants a scratch. He walks nicely on a lead and naps through thunderstorms." },
+            Story = "Duke is a gentle old soul who leans on your legs when he wants a scratch. He walks nicely on a leash and naps through thunderstorms." },
         new() { Name = "Rosie", Kind = Kind.Dog, AgeMonths = 36, BreedId = 307, Photos = 1, Arrived = today.AddDays(-15), Look = "#e9c79a #b98a55 #fff6e8",
             Story = "Rosie loves everyone she meets, and her tail never stops. She knows sit and paw and is learning to wait at the door for her walk." },
         new() { Name = "Olive", Kind = Kind.Cat, AgeMonths = 24, BreedId = 266, Photos = 3, Arrived = today.AddDays(-22), Look = "#8d8f94 #6b6d73 #eceef0", Story = "Quiet and sweet. Likes windows." },

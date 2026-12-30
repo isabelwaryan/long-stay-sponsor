@@ -44,7 +44,8 @@ public sealed class CostsModel(Rescue rescue) : PageModel
         if (!ModelState.IsValid) return Page();
         Pet.Costs = Costs;
         // Into the page being written, along with whatever has been typed there so far
-        Pet.Draft = new(Pet.Draft?.Story ?? Pet.Page?.Story ?? Pet.Story, Costs.Food, Costs.Vet, Costs.Other);
+        var written = Pet.Draft ?? Pet.Page ?? new(Pet.Story, 0, 0, 0);
+        Pet.Draft = written with { Food = Costs.Food, Vet = Costs.Vet, Other = Costs.Other };
         Said = $"{Pet.Name}’s month of care is {Dollars(Costs.Goal)}.";
         return RedirectToPage("/Edit", new { id });
     }

@@ -12,8 +12,8 @@ Some rescued dogs and cats wait much longer than others for a home, and every ex
 and vet care. This project:
 
 1. **Predicts which pets are likely to wait longest**, using PetFinder.my's historical adoption data (a classical
-   model, cheap enough to run in the browser).
-2. **Gives those pets a "sponsor my stay" page** with a monthly care cost, so donors can fund the animals who need it
+   model, small enough to run inside the web app itself).
+2. **Gives those pets a sponsor page** with a monthly care cost, so donors can fund the animals who need it
    most. Payments are simulated (sandbox) for the competition.
 3. **Helps sponsors find a pet they'll take to.** Two quick questions, then a few pets that share the words they picked,
    with the reason shown. No machine learning here: the data has no record of who sponsors whom, so there's nothing honest
@@ -49,7 +49,7 @@ Progress is easy to see, and sponsors hear the good news when their pet goes hom
 - [x] [Rescue page mockup](mockups/rescue-pets.html): the pet list, its suggestions and their reasons
 - [x] [Page editor mockup](mockups/page-editor.html): photo, story and monthly goal, with a live preview
 - [x] [Web app](app/TreatJar): the pet list with the model's suggestions, adding a pet, a page editor with a live preview, a care cost calculator, and public sponsor pages with a pretend checkout
-  - Three sample pages keep the same addresses and start their jars over each day: `/Meet/biscuit`, `/Meet/maple` and `/Meet/poppy`
+  - Nine sample pages, from three made-up rescues, keep the same addresses and start their jars over each day, such as `/Meet/biscuit`, `/Meet/maple` and `/Meet/poppy`
   - Ready for hosting: https only, limits on uploads and repeated requests, and practice rescues cleared after a day. It keeps everything in memory, so run one instance
 - [x] Hosting: [treatjar.moon-data.com](https://treatjar.moon-data.com) (Azure App Service)
 - [x] QR codes: a card to print for each pet, made in the app with [QRCoder](https://github.com/codebude/QRCoder) (MIT), so nothing is sent to another company
@@ -65,11 +65,11 @@ python -m venv .venv
 ```
 
 The competition data is not included. Join the competition on Kaggle, accept its rules, then download the data into
-`data/` (instructions to follow).
+`data/` and unzip it there.
 
 ### The web app
 
-ASP.NET Core on .NET 10. It needs no Python and no competition data: the model is a 3 KB table of points.
+ASP.NET Core on .NET 10. It needs no Python and no competition data: the model is a small table of 87 numbers.
 
 ```powershell
 dotnet run --project app/TreatJar                   # then open http://localhost:5350
