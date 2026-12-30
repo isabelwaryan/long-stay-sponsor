@@ -122,6 +122,13 @@ public static class DemoPets
     private const string Maple = "Maple has the softest coat and the loudest purr in the building. She likes slow mornings, warm laundry and a chin scratch before breakfast.";
     private const string Poppy = "Poppy does a happy little leap whenever she hears the salad drawer open. She likes cardboard castles, fresh parsley and a quiet friend to sit beside.";
 
+    private const string Walter = "Walter is a gentleman with a gray muzzle and excellent manners. He likes a slow stroll, a good nap and any biscuit you were about to finish.";
+    private const string Tilly = "Tilly takes a minute to say hello, and then she’s your shadow. Bring a squeaky toy and you’ll have a friend for the afternoon.";
+    private const string Jasper = "Jasper has opinions about everything and shares them all. He plays fetch with bottle caps and always brings them back.";
+    private const string Willow = "Willow watches from her favorite shelf until she’s sure of you. Then comes a slow blink, which is her way of saying you’re all right.";
+    private const string Pickle = "Pickle whistles the same three notes every morning and waits for you to answer. A sprig of millet makes him dance.";
+    private const string Hazel = "Hazel squeaks the moment she hears a cucumber being sliced. She likes a cozy tunnel, a soft voice and dinner right on time.";
+
     public static IEnumerable<Pet> Make(DateOnly today) =>
     [
         new() { Name = "Duke", Kind = Kind.Dog, AgeMonths = 72, BreedId = 307, Gender = Gender.Male, Size = GrownSize.Large, Photos = 4, Arrived = today.AddDays(-125), Look = "#6b5a50 #45372f #d8c4ae",
@@ -144,15 +151,27 @@ public static class DemoPets
     [
         MakeBiscuit(today),
         MakeMaple(today),
-        new() { Name = "Poppy", Kind = Kind.Rabbit, KindOrBreed = "House rabbit", AgeMonths = 18, Photos = 3, Arrived = today.AddDays(-110), Look = "#d9b08c #b98a66 #fff6ea",
-            Place = Place.HasPage, Given = 24, Story = Poppy, Page = new(Poppy, 32, 18, 10) }
+        new() { Name = "Poppy", Rescue = SamplePages.SmallRescue, Kind = Kind.Rabbit, KindOrBreed = "House rabbit", AgeMonths = 18, Photos = 3, Arrived = today.AddDays(-110), Look = "#d9b08c #b98a66 #fff6ea",
+            Place = Place.HasPage, Given = 24, Story = Poppy, Page = new(Poppy, 32, 18, 10, Traits.Playful | Traits.Calm | Traits.Snacks) },
+        new() { Name = "Walter", Kind = Kind.Dog, AgeMonths = 108, BreedId = 20, Gender = Gender.Male, Photos = 3, Arrived = today.AddDays(-160), Look = "#c98f55 #7a4a2a #fff6ea",
+            Place = Place.HasPage, Given = 52, Story = Walter, Page = new(Walter, 55, 60, 10, Traits.Calm | Traits.Cuddly | Traits.Snacks) },
+        new() { Name = "Tilly", Kind = Kind.Dog, AgeMonths = 30, BreedId = 218, Photos = 4, Arrived = today.AddDays(-102), Look = "#b9a48c #7d6853 #f7efe2",
+            Place = Place.HasPage, Given = 35, Story = Tilly, Page = new(Tilly, 40, 35, 10, Traits.Shy | Traits.Playful | Traits.Cuddly) },
+        new() { Name = "Jasper", Rescue = SamplePages.CatRescue, Kind = Kind.Cat, AgeMonths = 28, BreedId = 292, Gender = Gender.Male, Photos = 4, Arrived = today.AddDays(-98), Look = "#efe0ca #7d5f4c #fffaf2",
+            Place = Place.HasPage, Given = 30, Story = Jasper, Page = new(Jasper, 38, 27, 10, Traits.Talkative | Traits.Playful) },
+        new() { Name = "Willow", Rescue = SamplePages.CatRescue, Kind = Kind.Cat, AgeMonths = 84, BreedId = 266, Photos = 3, Arrived = today.AddDays(-140), Look = "#9a9ca3 #70727a #f0f1f3",
+            Place = Place.HasPage, Given = 41, Story = Willow, Page = new(Willow, 40, 45, 10, Traits.Shy | Traits.Calm) },
+        new() { Name = "Pickle", Rescue = SamplePages.SmallRescue, Kind = Kind.Bird, KindOrBreed = "Cockatiel", AgeMonths = 36, Gender = Gender.Male, Photos = 2, Arrived = today.AddDays(-75), Look = "#f3dd6b #b9b9b4 #f2a35e",
+            Place = Place.HasPage, Given = 12, Story = Pickle, Page = new(Pickle, 20, 15, 10, Traits.Talkative | Traits.Snacks) },
+        new() { Name = "Hazel", Rescue = SamplePages.SmallRescue, Kind = Kind.Other, KindOrBreed = "Guinea pig", AgeMonths = 14, Photos = 3, Arrived = today.AddDays(-88), Look = "#b57b4c #7f5130 #fff3e2",
+            Place = Place.HasPage, Given = 16, Story = Hazel, Page = new(Hazel, 24, 12, 9, Traits.Shy | Traits.Snacks | Traits.Talkative) }
     ];
 
     private static Pet MakeBiscuit(DateOnly today) =>
         new() { Name = "Biscuit", Kind = Kind.Dog, AgeMonths = 24, BreedId = 307, Gender = Gender.Male, Photos = 5, Arrived = today.AddDays(-128), Look = "#dca566 #a9703a #fff3df",
-            Place = Place.HasPage, Given = 78, Drawing = "/img/biscuit.svg", Story = Biscuit, Page = new(Biscuit, 60, 45, 15) };
+            Place = Place.HasPage, Given = 78, Drawing = "/img/biscuit.svg", Story = Biscuit, Page = new(Biscuit, 60, 45, 15, Traits.Playful | Traits.Cuddly) };
 
     private static Pet MakeMaple(DateOnly today) =>
         new() { Name = "Maple", Kind = Kind.Cat, AgeMonths = 60, BreedId = 264, Fur = Fur.Long, Photos = 4, Arrived = today.AddDays(-185), Look = "#e39a55 #c47831 #ffeeda",
-            Place = Place.HasPage, Given = 90, Story = Maple, Page = new(Maple, 40, 35, 15) };
+            Place = Place.HasPage, Given = 90, Story = Maple, Page = new(Maple, 40, 35, 15, Traits.Calm | Traits.Cuddly) };
 }

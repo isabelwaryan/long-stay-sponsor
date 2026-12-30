@@ -34,7 +34,7 @@ public sealed class MeetModel(DemoRescues rescues, SamplePages samples) : PageMo
     {
         if (samples.Find(id) is { Page: { } page } sample)
         {
-            (Pet, Written, RescueName, IsSample) = (sample, page, SamplePages.RescueName, true);
+            (Pet, Written, RescueName, IsSample) = (sample, page, sample.Rescue, true);
             return true;
         }
         if (!Guid.TryParse(id, out var petId) || rescues.Shared(petId) is not { } shared) return false;

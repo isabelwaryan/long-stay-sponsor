@@ -15,13 +15,21 @@ and vet care. This project:
    model, cheap enough to run in the browser).
 2. **Gives those pets a "sponsor my stay" page** with a monthly care cost, so donors can fund the animals who need it
    most. Payments are simulated (sandbox) for the competition.
-3. **Matches donors to pets they're likely to care about** with a simple recommender.
-4. **Offers rescuers a photo tip** (a light touch of photo-quality scoring) so each pet's page makes the best first
-   impression.
+3. **Helps sponsors find a pet they'll take to.** Two quick questions, then a few pets that share the words they picked,
+   with the reason shown. No machine learning here: the data has no record of who sponsors whom, so there's nothing honest
+   to learn from yet. Equal matches go to jars with room first, then to whoever has been waiting longest.
 
 A question I was curious about along the way: do happy or sad pet descriptions do better? In this data, neither: calm,
 even-toned descriptions went with the fewest long waits. The data measures how fast pets were adopted, not donations, so
 which kind of story makes people *give* is still open.
+
+## Checking rescues
+
+The demo's rescues are made up and no money moves, so nobody is checked. A visitor's practice pages open only by their own
+link and never appear in anyone else's search. In a real version, a rescue would be approved before its pets appear in the
+search or its pages can take gifts, the payment company would confirm its identity and pay it directly (Treat Jar would
+never hold the money), and anyone could report a page, pausing gifts while someone looks. That makes fraud harder, not
+impossible.
 
 ## How the sponsor pages should feel
 
@@ -45,6 +53,7 @@ Progress is easy to see, and sponsors hear the good news when their pet goes hom
   - Ready for hosting: https only, limits on uploads and repeated requests, and practice rescues cleared after a day. It keeps everything in memory, so run one instance
 - [x] Hosting: [treatjar.moon-data.com](https://treatjar.moon-data.com) (Azure App Service)
 - [x] QR codes: a card to print for each pet, made in the app with [QRCoder](https://github.com/codebude/QRCoder) (MIT), so nothing is sent to another company
+- [x] Finding a pet to sponsor (`/Find`), from words the rescue picks for each pet
 - [ ] Cost estimate per 1,000 users
 - [ ] Kaggle notebook, writeup and demo video
 

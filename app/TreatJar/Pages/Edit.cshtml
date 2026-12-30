@@ -28,6 +28,13 @@
       <span asp-validation-for="Input.Story" class="wrong"></span>
     </div>
     <div class="step">
+      <h2 id="h-words">Words that fit</h2>
+      <p class="tip">These help sponsors find a pet they’ll take to. Pick any you like, or none.</p>
+      <div class="words" role="group" aria-labelledby="h-words">
+        @foreach (var (trait, label) in TraitWords.All) { <label class="pick"><input type="checkbox" name="Input.Traits" value="@((int)trait)" checked="@TraitWords.Together(Model.Input.Traits).HasFlag(trait)"><span>@label</span></label> }
+      </div>
+    </div>
+    <div class="step">
       <h2>A month of care</h2>
       <p class="tip">Your best guess is fine. This becomes the goal on the jar.</p>
       <div class="fields money">

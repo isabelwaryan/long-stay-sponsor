@@ -24,7 +24,7 @@ public sealed class CardModel(DemoRescues rescues, SamplePages samples, IConfigu
     {
         if (samples.Find(id) is { Page: not null } sample)
         {
-            (Pet, RescueName, IsSample, Id) = (sample, SamplePages.RescueName, true, id.ToLowerInvariant());
+            (Pet, RescueName, IsSample, Id) = (sample, sample.Rescue, true, id.ToLowerInvariant());
             return true;
         }
         if (!Guid.TryParse(id, out var petId) || rescues.Shared(petId) is not { } shared) return false;

@@ -127,3 +127,10 @@ div.said { display: flex; flex-wrap: wrap; align-items: center; justify-content:
 .for-card { display: block; text-align: center; }
 @page { margin: .5in; }
 @media print { body:has(.card) { background: #fff; } body:has(.card) :is(.demo, .brand, .skip, .screen) { display: none; } body:has(.card) main { padding: 0; } .card { margin: 0 auto; break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+.words { display: flex; flex-wrap: wrap; gap: .6rem; } .words .pick span { border-radius: 999px; padding: .45rem 1.1rem; font-weight: 600; font-size: 1rem; } .add .words label { margin: 0; }
+.add .words .pick input { min-height: 0; padding: 0; }
+.find { margin-bottom: 2.5rem; } .find fieldset { border: 0; padding: 0; margin: 0 0 1.5rem; min-width: 0; } .find legend { font-size: 1.25rem; font-weight: 800; padding: 0; margin-bottom: .6rem; } .find small { font-size: .98rem; font-weight: 400; color: var(--soft); } .find .go { font-size: 1.1rem; padding: .65rem 1.6rem; }
+.intro a, .meet .tip a { color: var(--coral); font-weight: 700; } #matches { scroll-margin-top: 1rem; }
+@media (min-width: 621px) { .pets .acts.acts.meets { padding-right: 0; } }
+.checks { border-top: 1px solid var(--line); padding-top: 1rem; max-width: 44rem; } .checks summary { cursor: pointer; font-weight: 700; color: var(--coral); width: fit-content; } .checks summary:focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }
+.checks p { margin: .75rem 0 .5rem; } .checks ul { margin: 0; padding-left: 1.2rem; } .checks li { margin-bottom: .5rem; }

@@ -15,6 +15,7 @@ public sealed class Pet
 {
     public Guid Id { get; } = Guid.NewGuid();
     public required string Name { get; init; }
+    public string Rescue { get; init; } = SamplePages.RescueName;
     public Kind Kind { get; init; }
     public int AgeMonths { get; init; }
     public int BreedId { get; init; }

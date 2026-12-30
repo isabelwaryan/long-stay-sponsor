@@ -18,7 +18,8 @@
   <div class="demo">
     @if (ViewData["Public"] is true)
     {
-      <span>@(ViewData["Sample"] is true ? "Demo: a sample page for a made-up pet. No real payments, and the jar starts over each day." : "Demo: a practice page. No real payments, and it’s forgotten after a day.")</span>
+      <span>@(ViewData["Finding"] is true ? "Demo: made-up pets, and no real payments." : ViewData["Sample"] is true ? "Demo: a sample page for a made-up pet. No real payments, and the jar starts over each day." : "Demo: a practice page. No real payments, and it’s forgotten after a day.")</span>
+      @if (ViewData["Finding"] is not true) { <a asp-page="/Find">Find a pet to sponsor</a> }
       @if (ViewData["Mine"] is not true) { <a asp-page="/Index">Try Treat Jar</a> }
     }
     else

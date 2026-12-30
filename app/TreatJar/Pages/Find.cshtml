@@ -1,0 +1,44 @@
+@page
+@model FindModel
+@{
+  ViewData["Title"] = "Find a pet to sponsor"; ViewData["Public"] = true; ViewData["Finding"] = true;
+  ViewData["Description"] = "Two quick questions, and a few pets who’d love to meet you.";
+}
+<h1>Find a pet to sponsor</h1>
+<p class="lead">Two quick questions, and a few pets from different rescues who’d love to meet you.</p>
+<form method="get" action="/Find#matches" class="find">
+  <fieldset><legend>Who would you like to meet?</legend>
+    <div class="words">
+      @foreach (var (key, label) in FindModel.Kinds) { <label class="pick"><input type="radio" name="kind" value="@key" checked="@(key == Model.Kind)"><span>@label</span></label> }
+    </div></fieldset>
+  <fieldset><legend>What kind of character? <small>Pick as many as you like.</small></legend>
+    <div class="words">
+      @foreach (var (trait, label) in TraitWords.All) { <label class="pick"><input type="checkbox" name="like" value="@((int)trait)" checked="@Model.Wanted.HasFlag(trait)"><span>@label</span></label> }
+    </div></fieldset>
+  <button class="go">Show me who</button>
+</form>
+@if (Model.Asked)
+{
+  <section id="matches" aria-labelledby="h-matches">
+    <h2 id="h-matches">@(Model.Best.Count > 0 ? "Pets you may take to" : "No match for those words yet")</h2>
+    @if (Model.Best.Count == 0 && Model.More.Count > 0) { <p class="lead">These pets would still love to meet you.</p> }
+    @if (Model.Best.Count == 0 && Model.More.Count == 0) { <p class="lead">Try “Anyone” to see everybody.</p> }
+    <ul class="pets">@foreach (var match in Model.Best.Count > 0 ? Model.Best : Model.More) { <partial name="_MatchRow" model="match" /> }</ul>
+  </section>
+  @if (Model.Best.Count > 0 && Model.More.Count > 0)
+  {
+    <section aria-labelledby="h-more">
+      <h2 id="h-more">More pets to meet</h2>
+      <ul class="pets">@foreach (var match in Model.More) { <partial name="_MatchRow" model="match" /> }</ul>
+    </section>
+  }
+}
+<details class="checks">
+  <summary>How would rescues be checked?</summary>
+  <p>The rescues here are made up and no money moves, so this demo doesn’t check anyone. A real version would:</p>
+  <ul>
+    <li><b>Approve each rescue first.</b> Until then, its pets wouldn’t appear here and its pages couldn’t take gifts.</li>
+    <li><b>Confirm who gets paid.</b> The payment company would check the rescue’s identity and pay it directly. Treat Jar would never hold the money.</li>
+    <li><b>Let anyone report a page.</b> Gifts would pause while someone takes a look.</li>
+  </ul>
+</details>
