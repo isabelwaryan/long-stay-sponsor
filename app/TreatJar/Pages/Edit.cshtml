@@ -1,7 +1,7 @@
 @page "{id:guid}"
 @model EditModel
 @{ var pet = Model.Pet; var live = pet.Place == Place.HasPage; ViewData["Title"] = $"A page for {pet.Name}"; }
-<a class="back" asp-page="/Index">‹ Your pets</a>
+<a class="back" asp-page="/Pets">‹ Your pets</a>
 <h1>A page for @pet.Name</h1>
 <p class="lead">A photo, a few words and a monthly goal. You can change any of it later.</p>
 @if (Model.Said is { } said) { <p class="said" role="status">@said</p> }
@@ -29,7 +29,7 @@
     </div>
     <div class="step">
       <h2 id="h-words">Words that fit</h2>
-      <p class="tip">These help sponsors find a pet they’ll take to. Pick any you like, or none.</p>
+      <p class="tip">These help sponsors find a pet to sponsor. Pick any you like, or none.</p>
       <div class="words" role="group" aria-labelledby="h-words">
         @foreach (var (trait, label) in TraitWords.All) { <label class="pick"><input type="checkbox" name="Input.Traits" value="@((int)trait)" checked="@TraitWords.Together(Model.Input.Traits).HasFlag(trait)"><span>@label</span></label> }
       </div>

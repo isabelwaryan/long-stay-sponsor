@@ -20,7 +20,7 @@
 @if (Model.Asked)
 {
   <section id="matches" aria-labelledby="h-matches">
-    <h2 id="h-matches">@(Model.Best.Count > 0 ? "Pets you may take to" : "No match for those words yet")</h2>
+    <h2 id="h-matches">@(Model.Best.Count > 0 ? "Pets you can sponsor" : "No match for those words yet")</h2>
     @if (Model.Best.Count == 0 && Model.More.Count > 0) { <p class="lead">These pets would still love to meet you.</p> }
     @if (Model.Best.Count == 0 && Model.More.Count == 0) { <p class="lead">Try “Anyone” to see everybody.</p> }
     <ul class="pets">@foreach (var match in Model.Best.Count > 0 ? Model.Best : Model.More) { <partial name="_MatchRow" model="match" /> }</ul>

@@ -78,8 +78,6 @@ h2:focus { outline: none; }
 .intro li { counter-increment: step; position: relative; padding-left: 2.6rem; color: var(--soft); } .intro li b { display: block; color: var(--ink); }
 .intro li::before { content: counter(step); position: absolute; left: 0; top: .1rem; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--sun); color: var(--ink); font-weight: 800; display: grid; place-items: center; }
 @media (max-width: 700px) { .intro ol { grid-template-columns: 1fr; gap: .7rem; } }
-.brand:has(p) { flex-wrap: wrap; padding-bottom: 1.1rem; border-bottom: 1px solid var(--line); } .brand p { flex-basis: 100%; margin: .3rem 0 0; max-width: 46rem; line-height: 1.5; }
-@media (min-width: 962px) { .brand:has(p) { max-width: 880px; padding-left: 0; padding-right: 0; } }
 .acts .go { padding: .45rem 1.1rem; white-space: nowrap; font-size: 1rem; }
 .pet > .face { width: 76px; height: 76px; border-radius: 22px; overflow: hidden; } .pet > img.face { object-fit: cover; }
 @media (max-width: 620px) { .pet > .face { width: 60px; height: 60px; border-radius: 18px; } .acts .go { font-size: .95rem; padding: .4rem .85rem; } }
@@ -134,3 +132,9 @@ div.said { display: flex; flex-wrap: wrap; align-items: center; justify-content:
 @media (min-width: 621px) { .pets .acts.acts.meets { padding-right: 0; } }
 .checks { border-top: 1px solid var(--line); padding-top: 1rem; max-width: 44rem; } .checks summary { cursor: pointer; font-weight: 700; color: var(--coral); width: fit-content; } .checks summary:focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }
 .checks p { margin: .75rem 0 .5rem; } .checks ul { margin: 0; padding-left: 1.2rem; } .checks li { margin-bottom: .5rem; }
+.welcome { text-align: center; max-width: 700px; margin: 1.25rem auto 0; } .welcome h1 { font-size: clamp(2.1rem, 6vw, 3.1rem); } .welcome > p { font-size: 1.2rem; max-width: 34rem; margin: 1rem auto 2rem; }
+.friends { display: flex; justify-content: center; gap: .9rem; margin-bottom: 1.75rem; } .friends .face { width: 96px; height: 96px; border-radius: 27px; overflow: hidden; } .friends .face svg { width: 100%; height: 100%; }
+.sides { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; } .sides a { display: block; background: var(--coral); color: #fff; border-radius: 24px; padding: 1.15rem 1.25rem; text-decoration: none; } .sides a:hover { background: var(--coral-dark); }
+.sides b { display: block; font-size: 1.3rem; font-weight: 800; } .sides span { font-size: 1.02rem; }
+@media (max-width: 620px) { .sides { grid-template-columns: 1fr; } .friends { gap: .6rem; } .friends .face { width: 72px; height: 72px; border-radius: 21px; } }
+.brand b { color: var(--ink); } .brand a { display: flex; align-items: center; gap: .7rem; color: inherit; text-decoration: none; }

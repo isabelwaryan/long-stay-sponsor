@@ -29,7 +29,7 @@ public sealed class FindModel(DemoRescues rescues, SamplePages samples) : PageMo
         var pets = mine.Select(p => (p, p.Id.ToString()))      // the matcher keeps only those with a page up
             // The practice rescue has its own Biscuit and Maple. Theirs count, even when they've gone home or have no page
             .Concat(samples.All().Where(s => !mine.Any(p => p.Name == s.Name && p.Kind == s.Kind)).Select(s => (s, s.Name.ToLowerInvariant())));
-        var found = Matcher.Find(pets, p => IndexModel.InGroup(p, Kind), Wanted);
+        var found = Matcher.Find(pets, p => PetsModel.InGroup(p, Kind), Wanted);
         Best = [.. found.Where(m => Wanted == Traits.None || m.Shared != Traits.None).Take(3)];
         More = [.. found.Except(Best)];
     }

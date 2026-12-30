@@ -67,6 +67,6 @@ public sealed class AddModel(Rescue rescue) : PageModel
             return Page();
         }
         Said = $"{pet.Name} is on your list.";
-        return RedirectToPage("/Index");
+        return RedirectToPage("/Pets");
     }
 }

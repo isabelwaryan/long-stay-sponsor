@@ -7,7 +7,7 @@ namespace TreatJar.Pages;
 
 public sealed record PetRow(Pet Pet, Suggestion? Suggestion, int DaysHere);
 
-public sealed class IndexModel(Rescue rescue, Suggester suggester) : PageModel
+public sealed class PetsModel(Rescue rescue, Suggester suggester) : PageModel
 {
     public static readonly (string Key, string Label)[] Groups = [("all", "All"), ("dog", "Dogs"), ("cat", "Cats"), ("other", "Other pets")];
 

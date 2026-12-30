@@ -5,7 +5,7 @@ namespace TreatJar.Data;
 public sealed record Match(Pet Pet, SponsorPage Page, string Address, Traits Shared);
 
 /// <summary>
-/// Finds pets a sponsor may take to. There's no record anywhere of which pets people chose to sponsor, so nothing here
+/// Finds pets for someone to sponsor. There's no record anywhere of which pets people chose to sponsor, so nothing here
 /// is learned from data: it counts the words a pet and a sponsor share, which also means it can always say why.
 /// </summary>
 public static class Matcher

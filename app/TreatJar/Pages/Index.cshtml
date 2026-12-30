@@ -1,69 +1,17 @@
 @page
-@model IndexModel
-@{ ViewData["Title"] = "Your pets"; ViewData["About"] = true; }
-<div class="top">
-  <div><p class="rescue">@Model.Rescue.Name</p><h1>Your pets</h1></div>
-  <a class="go" asp-page="/Add">Add a pet</a>
-</div>
-<div class="intro">
-  <p>This is the rescue’s side, where you choose who gets a page. Here as a sponsor? <a asp-page="/Find">Find a pet to sponsor</a>.</p>
-  <details id="how" open>
-    <summary>How it works</summary>
-    <ol>
-      <li><b>Pick a pet</b> We’ll suggest a few to start with.</li>
-      <li><b>Make their page</b> Add a photo, a short story and a monthly goal.</li>
-      <li><b>Share it</b> Sponsors fill the jar, and hear the good news when your pet goes home.</li>
-    </ol>
-    <p>See a finished page: <partial name="_SampleLinks" /></p>
-  </details>
-</div>
-@if (Model.Said is { } said)
-{
-  <div class="said" data-shower="@Model.Sparkle"><span role="status">@said</span>
-    @if (Model.JustHome is { } home)
-    {
-      <form method="post"><input type="hidden" name="id" value="@home"><input type="hidden" name="show" value="@Model.Show"><button class="soft" asp-page-handler="UndoHome">Undo</button></form>
-    }
+@* The front door. It has no model on purpose: nobody gets a practice rescue until they choose the rescue's side. *@
+@{ ViewData["About"] = true; }
+<div class="welcome">
+  <div class="friends" aria-hidden="true">
+    <span class="face" data-kind="dog" data-look="#dca566 #a9703a #fff3df"></span>
+    <span class="face" data-kind="cat" data-look="#e39a55 #c47831 #ffeeda"></span>
+    <span class="face" data-kind="rabbit" data-look="#d9b08c #b98a66 #fff6ea"></span>
+    <span class="face" data-kind="bird" data-look="#8fcf5b #5fa03a #f7e04d"></span>
   </div>
-}
-
-<section aria-labelledby="h-suggest">
-  <h2 id="h-suggest">Ready to meet a sponsor</h2>
-  <p class="lead">These pets may be with you a little longer, going by similar pets and how long each one has been here. You know them best, so the choice is yours.</p>
-  <nav class="filters" aria-label="Show">
-    @foreach (var (key, label) in IndexModel.Groups)
-    {
-      <a asp-page="/Index" asp-route-show="@(key == "all" ? null : key)" aria-current="@(key == Model.Show ? "true" : null)">@label (@Model.Suggested.Count(p => IndexModel.InGroup(p.Pet, key)))</a>
-    }
-  </nav>
-  <ul class="pets">
-    @foreach (var row in Model.Suggested.Where(p => IndexModel.InGroup(p.Pet, Model.Show))) { <partial name="_PetRow" model="row" /> }
-    @if (!Model.Suggested.Any(p => IndexModel.InGroup(p.Pet, Model.Show))) { <li class="empty">No suggestions here right now.</li> }
-  </ul>
-</section>
-
-<section aria-labelledby="h-pages">
-  <h2 id="h-pages">Sponsor pages</h2>
-  <p class="lead">Pets with a page of their own, and how full each jar is this month.</p>
-  <ul class="pets">
-    @foreach (var row in Model.WithPage) { <partial name="_PetRow" model="row" /> }
-    @if (Model.WithPage.Count == 0) { <li class="empty">No pages yet. Pick a pet to start with.</li> }
-  </ul>
-</section>
-
-<section aria-labelledby="h-rest">
-  <h2 id="h-rest">More of your pets</h2>
-  <p class="lead">Any of them can have a page, whenever you like.</p>
-  <ul class="pets">
-    @foreach (var row in Model.Rest) { <partial name="_PetRow" model="row" /> }
-    @if (Model.Rest.Count == 0) { <li class="empty">Nobody here right now.</li> }
-  </ul>
-</section>
-
-@if (Model.Home.Count > 0)
-{
-  <section aria-labelledby="h-home">
-    <h2 id="h-home">Went home</h2>
-    <ul class="pets">@foreach (var row in Model.Home) { <partial name="_PetRow" model="row" /> }</ul>
-  </section>
-}
+  <h1>Some pets wait a while for the right home</h1>
+  <p>Treat Jar gives them a page of their own, where people can help cover a month of food and care.</p>
+  <div class="sides">
+    <a asp-page="/Pets"><b>I’m with a rescue</b><span>Pick a pet and make their page.</span></a>
+    <a asp-page="/Find"><b>I’d like to sponsor a pet</b><span>Find someone you can sponsor.</span></a>
+  </div>
+</div>

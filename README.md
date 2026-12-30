@@ -15,7 +15,7 @@ and vet care. This project:
    model, small enough to run inside the web app itself).
 2. **Gives those pets a sponsor page** with a monthly care cost, so donors can fund the animals who need it
    most. Payments are simulated (sandbox) for the competition.
-3. **Helps sponsors find a pet they'll take to.** Two quick questions, then a few pets that share the words they picked,
+3. **Helps people find a pet to sponsor.** Two quick questions, then a few pets that share the words they picked,
    with the reason shown. No machine learning here: the data has no record of who sponsors whom, so there's nothing honest
    to learn from yet. Equal matches go to jars with room first, then to whoever has been waiting longest.
 

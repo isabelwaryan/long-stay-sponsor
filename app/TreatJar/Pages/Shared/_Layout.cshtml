@@ -1,11 +1,10 @@
-@inject DemoRescues Rescues
 @inject IConfiguration Settings
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>@ViewData["Title"] · Treat Jar</title>
+  <title>@(ViewData["About"] is true ? "Treat Jar: sponsor a pet on the way to a new home" : $"{ViewData["Title"]} · Treat Jar")</title>
   @if (ViewData["Public"] is true)
   {
     <meta name="robots" content="noindex">
@@ -32,22 +31,21 @@
 <body>
   <a class="skip" href="#main">Skip to the page</a>
   <div class="demo">
-    @if (ViewData["Public"] is true)
+    @if (ViewData["About"] is true) { <span>Demo: made-up pets, and no real payments.</span> }
+    else if (ViewData["Public"] is true)
     {
       <span>@((ViewData["Finding"] ?? ViewData["Problem"]) is true ? "Demo: made-up pets, and no real payments." : ViewData["Sample"] is true ? "Demo: a sample page for a made-up pet. No real payments, and the jar starts over each day." : "Demo: a practice page. No real payments, and it’s forgotten after a day.")</span>
-      @if (ViewData["Finding"] is not true) { <a asp-page="/Find">Find a pet to sponsor</a> }
-      @if (ViewData["Mine"] is not true) { <a asp-page="/Index">@(Rescues.Existing(Context) is null ? "Try Treat Jar" : "Your pets")</a> }
+      @if (ViewData["Mine"] is not true) { <a asp-page="/Pets">See the rescue’s side</a> }
     }
     else
     {
-      <span>Demo: made-up pets and a made-up rescue. Only you see your changes, unless you share a pet’s page. All forgotten after a day.</span>
-      <form method="post" asp-page="/Index" asp-page-handler="StartOver"><button>Start over</button></form>
+      <span>Demo: you’re on the rescue’s side, with made-up pets. Only you see your changes, unless you share a pet’s page. All forgotten after a day.</span>
+      <a asp-page="/Find">See the sponsor’s side</a>
+      <form method="post" asp-page="/Pets" asp-page-handler="StartOver"><button>Start over</button></form>
     }
   </div>
   <header class="brand">
-    <img src="~/jar.svg" width="34" height="43" alt="">
-    <div><b>Treat Jar</b><span>Sponsor a pet on the way to a new home</span></div>
-    @if (ViewData["About"] is true) { <p>Some pets wait a while for the right home. Treat Jar gives them a page of their own, where people can help cover a month of food and care.</p> }
+    <a href="/"><img src="~/jar.svg" width="34" height="43" alt=""><span><b>Treat Jar</b><span>Sponsor a pet on the way to a new home</span></span></a>
   </header>
   <main id="main">@RenderBody()</main>
   <script src="~/js/pets.js" asp-append-version="true"></script>

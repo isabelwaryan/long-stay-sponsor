@@ -23,7 +23,7 @@ public sealed class CostsModel(Rescue rescue) : PageModel
 
     public IActionResult OnGet(Guid id)
     {
-        if (!Found(id)) return RedirectToPage("/Index");
+        if (!Found(id)) return RedirectToPage("/Pets");
         Costs = Pet.Costs?.Copy() ?? new();
         return Page();
     }
@@ -40,7 +40,7 @@ public sealed class CostsModel(Rescue rescue) : PageModel
 
     public IActionResult OnPost(Guid id)
     {
-        if (!Found(id)) return RedirectToPage("/Index");
+        if (!Found(id)) return RedirectToPage("/Pets");
         if (!ModelState.IsValid) return Page();
         Pet.Costs = Costs;
         // Into the page being written, along with whatever has been typed there so far

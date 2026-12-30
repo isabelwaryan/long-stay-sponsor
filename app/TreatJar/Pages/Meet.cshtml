@@ -17,7 +17,7 @@
 }
 @if (Model.IsMine)
 {
-  <p class="mine"><a class="back" asp-page="/Index">‹ Your pets</a> @if (!Model.IsHome) { <a class="soft" asp-page="/Edit" asp-route-id="@pet.Id">Edit this page</a> }</p>
+  <p class="mine"><a class="back" asp-page="/Pets">‹ Your pets</a> @if (!Model.IsHome) { <a class="soft" asp-page="/Edit" asp-route-id="@pet.Id">Edit this page</a> }</p>
 }
 @if (Model.Said is { } said) { <p class="said" role="status" data-shower="@Model.Sparkle">@said</p> }
 <p class="rescue">@Model.RescueName</p>
@@ -28,7 +28,7 @@
   {
     <h1>@name went home!</h1>
     <p>Thank you to everyone who helped along the way. You were part of this.</p>
-    <p class="tip">Monthly gifts for @name have stopped. They never move to another pet unless you choose one. If you’d like to, <a asp-page="/Find">meet more pets</a>.</p>
+    <p class="tip">Monthly gifts for @name have stopped. They never move to another pet unless you choose one. If you’d like to, <a asp-page="/Find">find more pets to sponsor</a>.</p>
   }
   else
   {
@@ -72,6 +72,7 @@
     <button type="button" class="plain share" id="share" hidden>Copy the link to share</button>
     @if (!Model.IsHome && (Model.IsMine || Model.IsSample)) { <a class="plain for-card" asp-page="/Card" asp-route-id="@Model.RouteData.Values["id"]">Print a card with a QR code</a> }
     <p class="cheer" id="shared" role="status"></p>
+    @if (!Model.IsHome && !Model.IsMine) { <a class="plain for-card" asp-page="/Find">Find more pets to sponsor</a> }
   </div>
 </div>
 @if (!Model.IsHome)

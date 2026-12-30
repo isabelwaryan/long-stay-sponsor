@@ -58,7 +58,7 @@ public sealed class EditModel(Rescue rescue, DemoRescues rescues) : PageModel
 
     public IActionResult OnGet(Guid id)
     {
-        if (!Found(id)) return RedirectToPage("/Index");
+        if (!Found(id)) return RedirectToPage("/Pets");
         var page = Pet.Draft ?? Pet.Page ?? new(Pet.Story, Pet.Costs?.Food ?? 0, Pet.Costs?.Vet ?? 0, Pet.Costs?.Other ?? 0);
         Input = new() { Story = page.Story, Food = Shown(page.Food), Vet = Shown(page.Vet), Other = Shown(page.Other), Traits = [page.Traits] };
         return Page();
@@ -72,7 +72,7 @@ public sealed class EditModel(Rescue rescue, DemoRescues rescues) : PageModel
     /// <summary>Keeps what's written so far and opens the calculator.</summary>
     public async Task<IActionResult> OnPostCosts(Guid id)
     {
-        if (!Found(id)) return RedirectToPage("/Index");
+        if (!Found(id)) return RedirectToPage("/Pets");
         await KeepPhoto();
         if (!ModelState.IsValid) return Page();
         Pet.Draft = Input.ToPage();
@@ -81,7 +81,7 @@ public sealed class EditModel(Rescue rescue, DemoRescues rescues) : PageModel
 
     public async Task<IActionResult> OnPost(Guid id)
     {
-        if (!Found(id)) return RedirectToPage("/Index");
+        if (!Found(id)) return RedirectToPage("/Pets");
         await KeepPhoto();
         var page = Input.ToPage();
         if (page.Goal == 0 && !ModelState.Any(box => box.Key is "Input.Food" or "Input.Vet" or "Input.Other" && box.Value?.Errors.Count > 0))
@@ -101,7 +101,7 @@ public sealed class EditModel(Rescue rescue, DemoRescues rescues) : PageModel
 
     public IActionResult OnPostTakeDown(Guid id)
     {
-        if (!Found(id)) return RedirectToPage("/Index");
+        if (!Found(id)) return RedirectToPage("/Pets");
         if (Pet.Page is { } page)
         {
             Pet.Draft = page;      // still there if they change their mind
@@ -109,7 +109,7 @@ public sealed class EditModel(Rescue rescue, DemoRescues rescues) : PageModel
             Pet.Place = Place.WithRescue;
             Said = $"{Pet.Name}’s page is down. We’ve kept the words and amounts in case you want it back.";
         }
-        return RedirectToPage("/Index");
+        return RedirectToPage("/Pets");
     }
 
     private async Task KeepPhoto()
