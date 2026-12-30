@@ -1,4 +1,5 @@
 @inject DemoRescues Rescues
+@inject IConfiguration Settings
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,6 +17,14 @@
     <meta name="description" content="Some pets wait a while for the right home. Treat Jar gives them a page of their own, where people can help cover a month of food and care.">
     <meta property="og:title" content="Treat Jar: sponsor a pet on the way to a new home">
     <meta property="og:description" content="Some pets wait a while for the right home. Treat Jar gives them a page of their own, where people can help cover a month of food and care.">
+  }
+  @if (ViewData["Public"] is true || ViewData["About"] is true)
+  {
+    <meta property="og:image" content="@(Settings["PublicAddress"] ?? $"{Context.Request.Scheme}://{Context.Request.Host}")/img/preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="627">
+    <meta property="og:image:alt" content="A dog, a cat, a rabbit and a bird beside a glass jar of treats with a heart on it">
+    <meta name="twitter:card" content="summary_large_image">
   }
   <link rel="icon" href="~/jar.svg" type="image/svg+xml">
   <link rel="stylesheet" href="~/css/site.css" asp-append-version="true">

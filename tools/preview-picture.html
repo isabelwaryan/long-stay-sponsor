@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!-- The picture shown when a Treat Jar link is shared (1200 x 627), drawn with the app's own pets and jar. To make it again:
+     msedge --headless=new --allow-file-access-from-files --window-size=1200,627 --hide-scrollbars -screenshot=app/TreatJar/wwwroot/img/preview.png file:///.../tools/preview-picture.html
+     (with two dashes before "screenshot") -->
+<html lang="en"><head><meta charset="utf-8"><title>Preview picture</title>
+<link rel="stylesheet" href="../app/TreatJar/wwwroot/css/site.css">
+<style>
+  html, body { width: 1200px; height: 627px; overflow: hidden; }
+  body { position: relative; background: #fff8ec; }
+  .words2 { position: absolute; left: 76px; top: 84px; width: 640px; }
+  .words2 h1 { font-size: 104px; line-height: 1; }
+  .words2 p { font-size: 43px; line-height: 1.22; margin: 22px 0 0; color: #6f5a4c; font-weight: 600; }
+  .friends { position: absolute; left: 76px; top: 398px; display: flex; gap: 22px; }
+  .friends .face { width: 146px; height: 146px; border-radius: 40px; overflow: hidden; display: block; }
+  .friends .face svg { width: 100%; height: 100%; border-radius: 0; }
+  #jar { position: absolute; left: 768px; top: 62px; width: 415px; height: 502px; overflow: visible; }
+  .treat, .treat.in { transition: none !important; }
+  .stars { position: absolute; inset: 0; }
+  form, dialog, #amount, #amountNote, #thanks { display: none; }
+</style></head><body>
+<svg class="stars" viewBox="0 0 1200 627" id="stars"></svg>
+<div class="words2"><h1>Treat Jar</h1><p>Sponsor a pet<br>on the way to a new home</p></div>
+<div class="friends">
+  <span class="face" data-kind="dog" data-look="#dca566 #a9703a #fff3df"></span>
+  <span class="face" data-kind="cat" data-look="#e39a55 #c47831 #ffeeda"></span>
+  <span class="face" data-kind="rabbit" data-look="#d9b08c #b98a66 #fff6ea"></span>
+  <span class="face" data-kind="bird" data-look="#8fcf5b #5fa03a #f7e04d"></span>
+</div>
+<svg id="jar" viewBox="0 0 240 290" data-fill="dog" data-given="72" data-goal="100">
+  <ellipse cx="120" cy="278" rx="92" ry="9" fill="#ecdcc4"/>
+  <path d="M58 78 H182 Q214 92 214 128 V240 Q214 274 180 274 H60 Q26 274 26 240 V128 Q26 92 58 78Z" fill="#eaf6f8"/>
+  <g id="treats"></g>
+  <path d="M58 78 H182 Q214 92 214 128 V240 Q214 274 180 274 H60 Q26 274 26 240 V128 Q26 92 58 78Z" fill="none" stroke="#8fbccb" stroke-width="6"/>
+  <path d="M44 132 V226" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".75"/>
+  <rect x="52" y="66" width="136" height="16" rx="8" fill="#cfe6ec" stroke="#8fbccb" stroke-width="5"/>
+  <circle cx="120" cy="28" r="13" fill="#c8412b"/><path d="M54 64 Q56 38 92 38 H148 Q184 38 186 64Z" fill="#e4573d"/><rect x="46" y="55" width="148" height="14" rx="7" fill="#c8412b"/>
+  <g transform="translate(120 206)"><circle r="33" fill="#fff8ec" stroke="#e4573d" stroke-width="4"/><path d="M0 17 C-34 -5 -14 -24 0 -9 C14 -24 34 -5 0 17Z" fill="#e4573d"/></g>
+</svg>
+<div id="amount"></div><div id="amountNote"></div><div id="thanks"></div>
+<form id="give"></form><dialog id="checkout"></dialog><button id="pay" hidden></button><button id="cancel" hidden></button>
+<script>
+  var STAR = 'M12 0Q13 11 24 12Q13 13 12 24Q11 13 0 12Q11 11 12 0Z', HEART = 'M12 22C-6 10 4 -2 12 6C20 -2 30 10 12 22Z';
+  document.getElementById('stars').innerHTML = [[752, 96, 34, STAR, '#ffc94a'], [736, 330, 24, HEART, '#ff9e7a'], [1140, 70, 40, STAR, '#ffc94a'], [1156, 250, 24, STAR, '#7fb65a'],
+    [812, 34, 20, HEART, '#e4573d'], [1096, 30, 18, STAR, '#ff9e7a'], [1158, 420, 26, HEART, '#ffc94a'], [748, 510, 24, STAR, '#7fb65a'], [770, 210, 18, STAR, '#e4573d']]
+    .map(function (s) { return '<path transform="translate(' + s[0] + ' ' + s[1] + ') scale(' + s[2] / 24 + ')" d="' + s[3] + '" fill="' + s[4] + '"/>'; }).join('');
+</script>
+<script src="../app/TreatJar/wwwroot/js/pets.js"></script><script src="../app/TreatJar/wwwroot/js/meet.js"></script>
+</body></html>

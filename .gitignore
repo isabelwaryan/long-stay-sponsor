@@ -7,6 +7,8 @@
 *.jpeg
 *.png
 !docs/**/*.png
+# The link preview picture, drawn by tools/preview-picture.html
+!/app/TreatJar/wwwroot/img/preview.png
 
 # --- Secrets ---
 kaggle.json
