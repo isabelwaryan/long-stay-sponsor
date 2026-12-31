@@ -15,9 +15,10 @@ and vet care. This project:
    model, small enough to run inside the web app itself).
 2. **Gives those pets a sponsor page** with a monthly care cost, so donors can fund the animals who need it
    most. Payments are simulated (sandbox) for the competition.
-3. **Helps people find a pet to sponsor.** Two quick questions, then a few pets that share the words they picked,
-   with the reason shown. No machine learning here: the data has no record of who sponsors whom, so there's nothing honest
-   to learn from yet. Equal matches go to jars with room first, then to whoever has been waiting longest.
+3. **Helps people find a pet to sponsor.** Sponsors choose dogs, cats, other pets or anyone, and read a line of each
+   story. No machine learning here: the data has no record of who sponsors whom, so there's nothing honest to learn from
+   yet. The emptiest jars come first (by share of the goal), then whoever has been waiting longest, because people tend
+   to pick whoever is listed first.
 
 A question I was curious about along the way: do happy or sad pet descriptions do better? In this data, neither: calm,
 even-toned descriptions went with the fewest long waits. The data measures how fast pets were adopted, not donations, so
@@ -53,7 +54,7 @@ Progress is easy to see, and sponsors hear the good news when their pet goes hom
   - Ready for hosting: https only, limits on uploads and repeated requests, and practice rescues cleared after a day. It keeps everything in memory, so run one instance
 - [x] Hosting: [treatjar.moon-data.com](https://treatjar.moon-data.com) (Azure App Service)
 - [x] QR codes: a card to print for each pet, made in the app with [QRCoder](https://github.com/codebude/QRCoder) (MIT), so nothing is sent to another company
-- [x] Finding a pet to sponsor (`/Find`), from words the rescue picks for each pet
+- [x] Finding a pet to sponsor (`/Find`), by kind of pet, emptiest jars first
 - [ ] Cost estimate per 1,000 users
 - [ ] Kaggle notebook, writeup and demo video
 

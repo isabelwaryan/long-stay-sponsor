@@ -19,9 +19,8 @@ public sealed class EditModel(Rescue rescue, DemoRescues rescues) : PageModel
         [Range(0, 10000, ErrorMessage = Amount)] public decimal? Vet { get; set; }
         [Range(0, 10000, ErrorMessage = Amount)] public decimal? Other { get; set; }
 
-        public Traits[]? Traits { get; set; }
 
-        public SponsorPage ToPage() => new(Story?.Trim() ?? "", Money(Food), Money(Vet), Money(Other), TraitWords.Together(Traits));
+        public SponsorPage ToPage() => new(Story?.Trim() ?? "", Money(Food), Money(Vet), Money(Other));
         private static int Money(decimal? amount) => (int)Math.Ceiling(Math.Clamp(amount ?? 0, 0, 10000));
     }
 
@@ -60,7 +59,7 @@ public sealed class EditModel(Rescue rescue, DemoRescues rescues) : PageModel
     {
         if (!Found(id)) return RedirectToPage("/Pets");
         var page = Pet.Draft ?? Pet.Page ?? new(Pet.Story, Pet.Costs?.Food ?? 0, Pet.Costs?.Vet ?? 0, Pet.Costs?.Other ?? 0);
-        Input = new() { Story = page.Story, Food = Shown(page.Food), Vet = Shown(page.Vet), Other = Shown(page.Other), Traits = [page.Traits] };
+        Input = new() { Story = page.Story, Food = Shown(page.Food), Vet = Shown(page.Vet), Other = Shown(page.Other) };
         return Page();
     }
 

@@ -1,7 +1,7 @@
 namespace TreatJar.Data;
 
 /// <summary>What a rescue writes for a pet's sponsor page. The monthly goal is the three amounts added up.</summary>
-public sealed record SponsorPage(string Story, int Food, int Vet, int Other, Traits Traits = Traits.None)
+public sealed record SponsorPage(string Story, int Food, int Vet, int Other)
 {
     public int Goal => Food + Vet + Other;
 

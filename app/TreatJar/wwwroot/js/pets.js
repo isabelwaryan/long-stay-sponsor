@@ -1,7 +1,7 @@
 // Draws each pet's portrait (standing in for a photo), and the sparkles when there's good news.
 (function () {
   // Simple portraits on a colored tile, standing in for photos
-  var TILE = { dog: '#cdeaf5', cat: '#ffe0d2', rabbit: '#dcefc6', bird: '#fff0bd', other: '#f3dcef' };
+  var TILE = { dog: '#cdeaf5', cat: '#ffe0d2', rabbit: '#dcefc6', bird: '#fff0bd', guineapig: '#f3dcef', other: '#f3dcef' };
   function face(p) {
     var a = p.look[0], b = p.look[1], c = p.look[2], eyes = '<g fill="#2f211a"><circle cx="38" cy="50" r="4.6"/><circle cx="62" cy="50" r="4.6"/></g><g fill="#fff"><circle cx="39.6" cy="48.4" r="1.6"/><circle cx="63.6" cy="48.4" r="1.6"/></g>';
     var mouth = '<path d="M50 63v4M42 66q4 5 8 1q4 4 8-1" fill="none" stroke="#2f211a" stroke-width="2.2" stroke-linecap="round"/>', art;
@@ -10,6 +10,12 @@
     else if (p.kind === 'rabbit') art = '<g fill="' + a + '"><ellipse cx="38" cy="27" rx="9.5" ry="23" transform="rotate(-9 38 27)"/><ellipse cx="62" cy="27" rx="9.5" ry="23" transform="rotate(9 62 27)"/></g><g fill="#f2b3a6"><ellipse cx="38" cy="28" rx="4.5" ry="16" transform="rotate(-9 38 28)"/><ellipse cx="62" cy="28" rx="4.5" ry="16" transform="rotate(9 62 28)"/></g><ellipse cx="50" cy="61" rx="28" ry="26" fill="' + a + '"/><ellipse cx="50" cy="71" rx="16" ry="12" fill="' + c + '"/>' +
       eyes + '<path d="M45.5 62h9l-4.5 4.5Z" fill="#e58377"/>' + mouth;
     else if (p.kind === 'bird') art = '<path d="M50 14Q80 16 80 54Q80 90 50 92Q20 90 20 54Q20 16 50 14Z" fill="' + a + '"/><path d="M50 14Q77 16 78 46Q64 58 50 50Q36 58 22 46Q23 16 50 14Z" fill="' + p.look[2] + '"/><path d="M22 60Q30 88 44 90Q24 88 20 62ZM78 60Q70 88 56 90Q76 88 80 62Z" fill="' + b + '"/><g fill="#2f211a"><circle cx="37" cy="38" r="4.200"/><circle cx="63" cy="38" r="4.200"/></g><path d="M43 41q7-6 14 0q0 10-7 15q-7-5-7-15Z" fill="#ef9a3a"/>';
+    else if (p.kind === 'guineapig') art = '<path d="M50 25Q68 24 76 40Q88 54 87 68Q84 90 50 90T13 68Q12 54 24 40Q32 24 50 25Z" fill="' + a + '"/>' +
+      '<path d="M46 25Q32 25 24 40Q17 49 15 60Q30 66 41 54Q46 42 46 25ZM54 25Q68 25 76 40Q83 49 85 60Q70 66 59 54Q54 42 54 25Z" fill="' + b + '"/>' +
+      '<path d="M50 23Q56 38 59 52Q74 58 73 72Q69 88 50 88T27 72Q26 58 41 52Q44 38 50 23Z" fill="' + c + '"/>' +
+      '<path d="M37 28Q22 20 11 30Q5 38 8 49Q21 50 30 41Q35 36 37 28ZM63 28Q78 20 89 30Q95 38 92 49Q79 50 70 41Q65 36 63 28Z" fill="' + b + '"/><path d="M31 31Q20 27 14 34Q11 39 12 45Q21 45 27 39ZM69 31Q80 27 86 34Q89 39 88 45Q79 45 73 39Z" fill="#f2b3a6"/>' +
+      '<path d="M43 29Q41 20 45 15Q46 19 48 20Q48 15 52 12Q52 17 54 19Q57 17 59 18Q59 25 56 30Z" fill="' + c + '"/><g fill="#2f211a"><circle cx="31" cy="53" r="5"/><circle cx="69" cy="53" r="5"/></g><g fill="#fff"><circle cx="32.700" cy="51.300" r="1.800"/><circle cx="70.700" cy="51.300" r="1.800"/></g>' +
+      '<path d="M46 63.500q4-2.500 8 0q-.500 4-4 4t-4-4Z" fill="#e58377"/><path d="M50 67.500v4M43.500 71q3 4 6.500 .500q3.500 3.500 6.500-.500" fill="none" stroke="#2f211a" stroke-width="2.200" stroke-linecap="round"/><path d="M29 71l-13-1M29 75l-12 4M71 71l13-1M71 75l12 4" stroke="#fff" stroke-width="1.500" stroke-linecap="round"/>';
     else art = '<g fill="' + b + '"><ellipse cx="50" cy="64" rx="19" ry="15"/><ellipse cx="25" cy="48" rx="8" ry="11"/><ellipse cx="41" cy="33" rx="8" ry="11"/><ellipse cx="59" cy="33" rx="8" ry="11"/><ellipse cx="75" cy="48" rx="8" ry="11"/></g>';
     return '<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="100" fill="' + TILE[p.kind] + '"/>' + art + '</svg>';
   }

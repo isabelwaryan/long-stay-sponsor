@@ -1,0 +1,12 @@
+@model PetToMeet
+@{ var pet = Model.Pet; }
+<li class="pet">
+  <partial name="_Face" model="pet" />
+  <div>
+    <h2 class="name"><a asp-page="/Meet" asp-route-id="@Model.Address">@pet.Name</a></h2>
+    <p class="facts">@Words.Facts(pet) · With @pet.Rescue</p>
+    <p class="line">@Model.Page.Story</p>
+    <partial name="_JarLine" model="(pet.Given, Model.Page.Goal)" />
+  </div>
+  <div class="acts meets"><a class="go" asp-page="/Meet" asp-route-id="@Model.Address">Meet @pet.Name</a></div>
+</li>

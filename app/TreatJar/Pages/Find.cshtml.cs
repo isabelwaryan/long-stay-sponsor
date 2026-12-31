@@ -1,39 +1,38 @@
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using TreatJar.Data;
 
 namespace TreatJar.Pages;
 
+public sealed record PetToMeet(Pet Pet, SponsorPage Page, string Address);
+
 /// <summary>
-/// For sponsors: two quick questions, then a few pets that fit. Searches the sample pages, plus the visitor's own pages
-/// if they have a practice rescue. Another visitor's pages are never shown: those open only by their link.
+/// For sponsors: every pet with a page, by kind. Shows the sample pages, plus the visitor's own pages if they have a
+/// practice rescue. Another visitor's pages are never shown: those open only by their link.
 /// </summary>
 public sealed class FindModel(DemoRescues rescues, SamplePages samples) : PageModel
 {
-    public static readonly (string Key, string Label)[] Kinds = [("all", "Anyone"), ("dog", "Dogs"), ("cat", "Cats"), ("other", "Rabbits, birds and more")];
-
-    public bool Asked { get; private set; }
     public string Kind { get; private set; } = "all";
-    public Traits Wanted { get; private set; }
-    public List<Match> Best { get; private set; } = [];
-    public List<Match> More { get; private set; } = [];
+    public List<PetToMeet> Pets { get; private set; } = [];
 
-    public void OnGet(string? kind, [FromQuery(Name = "like")] Traits[]? like)
+    public void OnGet(string? kind)
     {
-        Asked = kind is not null;
-        if (Kinds.Any(k => k.Key == kind)) Kind = kind!;
-        Wanted = TraitWords.Together(like);
-        if (!Asked) return;
-
+        if (PetsModel.Groups.Any(g => g.Key == kind)) Kind = kind!;
         var mine = rescues.Existing(HttpContext)?.Pets ?? [];
-        var pets = mine.Select(p => (p, p.Id.ToString()))      // the matcher keeps only those with a page up
+        var all = mine.Select(p => (Pet: p, Address: p.Id.ToString()))
             // The practice rescue has its own Biscuit and Maple. Theirs count, even when they've gone home or have no page
-            .Concat(samples.All().Where(s => !mine.Any(p => p.Name == s.Name && p.Kind == s.Kind)).Select(s => (s, s.Name.ToLowerInvariant())));
-        var found = Matcher.Find(pets, p => PetsModel.InGroup(p, Kind), Wanted);
-        Best = [.. found.Where(m => Wanted == Traits.None || m.Shared != Traits.None).Take(3)];
-        More = [.. found.Except(Best)];
+            .Concat(samples.All().Where(s => !mine.Any(p => p.Name == s.Name && p.Kind == s.Kind)).Select(s => (Pet: s, Address: s.Name.ToLowerInvariant())));
+
+        // People tend to pick whoever is listed first, so the emptiest jars go first, then whoever has been here longest.
+        // It goes by the share of the goal, so small pets with small goals get a fair turn.
+        Pets =
+        [
+            .. all.Where(p => p.Pet is { Place: Place.HasPage, Page: not null })
+                .Select(p => new PetToMeet(p.Pet, p.Pet.Page!, p.Address))
+                .OrderBy(p => Math.Min(1m, (decimal)p.Pet.Given / Math.Max(1, p.Page.Goal)))
+                .ThenBy(p => p.Pet.Arrived)
+                .ThenBy(p => p.Pet.Name, StringComparer.Ordinal)
+        ];
     }
 
-    /// <summary>"Just like you asked: playful, cuddly."</summary>
-    public static string Why(Match match) => $"Just like you asked: {string.Join(", ", TraitWords.Labels(match.Shared)).ToLowerInvariant()}.";
+    public IEnumerable<PetToMeet> Shown => Pets.Where(p => PetsModel.InGroup(p.Pet, Kind));
 }

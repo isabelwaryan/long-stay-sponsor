@@ -3,7 +3,6 @@
 <div class="big"><partial name="_BigFace" model="Model.Pet" /></div>
 <h3>Meet @name</h3>
 <p class="facts">@Words.Facts(Model.Pet)</p>
-@if (Model.Page.Traits != Traits.None) { <p class="tip">@string.Join(" · ", TraitWords.Labels(Model.Page.Traits))</p> }
 @if (story == "") { <p class="story waiting">@name’s story will go here.</p> } else { <p class="story">@story</p> }
 <p>Help cover @name’s care on the way to a new home.</p>
 @if (Model.Page.Goal > 0) { <partial name="_JarLine" model="(Model.Pet.Given, Model.Page.Goal)" /> }

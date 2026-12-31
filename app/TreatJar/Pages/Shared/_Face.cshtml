@@ -1,3 +1,3 @@
 @model Pet
 @if (Model.Photo is not null) { <img class="face" src="/Photo/@Model.Id?v=@Model.Photo.GetHashCode()" alt="@Model.Name"> }
-else { <span class="face" data-kind="@Model.Kind.ToString().ToLowerInvariant()" data-look="@Model.Look"></span> }
+else { <span class="face" data-kind="@Words.Portrait(Model)" data-look="@Model.Look"></span> }

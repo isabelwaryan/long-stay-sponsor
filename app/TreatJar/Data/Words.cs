@@ -3,6 +3,11 @@ namespace TreatJar.Data;
 /// <summary>The small phrases about a pet that several pages share.</summary>
 public static class Words
 {
+    /// <summary>Which drawing stands in for a photo. A guinea pig has its own face, though its kind is "other".</summary>
+    public static string Portrait(Pet pet) =>
+        pet.Kind == Kind.Other && pet.KindOrBreed?.Contains("guinea pig", StringComparison.OrdinalIgnoreCase) == true
+            ? "guineapig" : pet.Kind.ToString().ToLowerInvariant();
+
     public static string Count(int n, string thing) => n == 1 ? $"1 {thing}" : $"{n} {thing}s";
 
     public static string Span(int days) => days switch
