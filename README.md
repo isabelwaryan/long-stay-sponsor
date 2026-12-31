@@ -55,7 +55,7 @@ Progress is easy to see, and sponsors hear the good news when their pet goes hom
 - [x] Hosting: [treatjar.moon-data.com](https://treatjar.moon-data.com) (Azure App Service)
 - [x] QR codes: a card to print for each pet, made in the app with [QRCoder](https://github.com/codebude/QRCoder) (MIT), so nothing is sent to another company
 - [x] Finding a pet to sponsor (`/Find`), by kind of pet, emptiest jars first
-- [ ] Cost estimate per 1,000 users
+- [x] [Cost estimate per 1,000 users](docs/cost-per-1000-users.md): about $13 a month to host, nothing extra to run the model
 - [ ] Kaggle notebook, writeup and demo video
 
 ## Running it
