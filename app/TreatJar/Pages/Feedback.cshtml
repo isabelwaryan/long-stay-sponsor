@@ -1,0 +1,32 @@
+@page
+@model FeedbackModel
+@{
+  ViewData["Title"] = "Tell us what you think"; ViewData["Public"] = true; ViewData["Finding"] = true; ViewData["NoAsk"] = true;
+  ViewData["Description"] = "Three quick questions about Treat Jar.";
+}
+@if (Model.Sent)
+{
+  <h1>Thank you!</h1>
+  <p class="lead">Your answers are in, and they’ll help make Treat Jar better.</p>
+  <p><a class="go" href="/">Back to Treat Jar</a></p>
+}
+else
+{
+  <h1>Tell us what you think</h1>
+  <p class="lead">Three quick questions. Honest answers are the most helpful.</p>
+  <form method="post" class="add ask">
+    <div asp-validation-summary="ModelOnly" class="wrong" role="alert"></div>
+    <fieldset>
+      <legend>How were you trying it?</legend>
+      <div class="choices">
+        @foreach (var (key, label) in FeedbackModel.Roles) { <label class="pick"><input type="radio" name="Input.As" value="@key" checked="@(key == Model.Input.As)" required><span>@label</span></label> }
+      </div>
+      <span asp-validation-for="Input.As" class="wrong"></span>
+    </fieldset>
+    <div class="q"><label asp-for="Input.Confusing">Was anything confusing?</label><textarea asp-for="Input.Confusing" rows="4"></textarea><span asp-validation-for="Input.Confusing" class="wrong"></span></div>
+    <div class="q"><label asp-for="Input.Liked">What did you like, or what’s missing?</label><textarea asp-for="Input.Liked" rows="4"></textarea><span asp-validation-for="Input.Liked" class="wrong"></span></div>
+    <div class="trap" aria-hidden="true"><label>Leave this empty <input name="Website" tabindex="-1" autocomplete="off"></label></div>
+    <p class="tip">We don’t ask who you are, so please leave out names and contact details.</p>
+    <button class="go">Send</button>
+  </form>
+}

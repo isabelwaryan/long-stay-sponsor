@@ -35,7 +35,7 @@
     else if (ViewData["Public"] is true)
     {
       <span>@((ViewData["Finding"] ?? ViewData["Problem"]) is true ? "Demo: made-up pets, and no real payments." : ViewData["Sample"] is true ? "Demo: a sample page for a made-up pet. No real payments, and the jar starts over each day." : "Demo: a practice page. No real payments, and it’s forgotten after a day.")</span>
-      @if (ViewData["Mine"] is not true) { <a asp-page="/Pets">See the rescue’s side</a> }
+      @if (ViewData["Mine"] is not true && ViewData["NoAsk"] is not true) { <a asp-page="/Pets">See the rescue’s side</a> }
     }
     else
     {
@@ -48,6 +48,11 @@
     <a href="/"><img src="~/jar.svg" width="34" height="43" alt=""><span><b>Treat Jar</b><span>Sponsor a pet on the way to a new home</span></span></a>
   </header>
   <main id="main">@RenderBody()</main>
+  @* Opens beside the page, so nothing half-written is lost *@
+  <footer class="foot screen">
+    @if (ViewData["NoAsk"] is not true) { <p><a asp-page="/Feedback" target="_blank" rel="noopener">Tell us what you think<span class="unseen"> (opens a new tab)</span></a></p> }
+    <p class="credit">A contest entry, not an official PetFinder.my service. Suggestions learned from PetFinder.my’s past adoption data.</p>
+  </footer>
   <script src="~/js/pets.js" asp-append-version="true"></script>
   @await RenderSectionAsync("Scripts", required: false)
 </body>

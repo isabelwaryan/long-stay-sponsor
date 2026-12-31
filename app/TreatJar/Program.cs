@@ -23,6 +23,7 @@ builder.Services.AddSingleton<Suggester>();
 builder.Services.AddSingleton<DemoRescues>();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<SamplePages>();
+builder.Services.AddSingleton<FeedbackBox>();
 builder.Services.AddScoped(services => services.GetRequiredService<DemoRescues>()
     .For(services.GetRequiredService<IHttpContextAccessor>().HttpContext!));
 
@@ -52,13 +53,20 @@ builder.Services.AddRateLimiter(options =>
     options.OnRejected = async (rejected, stop) =>
     {
         rejected.HttpContext.Response.ContentType = "text/plain; charset=utf-8";
-        await rejected.HttpContext.Response.WriteAsync("That was a lot of clicks at once. Please wait a minute, then try again.", stop);
+        await rejected.HttpContext.Response.WriteAsync("That was a lot of clicks at once. Please wait a few minutes, then try again.", stop);
     };
     options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, IPAddress>(http =>
         RateLimitPartition.GetFixedWindowLimiter(http.Connection.RemoteIpAddress ?? IPAddress.None, _ => new()
         {
             PermitLimit = 600, Window = TimeSpan.FromMinutes(1), QueueLimit = 0
         }));
+    // Sending feedback, or guessing at the key that opens it. Just looking at those pages doesn't count
+    options.AddPolicy("few posts", http => HttpMethods.IsPost(http.Request.Method)
+        ? RateLimitPartition.GetFixedWindowLimiter(http.Connection.RemoteIpAddress ?? IPAddress.None, _ => new()
+        {
+            PermitLimit = 20, Window = TimeSpan.FromMinutes(10), QueueLimit = 0
+        })
+        : RateLimitPartition.GetNoLimiter(IPAddress.None));
 });
 
 var app = builder.Build();

@@ -1,0 +1,26 @@
+@page
+@model AnswersModel
+@{ ViewData["Title"] = "Feedback"; ViewData["Public"] = true; ViewData["Finding"] = true; ViewData["NoAsk"] = true; }
+<h1>Feedback</h1>
+@if (Model.Answers is null)
+{
+  <form method="post" class="add ask">
+    <div class="q"><label for="key">Your key</label><input id="key" name="key" type="password" autocomplete="current-password" required>
+      @if (Model.Wrong) { <span class="wrong" role="alert">That’s not the key. Please try again.</span> }</div>
+    <button class="go">Open</button>
+  </form>
+}
+else
+{
+  <p class="lead">@Words.Count(Model.Answers.Count, "answer")@(Model.Answers.Count > 0 ? ": " + string.Join(", ", FeedbackModel.Roles.Select(r => $"{r.Label.ToLowerInvariant()} {Model.Answers.Count(a => a.As == r.Key)}")) + ". Newest first." : " so far.")</p>
+  <ul class="answers">
+    @foreach (var a in Model.Answers)
+    {
+      <li>
+        <p class="facts">@a.Sent.ToString("MM/dd/yyyy, h:mm tt", System.Globalization.CultureInfo.InvariantCulture) UTC · @FeedbackModel.Roles.First(r => r.Key == a.As).Label</p>
+        @if (a.Confusing != "") { <h2>Confusing</h2><p>@a.Confusing</p> }
+        @if (a.Liked != "") { <h2>Liked or missing</h2><p>@a.Liked</p> }
+      </li>
+    }
+  </ul>
+}

@@ -51,11 +51,12 @@ Progress is easy to see, and sponsors hear the good news when their pet goes hom
 - [x] [Page editor mockup](mockups/page-editor.html): photo, story and monthly goal, with a live preview
 - [x] [Web app](app/TreatJar): the pet list with the model's suggestions, adding a pet, a page editor with a live preview, a care cost calculator, and public sponsor pages with a pretend checkout
   - Nine sample pages, from three made-up rescues, keep the same addresses and start their jars over each day, such as `/Meet/biscuit`, `/Meet/maple` and `/Meet/poppy`
-  - Ready for hosting: https only, limits on uploads and repeated requests, and practice rescues cleared after a day. It keeps everything in memory, so run one instance
+  - Ready for hosting: https only, limits on uploads and repeated requests, and practice rescues cleared after a day. Pets and pages are kept in memory, so run one instance
 - [x] Hosting: [treatjar.moon-data.com](https://treatjar.moon-data.com) (Azure App Service)
 - [x] QR codes: a card to print for each pet, made in the app with [QRCoder](https://github.com/codebude/QRCoder) (MIT), so nothing is sent to another company
 - [x] Finding a pet to sponsor (`/Find`), by kind of pet, emptiest jars first
 - [x] [Cost estimate per 1,000 users](docs/cost-per-1000-users.md): about $13 a month to host, nothing extra to run the model
+- [x] A short feedback form (`/Feedback`) that never asks who anyone is. The answers are the one thing kept on disk; the owner reads them at `/Answers`, which exists only when a `FeedbackKey` of 12 or more characters is set on the server
 - [ ] Kaggle notebook, writeup and demo video
 
 ## Running it
@@ -82,6 +83,12 @@ the check.
 
 The cost calculator uses only the rescue's own prices ("a $45 bag lasts three weeks"). National averages for dogs and cats are shown
 for comparison, with their sources, and are never added in.
+
+## Credits
+
+The model was trained on PetFinder.my's adoption data, from its
+[Adoption Prediction](https://www.kaggle.com/competitions/petfinder-adoption-prediction) competition on Kaggle. The app's
+points table and its short breed list come from that data. Treat Jar is a contest entry, not an official PetFinder.my service.
 
 ## Rules this project follows
 

@@ -136,3 +136,8 @@ div.said { display: flex; flex-wrap: wrap; align-items: center; justify-content:
 .sides b { display: block; font-size: 1.3rem; font-weight: 800; } .sides span { font-size: 1.02rem; }
 @media (max-width: 620px) { .sides { grid-template-columns: 1fr; } .friends { gap: .6rem; } .friends .face { width: 72px; height: 72px; border-radius: 21px; } }
 .brand b { color: var(--ink); } .brand a { display: flex; align-items: center; gap: .7rem; color: inherit; text-decoration: none; }
+.credit { color: var(--soft); font-size: .9rem; } .foot p { margin: 0 0 .75rem; }
+.foot { max-width: 920px; margin: 0 auto; padding: 0 1.25rem 2.5rem; text-align: center; } .foot a { color: var(--coral-dark); font-weight: 700; }
+.unseen, .trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ask { max-width: 620px; } .ask .choices { clear: both; } .ask .q { margin-top: 1.5rem; } .ask .q > label { font-size: 1.25rem; font-weight: 800; } .ask .go { font-size: 1.1rem; margin-top: .75rem; }
+.answers { list-style: none; padding: 0; margin: 0; } .answers li { border-top: 1px solid var(--line); padding: 1rem 0; } .answers h2 { font-size: 1.05rem; margin-top: .5rem; } .answers p { margin: .15rem 0 0; white-space: pre-line; overflow-wrap: anywhere; }
