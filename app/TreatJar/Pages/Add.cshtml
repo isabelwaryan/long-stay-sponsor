@@ -37,11 +37,11 @@
       <div><label asp-for="Input.Dewormed">Dewormed</label><select asp-for="Input.Dewormed"><option value="Yes">Yes</option><option value="No">Not yet</option><option value="NotSure">Not sure</option></select></div>
       <div><label asp-for="Input.Sterilized">Spayed or neutered</label><select asp-for="Input.Sterilized"><option value="Yes">Yes</option><option value="No">Not yet</option><option value="NotSure">Not sure</option></select></div>
       <div><label asp-for="Input.Health">Health</label><select asp-for="Input.Health"><option value="Healthy">Healthy</option><option value="MinorCare">Needs a little care</option><option value="MajorCare">Needs a lot of care</option></select></div>
-      <div><label asp-for="Input.Photos">Photos you have so far</label><input asp-for="Input.Photos" inputmode="numeric"><span asp-validation-for="Input.Photos" class="wrong"></span></div>
+      <div><label asp-for="Input.Photos">Photos in their adoption listing</label><input asp-for="Input.Photos" inputmode="numeric"><span asp-validation-for="Input.Photos" class="wrong"></span></div>
       <div class="tick"><input asp-for="Input.HasFee"><label asp-for="Input.HasFee">There’s an adoption fee</label></div>
     </div>
   </fieldset>
-  <div class="story"><label asp-for="Input.Story">Tell people a little about them</label>
+  <div class="story"><label asp-for="Input.Story">What their adoption listing says about them</label>
     <textarea asp-for="Input.Story" rows="4"></textarea><span asp-validation-for="Input.Story" class="wrong"></span></div>
   <button class="go">Add this pet</button>
 </form>

@@ -35,7 +35,7 @@ impossible.
 ## How the sponsor pages should feel
 
 Warm and hopeful. Each page is about one pet, with a good photo, a bit of personality, and a small, clear way to help.
-Progress is easy to see, and sponsors hear the good news when their pet goes home.
+Progress is easy to see, and when a pet goes home, their page says so.
 
 ## Status
 

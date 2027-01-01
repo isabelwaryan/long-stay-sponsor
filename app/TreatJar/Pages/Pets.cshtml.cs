@@ -57,7 +57,7 @@ public sealed class PetsModel(Rescue rescue, Suggester suggester) : PageModel
         if (rescue.Find(id) is { } pet)
         {
             pet.Place = Place.WentHome;
-            Said = pet.Page is null ? $"{pet.Name} went home!" : $"{pet.Name} went home! Their page now shares the good news with sponsors.";
+            Said = pet.Page is null ? $"{pet.Name} went home!" : $"{pet.Name} went home! Their page now says so, too.";
             Sparkle = true;
             JustHome = id;
         }

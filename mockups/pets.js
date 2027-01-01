@@ -4,9 +4,9 @@
   // Never a reason: whether a pet is sterilized. Never shown: a score.
   var PETS = [
     { name: 'Duke', kind: 'dog', facts: '6 years old · mixed breed', here: '4 months', why: 'With you for 4 months', where: 'suggest', look: ['#6b5a50', '#45372f', '#d8c4ae'] },
-    { name: 'Rosie', kind: 'dog', facts: '3 years old · mixed breed', here: '2 weeks', why: 'Adult mixed-breed dog, with one photo so far', tip: 'A few more photos would help people get to know her.', where: 'suggest', look: ['#e9c79a', '#b98a55', '#fff6e8'] },
-    { name: 'Olive', kind: 'cat', facts: '2 years old · domestic short hair', here: '3 weeks', why: 'Adult cat, with room for more of her story', tip: 'What does she love? A sentence or two is plenty.', where: 'suggest', look: ['#8d8f94', '#6b6d73', '#eceef0'] },
-    { name: 'Pepper', kind: 'cat', facts: '7 months old · domestic short hair', here: '5 days', why: 'Ready for a first photo', tip: 'People love to see who they’re helping.', where: 'suggest', look: ['#3f3a3c', '#2b2729', '#5a5456'] },
+    { name: 'Rosie', kind: 'dog', facts: '3 years old · mixed breed', here: '2 weeks', why: 'Rosie’s adoption listing has one photo so far', tip: 'A few more photos there would help people get to know her.', where: 'suggest', look: ['#e9c79a', '#b98a55', '#fff6e8'] },
+    { name: 'Olive', kind: 'cat', facts: '2 years old · domestic short hair', here: '3 weeks', why: 'Olive’s adoption listing has room for more of her story', tip: 'What does she love? A sentence or two is plenty.', where: 'suggest', look: ['#8d8f94', '#6b6d73', '#eceef0'] },
+    { name: 'Pepper', kind: 'cat', facts: '7 months old · domestic short hair', here: '5 days', why: 'Pepper’s adoption listing is ready for a first photo', tip: 'People love to see who they’re helping.', where: 'suggest', look: ['#3f3a3c', '#2b2729', '#5a5456'] },
     { name: 'Clover', kind: 'rabbit', facts: '1 year old · lop', here: '3 months', why: 'With you for 3 months', where: 'suggest', look: ['#cbb299', '#a98c70', '#fff6ea'] },
     { name: 'Biscuit', kind: 'dog', facts: '2 years old · mixed breed', here: '4 months', where: 'pages', given: 78, goal: 120, link: 'sponsor-page.html', look: ['#dca566', '#a9703a', '#fff3df'] },
     { name: 'Maple', kind: 'cat', facts: '5 years old · domestic long hair', here: '6 months', where: 'pages', given: 90, goal: 90, look: ['#e39a55', '#c47831', '#ffeeda'] },

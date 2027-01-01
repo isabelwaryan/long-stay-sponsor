@@ -22,7 +22,7 @@ public sealed class Suggester(PetScorer model)
 
         // The model only learned from dogs and cats
         if (pet.Kind is not (Kind.Dog or Kind.Cat))
-            return pet.Photos == 0 ? new("Ready for a first photo", PhotoTip) : null;
+            return pet.Photos == 0 ? new($"{pet.Name}’s adoption listing is ready for a first photo", PhotoTip) : null;
 
         var inputs = pet.ToInputs();
         var group = (pet.Kind == Kind.Dog ? "dog" : "cat") + (pet.AgeMonths < 6 ? "-young" : "-grown");
@@ -33,7 +33,7 @@ public sealed class Suggester(PetScorer model)
 
     private Suggestion Explain(Pet pet, PetInputs inputs)
     {
-        if (pet.Photos == 0) return new("Ready for a first photo", PhotoTip);
+        if (pet.Photos == 0) return new($"{pet.Name}’s adoption listing is ready for a first photo", PhotoTip);
 
         // Kind and breed overlap in the model, so they count as one reason
         var breed = model.MoreThanUsual("Type", inputs.Type) + model.MoreThanUsual("Breed1", inputs.Breed1);
@@ -44,12 +44,12 @@ public sealed class Suggester(PetScorer model)
         var who = Words.Describe(pet);
         var why = (fewPhotos, shortStory) switch
         {
-            (true, _) => $"{who}, with {(pet.Photos == 1 ? "one photo" : "two photos")} so far",
-            (_, true) => $"{who}, with room for more of the story",
+            (true, _) => $"{pet.Name}’s adoption listing has {(pet.Photos == 1 ? "one photo" : "two photos")} so far",
+            (_, true) => $"{pet.Name}’s adoption listing has room for more of the story",
             _ when age > 0 || breed > 0 => who,
             _ => "A page could help people get to know " + pet.Name
         };
-        var tip = fewPhotos ? $"A few more photos would help people get to know {pet.Name}."
+        var tip = fewPhotos ? $"A few more photos there would help people get to know {pet.Name}."
             : shortStory ? $"What does {pet.Name} love? A sentence or two is plenty."
             : null;
         return new(why, tip);

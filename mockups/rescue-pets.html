@@ -76,7 +76,7 @@
   </section>
   <section aria-labelledby="h-home" id="homeSection">
     <h2 id="h-home" tabindex="-1">Went home</h2>
-    <p class="lead">Their sponsors have been sent the good news.</p>
+    <p class="lead">Their pages say so, too.</p>
     <ul class="pets" id="home"></ul>
   </section>
   <p id="said" role="status"></p>
@@ -123,7 +123,7 @@
     if (b.dataset.act === 'copy') { say('In the app, this copies ' + p.name + '’s link.'); return; }
     if (b.dataset.act === 'make') { location.href = 'page-editor.html?pet=' + p.name; return; }
     if (b.dataset.act === 'later') { p.where = 'rest'; p.later = true; say('No problem. We’ll suggest ' + p.name + ' again in a month.'); }
-    if (b.dataset.act === 'home') { p.where = 'home'; say(p.name + ' went home! In the app, sponsors get the good news.'); shower(130); }
+    if (b.dataset.act === 'home') { p.where = 'home'; say(p.name + ' went home! Their page now says so, too.'); shower(130); }
     draw(); $('h-' + from).focus({ preventScroll: true });
   });
   $('add').addEventListener('click', function () { say('In the app, this opens a short form: about 14 quick details, or a spreadsheet upload.'); });
