@@ -22,6 +22,9 @@ public sealed class PetsModel(Rescue rescue, Suggester suggester) : PageModel
     [TempData] public bool Sparkle { get; set; }
     [TempData] public Guid? JustHome { get; set; }
 
+    /// <summary>The pet who just went home, if sponsors had a page to follow: shown as an example note. Nothing is ever sent.</summary>
+    public Pet? ExampleNote => JustHome is { } id && rescue.Find(id) is { Place: Place.WentHome, Page: not null } pet ? pet : null;
+
     public static bool InGroup(Pet pet, string group) => group switch
     {
         "dog" => pet.Kind == Kind.Dog,

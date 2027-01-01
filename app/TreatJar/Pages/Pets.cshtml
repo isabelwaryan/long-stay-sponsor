@@ -26,6 +26,22 @@
     }
   </div>
 }
+@if (Model.ExampleNote is { } gone)
+{
+  <section class="note" aria-labelledby="h-note">
+    <p class="tip"><b>Just an example. Nothing was sent.</b> Sponsors could get a note like this one day:</p>
+    <div class="letter">
+      <div class="thumb"><partial name="_Face" model="gone" /></div>
+      <div>
+        <p class="rescue">From @Model.Rescue.Name</p>
+        <h2 id="h-note">@gone.Name went home!</h2>
+        <p>Thank you for helping along the way. You were part of this.</p>
+        <p>Your monthly gift for @gone.Name has stopped. It never moves to another pet unless you choose one.</p>
+      </div>
+    </div>
+    <p class="tip">Would you like to get a note like this? <a asp-page="/Feedback">Tell us what you think</a></p>
+  </section>
+}
 
 <section aria-labelledby="h-suggest">
   <h2 id="h-suggest">Ready to meet a sponsor</h2>
