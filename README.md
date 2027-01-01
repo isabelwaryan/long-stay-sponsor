@@ -46,6 +46,7 @@ Progress is easy to see, and when a pet goes home, their page says so.
 - [x] [Do happy or sad descriptions work better?](notebooks/02-happy-or-sad.ipynb)
 - [x] [A baseline, then the first model](notebooks/03-first-model.ipynb)
 - [x] [Tuning, error analysis and choosing the model for the app](notebooks/04-choosing-the-model.ipynb)
+- [x] [Black cats, long coats and names: other patterns in the data](notebooks/05-other-patterns.ipynb)
 - [x] [Sponsor page mockup](mockups/sponsor-page.html) (a made-up pet; open the file in a browser)
 - [x] [Rescue page mockup](mockups/rescue-pets.html): the pet list, its suggestions and their reasons
 - [x] [Page editor mockup](mockups/page-editor.html): photo, story and monthly goal, with a live preview
